@@ -1,4 +1,4 @@
-"""Use the site like a student would. Usage: py test/page_check.py URL OUTDIR [phone|desk|dark] [PAGE]     URL ends with /; pages: home coulomb gauss"""
+"""Use the site like a student would. Usage: py test/page_check.py URL OUTDIR [phone|desk|dark] [PAGE]     URL ends with /; pages: home, or a lesson's name"""
 import sys, pathlib
 from playwright.sync_api import sync_playwright
 url, out = sys.argv[1], pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True); only = sys.argv[3:]
@@ -37,6 +37,11 @@ def coulomb(c, g, w, name, t):
     g.click("#kinds [data-k=same]"); g.locator("#hT").focus()
     for k in ["ArrowDown"] * 8 + ["ArrowLeft"] * 8: g.keyboard.press(k)
     assert t("net") == "Total push = 0", "keyboard could not find the spot: " + t("net") + t("far")
+def efield(c, g, w, name, t):
+    done = lambda: g.locator("#goals .done").count(); tap = lambda i: g.click(f"#stage [data-i='{i}'] .halo"); assert t("net") == "Field = 0" and done() == 0
+    tap(1); assert t("net") == "Field = 1 × kq/r²" and done() == 1, t("net"); tap(2); assert t("net") == "Field = √3 × kq/r²", t("net"); g.locator("#lab").screenshot(path=out / f"efield-{name}-two.png"); g.click("#reset")
+    for i in (0, 2, 4): tap(i)
+    assert t("net") == "Field = 0" and "3 charges" in t("far") and done() == 2; g.click("#reset"); g.locator("#stage [data-i='3']").focus(); g.keyboard.press("Enter"); g.keyboard.press("Space"); assert t("net") == "Field = 2 × kq/r²" and done() == 3, t("net")
 def lesson(c, g, w, name, page, errs):
     g.goto(f"{url}{page}.html"); g.wait_for_timeout(500); t = lambda i: g.inner_text("#" + i)
     assert g.evaluate("document.documentElement.scrollWidth") <= w, "page is too wide"; g.screenshot(path=out / f"{page}-{name}-top.png")
@@ -61,7 +66,8 @@ with sync_playwright() as p:
         if only and name != only[0]: continue
         c = b.new_context(viewport={"width": w, "height": h}, has_touch=name != "desk", is_mobile=name != "desk", color_scheme="dark" if dark else "light"); g = c.new_page(); errs = []
         g.on("pageerror", lambda e: errs.append(str(e))); g.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-        for page in ["coulomb", "gauss"]:
+        g.goto(url); pages = g.evaluate("[...document.querySelectorAll('#cards a')].map(a=>a.dataset.id)")
+        for page in pages:
             if only[1:] and page != only[1]: continue
             lesson(c, g, w, name, page, errs); assert not errs, errs; print(name, page, "ok", flush=True)
         if not only[1:] or only[1] == "home":

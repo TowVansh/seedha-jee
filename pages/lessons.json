@@ -16,6 +16,20 @@
   "about": "A short 3D video lesson on Coulomb's Law for JEE, with practice below. Students watch, drag a charge to the place where it feels no force, and answer questions that explain each mistake. Bold yellow page with red and blue charges."
  },
  {
+  "id": "efield",
+  "title": "Electric Field",
+  "question": "What is the field at the centre now?",
+  "choices": [
+   "Zero",
+   "kq / r²",
+   "√3 kq / r²",
+   "2kq / r²"
+  ],
+  "right": 2,
+  "scripts": [],
+  "about": "A short 3D video lesson on the electric field for JEE, with practice below. Students watch, empty and flip charges on the corners of a hexagon to change the field at its centre, and answer questions that explain each mistake. Bold yellow page with red and blue charges."
+ },
+ {
   "id": "gauss",
   "title": "Gauss's Law",
   "question": "How much flux goes through the cube now?",

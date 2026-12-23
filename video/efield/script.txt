@@ -1,0 +1,26 @@
+A [ring]ring, full of charge. Put a [tny]tiny charge at its [cen]centre. It feels [not0]nothing. [why]Why?
+Start with [one]one charge. A tiny charge [here]here gets pushed. Over [ther]there, pushed again. [ever]Anywhere, pushed.
+So every [pnt]point has a push [wait]waiting, even when [nob]nobody is there. That is the electric [fld]field.
+(+0.4)
+Draw it with [arw]arrows. [clos]Close by, long ones. [far]Far away, short ones.
+A [pls]plus pushes out. A [mns]minus pulls in.
+The field is the push on [cou]one coulomb. Put in [two]two, and the push [dbl]doubles. So the force is [qe]q times E.
+(+0.4)
+Now two charges. [e1]This one makes an arrow. [e2]That one makes an arrow. [add]Add them, and you have the field [sum]here.
+(+0.5)
+[half]Halfway between two pluses, the arrows [opp]fight. [zer]Zero. Make one [flip]minus, and they [team]team up. [dbl2]Double.
+(+0.3)
+Back to the [rng]ring. This [pc]piece pushes. The piece [acr]across pushes back. They [can]cancel. [all]All the way round. [z1]Zero.
+(+0.4)
+Now slide [up]up, out of the ring. The [side]sideways pushes still cancel. The [upw]upward pushes add up.
+Zero at the [cen2]centre. [faraw]Far away, almost zero again. So somewhere in [btw]between, it is [max]strongest.
+That spot is the [rad]radius, divided by root [rt2]two. [rem]Remember it.
+(+0.4)
+Now the [exam]exam. [six]Six equal charges, on the corners of a [hex]hexagon. At the centre, [z2]zero. Now [take]take one away. What is the field [now]now?
+The one [opp2]opposite has lost its partner. So its arrow is [left]left alone. The field is [kq]k q over r squared, pointing at the [gap]gap.
+(+0.5)
+Your [turn]turn. Take away the one [next]next to it too. What is the field [wht]now?
+(3 think)
+Two arrows are [left2]left, [sixty]sixty degrees apart. [tip]Tip to tail. Not two times. [r3]Root three times.
+(+0.5)
+That is the [trk]trick. Find the [prt]partners. Cross them [out]out. Add what is [lft3]left.

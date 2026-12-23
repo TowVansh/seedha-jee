@@ -42,7 +42,7 @@ elif mode == "numbers":
         for t, n in S:
             if not runs or runs[-1][2] != n: runs.append([t, t, n])
             runs[-1][1] = t
-        print("  ".join(f"{a:.1f}{f'-{b:.1f}' if b > a else ''}:{n or '.'}" for a, b, n in runs)); f2 = HERE / sys.argv[1] / "says.json"; says = json.loads(f2.read_text()) if f2.exists() else {}; cs = g.evaluate("LESSON.cues")
+        print("  ".join(f"{a:.1f}{f'-{b:.1f}' if b > a else ''}:{n or '.'}" for a, b, n in runs)); f2 = HERE / sys.argv[1] / "says.json"; says = json.loads(f2.read_text(encoding="utf-8")) if f2.exists() else {}; cs = g.evaluate("LESSON.cues")
         wrong = [f"{c}: voice {n}, picture {S[min(len(S) - 1, round((cs[c] + .4) * 10))][1] or 'nothing'}" for c, n in says.items() if not any(str(n) in x[1].split("+") for x in S[round(cs[c] * 10) + 1:round(cs[c] * 10) + 7])]; print(f"{len(says) - len(wrong)} of {len(says)} spoken numbers match the picture", *wrong, sep="\n"); sys.exitcode = bool(wrong)
     session(f); sys.exit(sys.exitcode)
 elif mode == "sheet":
