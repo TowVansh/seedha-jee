@@ -28,7 +28,7 @@ function hook() {
   const s = p('sht', .4, -.35), end = 1 - since(said('Count the') - .1, .1), h0 = .62, h = t < C('sht') - .35 ? mix(h0, 2.75, ease((t - C('awy') + .2) / Math.max(.6, C('fad') - C('awy') + .1))) : mix(mix(2.75, h0, p('sht', .4, -.35)), 2.75, ease((t - C('sht') - .35) / Math.max(.6, C('all') - C('sht') - .35))), pull = h => s > .5 ? .62 : .72 * (h0 / h) ** 2; cam(1.95, [0, .1, 0]);
   source(Y0, s, s, Math.max(.01, end), beat('awy', .5)); const q = [0, Y0 + h, 0]; for (const g of [h0, 1.3, 2, 2.7]) if (h > g + .12) shove([0, Y0 + g, 0], UP, pull(g), { k: end, faint: .55, r: .036 });
   tiny.set(q, .2 * back((t + .3) / .4) * end, 1, 1, [0, .9], s > .5 ? .5 * beat('all', .7) : 0); shove(add(q, UP, .22), UP, pull(h) * (1 + .15 * beat('all', .5)), { k: end, r: .055 });
-  text('fades', W / 2, HY, mix(230, 150, ease((t - C('fad')) / .7)) * pp('fad', .3, -.05), COL.ink, 1 - p('sht', .2, -.4)); text('endless sheet', W / 2, TOP, 140 * pp('sht', .4, .1), COL.red, end * (1 - p('why', .2, -.15))); text('does not fade', W / 2, HY, 160 * pp('all', .4, -.35), COL.sun, end * (1 - p('why', .15, -.15))); text('Why?', W / 2, HY, 260 * pp('why', .4, -.05), COL.sun, end);
+  text('fades', W / 2, HY, mix(230, 150, ease((t - C('fad')) / .7)) * pp('fad', .3, -.05), COL.ink, 1 - p('sht', .2, -.4)); text('endless sheet', W / 2, TOP, 140 * pp('sht', .4, .1), COL.red, end * (1 - p('all', .3, -.75))); text('does not fade', W / 2, HY, 160 * pp('all', .4, -.35), COL.sun, end * (1 - p('why', .15, -.15))); text('Why?', W / 2, HY, 260 * pp('why', .4, -.05), COL.sun, end);
 }
 // ---- 2. from a point, a wire, a sheet: the same 16 lines ----
 function fan() {
