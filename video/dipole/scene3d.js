@@ -38,7 +38,7 @@ function microwave() {
 // ---- 2. plus, minus, gap ----
 function what() {
   const s0 = said('A plus and'), m = since(s0 - .06, .5), c = O, end = 1 - p('far', .3, -.35), arr = p('arr', .5, -.15); cam(2, O, .1); if (m < .98) { water(c, PI / 2, 1.7, { open: 1 - m }); return; } const [A, B] = pair(c, PI / 2, 1.5, .4, { stick: 1, p: arr * end, hot: [hit(s0 + .35, .4), hit(s0 + .75, .4)] }); if (end < .02) return;
-  const g = pp('gap', .4, -.15) * end, x = .86; if (g > .02) { for (const s of [-1, 1]) arrow([[x, c[1] + s * .06, 0], [x, c[1] + s * .74 * cl(g), 0]], { r: .03, head: 2.6, col: COL.ink, k: end }); const q = project([x, c[1], 0]); text('d', q[0] + 74, q[1], 170 * g * (1 + .25 * beat('qq', .5)), COL.ink, end); } text('Dipole', W / 2, TOP, 200 * pp('dip', .45, -.05), COL.sun, end);
+  const g = pp('gap', .4, -.15) * end, x = .86; if (g > .02) { for (const s of [-1, 1]) arrow([[x, c[1] + s * .06, 0], [x, c[1] + s * .74 * cl(g), 0]], { r: .03, head: 2.6, col: COL.ink, k: end }); const q = project([x, c[1], 0]); text('d', q[0] + 74, q[1], 170 * g * (1 + .25 * beat('qq', .5)), COL.ink, end); } text('Dipole', W / 2, TOP - 82, 200 * pp('dip', .45, -.05), COL.sun, end);
   const z = 220, X = row([['p', z], ['=', z * .7], ['q', z], ['×', z * .7], ['d', z]], 40), u = pp('qq', .4, -.3), v = pp('mom', .4, -.05); text('q', X[2], HY, z * u, COL.ink, end); text('×', X[3], HY, z * .7 * u, COL.ink, end); text('d', X[4], HY, z * pp('qq', .4, -.05), COL.ink, end); text('=', X[1], HY, z * .7 * v, COL.ink, end); text('p', X[0], HY, z * v * (1 + .3 * beat('arr', .6)), AQUA, end); if (arr > .3) { const q = project([-.42, .1, 0]); text('p', q[0] - 40, q[1], 190 * pp('arr', .4, .15), AQUA, end); }
 }
 // ---- 3. far away it fades fast ----

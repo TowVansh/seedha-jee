@@ -16,7 +16,7 @@ class Hd(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, p): return str(B / "cues.js") if p.startswith("/cues.js") else super().translate_path(p)
     def log_message(self, *a): pass
 Hd.extensions_map = {**Hd.extensions_map, ".js": "text/javascript"}
-srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Hd, directory=str(HERE))); threading.Thread(target=srv.serve_forever, daemon=True).start()
+http.server.ThreadingHTTPServer.request_queue_size = 128; srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Hd, directory=str(HERE))); threading.Thread(target=srv.serve_forever, daemon=True).start()
 def session(fn):
     with sync_playwright() as p:
         b = p.chromium.launch(channel="chrome", headless=True, args=ARGS); g = b.new_page(); errs = []; g.on("pageerror", lambda e: errs.append(str(e))); g.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
