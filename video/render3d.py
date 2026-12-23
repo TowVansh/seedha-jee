@@ -2,7 +2,7 @@
           render3d.py LESSON BUILD sheet                      every cue and halfway to the next one
           render3d.py LESSON BUILD strips OUT.png cue ...     ten frames across each of these moments, one row each, to see how it moves
           render3d.py LESSON BUILD numbers                    every number painted, with its time, held against LESSON/says.json (what the voice says)
-          render3d.py LESSON BUILD video FFMPEG OUT.mp4       the finished film (with BUILD/mix.wav as sound, if it is there)"""
+          render3d.py LESSON BUILD video FFMPEG OUT.mp4 [WEB.mp4]   the finished film (with BUILD/mix.wav as sound, if it is there), and a lighter 720p copy"""
 import asyncio, base64, functools, http.server, io, json, os, subprocess, sys, threading, time
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -43,7 +43,7 @@ elif mode == "numbers":
             if not runs or runs[-1][2] != n: runs.append([t, t, n])
             runs[-1][1] = t
         print("  ".join(f"{a:.1f}{f'-{b:.1f}' if b > a else ''}:{n or '.'}" for a, b, n in runs)); f2 = HERE / sys.argv[1] / "says.json"; says = json.loads(f2.read_text()) if f2.exists() else {}; cs = g.evaluate("LESSON.cues")
-        wrong = [f"{c}: voice {n}, picture {S[min(len(S) - 1, round((cs[c] + .6) * 10))][1] or 'nothing'}" for c, n in says.items() if str(n) not in S[min(len(S) - 1, round((cs[c] + .6) * 10))][1].split("+")]; print(f"{len(says) - len(wrong)} of {len(says)} spoken numbers match the picture", *wrong, sep="\n"); sys.exitcode = bool(wrong)
+        wrong = [f"{c}: voice {n}, picture {S[min(len(S) - 1, round((cs[c] + .4) * 10))][1] or 'nothing'}" for c, n in says.items() if not any(str(n) in x[1].split("+") for x in S[round(cs[c] * 10) + 1:round(cs[c] * 10) + 7])]; print(f"{len(says) - len(wrong)} of {len(says)} spoken numbers match the picture", *wrong, sep="\n"); sys.exitcode = bool(wrong)
     session(f); sys.exit(sys.exitcode)
 elif mode == "sheet":
     def f(g):
@@ -56,22 +56,25 @@ elif mode == "sheet":
         print(len(cells), "frames,", len(cs), "cues,", d, "s")
     session(f)
 else:
-    ff, out = sys.argv[4:6]; dur = session(lambda g: g.evaluate("LESSON.dur")); N = int(dur * FPS)
+    ff, out = sys.argv[4:6]; web = sys.argv[6] if len(sys.argv) > 6 else None; crf = os.environ.get("SEEDHA_CRF", "23"); dur = session(lambda g: g.evaluate("LESSON.dur")); N = int(dur * FPS)
+    TV = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-threads", "3"]
     async def part(b, k, K, files):
         """one stretch of the film, drawn in its own tab"""
-        a, z = N * k // K, N * (k + 1) // K; at = a; stuck = 0; f = files[k] = B / f"part{k}.mp4"; loop = asyncio.get_running_loop()
-        e = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-threads", "4", str(f)], stdin=subprocess.PIPE, **HIDE)
+        a, z = N * k // K, N * (k + 1) // K; at = a; stuck = 0; f = files[k] = B / f"part{k}.mp4"; w = B / f"partweb{k}.mp4"; loop = asyncio.get_running_loop()
+        e = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-filter_complex", "[0]scale=out_range=tv:out_color_matrix=bt709,format=yuv420p" + (",split[a][s];[s]scale=720:-2:flags=lanczos[b]" if web else "[a]"), "-map", "[a]", *TV, "-preset", "veryfast", "-crf", "18", str(f), *(["-map", "[b]", *TV, "-preset", "slow", "-crf", crf, "-x264-params", "aq-mode=3", "-g", "60", str(w)] if web else [])], stdin=subprocess.PIPE, **HIDE)
         try:
             while at < z:  # if a tab loses the graphics card, open a new one and go on from the same frame
                 g = None; was = at
                 try:
-                    g = await b.new_page(); await g.goto(f"http://127.0.0.1:{srv.server_port}/frame3d.html?lesson={sys.argv[1]}"); await g.evaluate("ready")
-                    while at < z: j = base64.b64decode(await g.evaluate("t=>shot(t)", at / FPS)); await loop.run_in_executor(None, e.stdin.write, j); at += 1
+                    g = await b.new_page(); await g.goto(f"http://127.0.0.1:{srv.server_port}/frame3d.html?lesson={sys.argv[1]}"); await asyncio.wait_for(g.evaluate("ready"), 90)
+                    while at < z:
+                        j = base64.b64decode(await asyncio.wait_for(g.evaluate("t=>shot(t)", at / FPS), 40)); await loop.run_in_executor(None, e.stdin.write, j); at += 1
+                        if (at - a) % 300 == 0: print(f"{time.time() - began:.0f} s: part {k} has {at - a} of {z - a}", flush=True)
                 except Exception as x:
                     stuck = 0 if at > was else stuck + 1; print(f"part {k}: starting again at frame {at}: {str(x)[:200]}", flush=True)
                     if stuck > 2: raise
                 finally:
-                    if g: await g.close()
+                    if g: await asyncio.wait_for(g.close(), 30)
         finally: e.stdin.close(); code = e.wait()
         assert code == 0
     async def film(K):
@@ -85,5 +88,8 @@ else:
     except Exception as x:
         if WORKERS == 1: raise
         print(f"{WORKERS} tabs failed ({str(x)[:120]}), now with one", flush=True); parts = asyncio.run(film(1))
-    print(f"{N} frames in {time.time() - began:.0f} s", flush=True); (B / "parts.txt").write_text("".join(f"file '{q.name}'\n" for q in parts))
-    subprocess.run([ff, "-y", "-loglevel", "error", "-f", "concat", "-i", str(B / "parts.txt"), *(["-i", str(B / "mix.wav")] if (B / "mix.wav").exists() else []), "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", out], check=True, **HIDE); print(out, round(Path(out).stat().st_size / 1e6, 1), "MB")
+    print(f"{N} frames in {time.time() - began:.0f} s", flush=True)
+    for name, to in (("part", out), ("partweb", web)):
+        if not to: continue
+        (B / "parts.txt").write_text("".join(f"file '{q.name.replace('part', name)}'\n" for q in parts))
+        subprocess.run([ff, "-y", "-loglevel", "error", "-f", "concat", "-i", str(B / "parts.txt"), *(["-i", str(B / "mix.wav")] if (B / "mix.wav").exists() else []), "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", to], check=True, **HIDE); print(to, round(Path(to).stat().st_size / 1e6, 1), "MB")

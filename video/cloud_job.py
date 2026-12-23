@@ -44,9 +44,7 @@ def speed():
         sh(f"timeout 170 {PY} render3d.py {JOB['lesson']} {JOB['build']} shots {OUT}/speed_{gl}.png {' '.join(JOB['shots'])}", check=False, cwd=V, env={**os.environ, "SEEDHA_GL": gl})
 
 def draw():
-    for c in JOB["commands"]: sh(f"{PY} render3d.py {JOB['lesson']} {JOB['build']} {c}", cwd=V, env={**os.environ, "SEEDHA_GL": JOB["gl"], "SEEDHA_WORKERS": str(JOB.get("workers", 3))})
-    for f in (V / JOB["build"]).glob("film*.mp4"):  # a lighter copy for the page; aq-mode 3 spends the bits on the dark backgrounds
-        sh(f"ffmpeg -y -loglevel error -i {f} -vf scale=720:-2:flags=lanczos -c:v libx264 -preset slower -crf {JOB.get('crf', 25)} -x264-params aq-mode=3 -pix_fmt yuv420p -g 60 -movflags +faststart {f.with_name('web_' + f.name)}; ls -la {f.parent}")
+    for c in JOB["commands"]: sh(f"{PY} render3d.py {JOB['lesson']} {JOB['build']} {c}", cwd=V, env={**os.environ, "SEEDHA_GL": JOB["gl"], "SEEDHA_WORKERS": str(JOB.get("workers", 3)), "SEEDHA_CRF": str(JOB.get("crf", 23))})
     for f in (V / JOB["build"]).glob("*"):
         if f.suffix in (".png", ".mp4") and not f.name.startswith("part"): shutil.copy(f, OUT / f.name)
 for step in JOB["do"]: globals()[step]()

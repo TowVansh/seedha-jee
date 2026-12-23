@@ -7,6 +7,8 @@ export const C = id => { if (!(id in cues)) throw Error('no cue ' + id); return 
 export const p = (id, d = .5, lag = 0) => ease((t - C(id) - lag) / d), pp = (id, d = .45, lag = 0) => back((t - C(id) - lag) / d), beat = (id, d = .5, lag = 0) => bell((t - C(id) - lag) / d);
 /** when the line that begins like this begins */
 export const said = s => { const l = lines.find(x => x.text.startsWith(s)); if (!l) throw Error('no line ' + s); return l.t; }, hit = (at, d = .5) => bell((t - at) / d);
+/** a moment part of the way from one word to another, for words without a mark of their own */
+export const mid = (a, b, f) => mix(C(a), C(b), f), since = (at, d = .5) => ease((t - at) / d), pops = (at, d = .45) => back((t - at) / d);
 export const on = (a, b, fi = .3, fo = .3) => p(a, fi) * (1 - p(b, fo)), is = (a, b, l = 0, m = 0) => t >= C(a) + l && t < C(b) + m;
 /** a value that moves at each word: kf(start, ['word', to, seconds, lag], ...) */
 export const kf = (v, ...s) => { for (const [id, to, d = .6, lag = 0] of s) v = mix(v, to, p(id, d, lag)); return v; };

@@ -1,9 +1,9 @@
 """One command per stage of a lesson. The heavy parts happen in the cloud, from the pushed branch.
 Usage: make.py guess LESSON                       made-up word times, to draw the pictures before there is a voice             -> build_LESSON/cues.js
        make.py voice LESSON VOICE                 record it                                   -> build_LESSON/raw  (read the log: every line clear and natural?)
-       make.py sound LESSON [WORDS_PER_SECOND]    fit the recording, add sounds, check the numbers, draw the contact sheet  -> build_LESSON  (look at sheet.png)
+       make.py sound LESSON [WORDS_PER_SECOND]    place the words, fit the pace, add sounds, check the numbers, draw the contact sheet  -> build_LESSON  (look at sheet.png)
        make.py film LESSON POSTER_CUE+SECONDS     draw the film, add sound and captions, check it                          -> media/LESSON.mp4 .jpg .vtt
-Add "resume" to wait for a cloud run that was already sent. Set FFMPEG to the program, and SEEDHA_LISTEN to a Python that has faster_whisper."""
+Add "resume" to wait for a cloud run that was already sent. Set FFMPEG to the program, and SEEDHA_LISTEN to a Python that has torchaudio and faster_whisper."""
 import json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 V = Path(__file__).resolve().parent; stage, lesson = sys.argv[1:3]; more = sys.argv[3:]; B = V / f"build_{lesson}"; B.mkdir(exist_ok=True); FF = os.environ.get("FFMPEG", "ffmpeg"); LISTEN = os.environ.get("SEEDHA_LISTEN", sys.executable)
@@ -32,9 +32,9 @@ if stage == "guess":
     (B / "cues.js").write_text("globalThis.CUES=" + json.dumps({"dur": round(t + 2, 3), "cues": cues, "lines": said}, indent=1), encoding="utf-8"); print(f"{t + 2:.0f} s, {len(cues)} cues")
 if stage == "voice": cloud({"voices": more[:1], "do": ["voice"]}, B / "raw"); print((B / "raw" / f"{more[0]}.log").read_text(encoding="utf-8", errors="replace")[-9000:])
 if stage == "sound":
-    raw = next((B / "raw").rglob("voice.wav")).parent; go("fit.py", lesson, raw, B, more[0] if more else 3.3, FF); go("sound.py", lesson, B, FF)
+    raw = next((B / "raw").rglob("voice.wav")).parent; go("align.py", lesson, raw, py=LISTEN); go("fit.py", lesson, raw, B, more[0] if more else 3.3, FF); go("sound.py", lesson, B, FF)
     both = [subprocess.Popen([sys.executable, "render3d.py", lesson, B.name, *a], cwd=V, env=ENV, stdout=open(B / f"{a[0]}.txt", "w"), stderr=subprocess.STDOUT, **HIDE) for a in (("numbers",), ("sheet",))]; codes = [p.wait() for p in both]
     print((B / "numbers.txt").read_text(encoding="utf-8")[-1500:], (B / "sheet.txt").read_text(encoding="utf-8")[-300:]); sys.exit(any(codes))
 if stage == "film":
-    cloud({"build": B.name, "files": {f"{B.name}/cues.js": (B / "cues.js").read_text(encoding="utf-8")}, "gl": "vulkan", "workers": 3, "crf": 23, "commands": [f"video ffmpeg {B.name}/film.mp4"], "do": ["graphics", "draw"]}, B / "film")
+    cloud({"build": B.name, "files": {f"{B.name}/cues.js": (B / "cues.js").read_text(encoding="utf-8")}, "gl": "vulkan", "workers": 3, "crf": 23, "commands": [f"video ffmpeg {B.name}/film.mp4 {B.name}/web_film.mp4"], "do": ["graphics", "draw"]}, B / "film")
     media = V.parent / "media"; go("finish.py", B, B / "film" / "web_film.mp4", media, lesson, more[0], FF); go("check_film.py", lesson, B, media / f"{lesson}.mp4", FF, "listen", py=LISTEN); print(round((media / f"{lesson}.mp4").stat().st_size / 1e6, 1), "MB")

@@ -16,7 +16,9 @@ A 148-second narrated 3D video where almost every spoken word has its own pictur
 - `video/kit.js`: the shared look (charges, arrows, surfaces, window, hand, lettering), drawn with three.js
 - `video/field.js`: field lines and surfaces; every number on screen is counted from these
 - `video/voice.py`, `video/speak.py`: speech from a made-up teacher voice (Qwen3-TTS, Apache 2.0) and the time of each word (Whisper)
-- `video/fit.py`: moves a picture's time out of a pause to where its word starts, and speeds up a slow reading a little
+- `video/align.py`: finds exactly when each marked word starts (forced alignment)
+- `video/fit.py`: speeds up a slow reading a little
+- `video/clock.js`: moving pictures on words, shared by lessons
 - `video/sound.py`: quiet sound effects under the voice
 - `video/render3d.py`: contact sheets, a list of every number painted, and the film
 - `video/cloud.py`: sends the heavy steps to a free Kaggle machine
