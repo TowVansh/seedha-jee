@@ -21,12 +21,17 @@ def page(name, title, about, desc, body, scripts=(), attrs=""):
 <footer class="band"><div class="wrap"><p>Seedha JEE. No login. Your answers stay on this device unless you send them. Written and built with AI assistance; the numbers are checked by independent calculation. Found a mistake? Tell the person who sent you this.</p></div></footer>
 {"".join(f'<script src="{s}"></script>' + chr(10) for s in scripts)}</body></html>
 """, encoding="utf-8", newline="\n")
+groups = []  # lessons of one chapter, in order
+for l in L:
+    if not groups or groups[-1][0]["chapter"] != l["chapter"]: groups.append([])
+    groups[-1].append(l)
+place = {l["id"]: (k + 1, len(g)) for g in groups for k, l in enumerate(g)}; subjects = [s for s in dict.fromkeys(l["subject"] for l in L)]
 for i, l in enumerate(L):
     t, n, name = e(l["title"]), l["id"], f'{l["title"]} in {l["secs"]} seconds'; after = L[i + 1] if i + 1 < len(L) else None
-    step = lambda k, sign: f'<a class="step" href="{L[k]["id"]}.html" title="{e(L[k]["title"])}" aria-label="Lesson {k + 1}: {e(L[k]["title"])}">{sign}</a>' if 0 <= k < len(L) else f'<span class="step off" aria-hidden="true">{sign}</span>'
+    step = lambda k, sign: f'<a class="step" href="{L[k]["id"]}.html" title="{e(L[k]["title"])}" aria-label="{"Next" if sign == "›" else "Back"}: {e(L[k]["title"])}">{sign}</a>' if 0 <= k < len(L) else f'<span class="step off" aria-hidden="true">{sign}</span>'
     buttons = "".join(f'<button value="{"right" if k == l["right"] else "wrong"}">{e(c)}</button>' for k, c in enumerate(l["choices"]))
     page(n, name, l["about"], f'{l["title"]} for JEE in a {l["secs"]}-second 3D video. No login, no intro speech.', f"""<header class="band hero"><div class="wrap two">
-  <div><nav aria-label="Lessons"><a class="brand" href="./">Seedha JEE</a><span>{i + 1} of {len(L)}</span>{step(i - 1, "‹")}{step(i + 1, "›")}</nav>
+  <div><nav aria-label="Lessons"><a class="brand" href="./">Seedha JEE</a><span>{f'{place[n][0]} of {place[n][1]}' if place[n][1] > 1 else e(l['subject'])}</span>{step(i - 1, "‹")}{step(i + 1, "›")}</nav>
     <h1>{e(name)}</h1><p>No reading. Press play.</p><p class="row"><a class="btn" href="#check">Skip to questions</a></p></div>
   <div class="screen"><video id="vid" data-ask="{l["ask"]}" data-go="{l["go"]}" data-secs="{l["secs"]}" controls playsinline preload="metadata" poster="media/{n}.jpg" width="720" height="1280"><source src="media/{n}.mp4" type="video/mp4"><track kind="captions" src="media/{n}.vtt" srclang="en" label="English"></video>
     <div id="ask" hidden role="group" aria-labelledby="asked"><p id="asked">{e(l["question"])}</p>{buttons}<button value="skipped">Show me</button></div></div>
@@ -45,9 +50,8 @@ for i, l in enumerate(L):
     <div class="row"><button id="copy">Copy result</button><a class="btn" id="wa" href="https://wa.me/" rel="noopener">Send on WhatsApp</a></div><p id="copied" role="status"></p></div>
 </div></section>
 </main>""", [f"questions-{n}.js", *l["scripts"], "lesson.js", f"{n}.js"], f' data-lesson="{n}" data-title="{t}"')
-cards = "\n".join(f'  <li><a href="{l["id"]}.html" data-id="{l["id"]}"><span class="pic"><img src="media/{l["id"]}.jpg" alt="" width="720" height="1280"><i class="play"></i><i class="seen"></i></span><b>{i + 1}. {e(l["title"])}</b><span>{l["secs"]} seconds</span></a></li>' for i, l in enumerate(L))
-page("index", "Seedha JEE", "Home page of Seedha JEE, short 3D video lessons for JEE physics where almost every spoken word has its own picture. Lists the lessons in order with length and progress. Bold yellow page.", "JEE physics in short 3D videos. No login, no intro speech.", f"""<header class="band hero home"><div class="wrap"><p class="brand">Seedha JEE</p><h1>Physics you watch, not read</h1></div></header>
-<main><section class="band"><div class="wrap"><h2>Electrostatics</h2><ol id="cards">
-{cards}
-</ol></div></section></main>""", ["home.js"])
+card = lambda l: f'  <li><a href="{l["id"]}.html" data-id="{l["id"]}"><span class="pic"><img src="media/{l["id"]}.jpg" alt="" width="720" height="1280"><i class="play"></i><i class="seen"></i></span><b>{f'{place[l["id"]][0]}. ' if place[l["id"]][1] > 1 else ""}{e(l["title"])}</b><span>{l["secs"]} seconds</span></a></li>'
+what = {"Physics": "Physics"}.get(" ".join(subjects), "JEE"); part = lambda g: f'<section class="band"><div class="wrap"><h2>{e(g[0]["subject"])}: {e(g[0]["chapter"])}</h2><ol class="cards">' + "\n" + "\n".join(map(card, g)) + "\n</ol></div></section>"
+page("index", "Seedha JEE", f"Home page of Seedha JEE, short 3D video lessons for JEE {', '.join(s.lower() for s in subjects)} where almost every spoken word has its own picture. Lists the lessons by chapter with length and progress. Bold yellow page.", f"JEE {', '.join(s.lower() for s in subjects)} in short 3D videos. No login, no intro speech.", f"""<header class="band hero home"><div class="wrap"><p class="brand">Seedha JEE</p><h1>{what} you watch, not read</h1></div></header>
+<main>{chr(10).join(map(part, groups))}</main>""", ["home.js"])
 print("pages:", ", ".join(["index", *(l["id"] for l in L)]))

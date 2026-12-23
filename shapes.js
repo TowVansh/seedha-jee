@@ -1,0 +1,29 @@
+// Shapes of Molecules page: choose bonds and lone pairs, turn the molecule, see the shape that is left.
+{
+const { $, goals } = globalThis.Lesson, RAD = Math.PI / 180, S = 104, CX = 220, CY = 165, stage = $('stage');
+/** a direction: down degrees away from straight up, round degrees about the vertical */
+const dir = (down, round) => [Math.sin(down * RAD) * Math.cos(round * RAD), Math.cos(down * RAD), Math.sin(down * RAD) * Math.sin(round * RAD)], ring = (n, down, from = 90) => Array.from({ length: n }, (_, i) => dir(down, from + 360 * i / n)), TETRA = Math.acos(-1 / 3) / RAD, UP = dir(0, 0), DOWN = dir(180, 0);
+/** where the pairs settle: lone pairs take the first places, bonds the rest */
+const PLACES = { 2: [dir(90, 0), dir(90, 180)], 3: [UP, dir(120, 0), dir(120, 180)], 4: [UP, ...ring(3, TETRA)], 5: [...ring(3, 90), UP, DOWN], 6: [UP, DOWN, ...ring(4, 90, 45)] };
+const BENT = (a, back) => [dir(180 - a / 2, 0), dir(180 - a / 2, 180), ...back], REAL = { '2,1': [UP, ...BENT(119, [])], '3,1': [UP, ...ring(3, Math.acos(-Math.sqrt((Math.cos(107 * RAD) + .5) / 1.5)) / RAD)], '2,2': [dir(57, 90), dir(57, 270), ...BENT(104.5, [])] };
+const SHAPES = { '2,0': ['Straight line', 'linear', 'BeCl₂, 180°'], '3,0': ['Flat triangle', 'trigonal planar', 'BF₃, 120°'], '2,1': ['Bent', 'bent', 'SO₂, 119°'], '4,0': ['Tetrahedron', 'tetrahedral', 'CH₄, 109.5°'], '3,1': ['Pyramid', 'trigonal pyramidal', 'NH₃, 107°'], '2,2': ['Bent', 'bent', 'H₂O, 104.5°'], '5,0': ['Double pyramid', 'trigonal bipyramidal', 'PCl₅, 120° and 90°'], '4,1': ['See-saw', 'see-saw', 'SF₄'], '3,2': ['T shape', 'T-shaped', 'ClF₃'], '2,3': ['Straight line', 'linear', 'XeF₂, 180°'], '6,0': ['Octahedron', 'octahedral', 'SF₆, 90°'], '5,1': ['Square pyramid', 'square pyramidal', 'BrF₅'], '4,2': ['Flat square', 'square planar', 'XeF₄, 90°'] };
+const goal = goals([['pyramid', 'Make a pyramid.', '3 bonds and 1 lone pair. That is ammonia.'], ['square', 'Make a flat square.', '4 bonds and 2 lone pairs on opposite sides. That is XeF₄.'], ['line', 'Make a straight line out of 5 pairs.', '2 bonds and 3 lone pairs. The lone ones fill the middle triangle, as in XeF₂.']]);
+let b = 4, l = 0, yaw = .5, pitch = .3, hidden = false;
+const view = v => { const c = Math.cos(yaw), s = Math.sin(yaw), x = v[0] * c + v[2] * s, z = v[2] * c - v[0] * s, y = v[1] * Math.cos(pitch) - z * Math.sin(pitch), q = v[1] * Math.sin(pitch) + z * Math.cos(pitch), f = 1 / (1 - .17 * q); return [CX + S * x * f, CY - S * y * f, q, f]; }, places = () => REAL[`${b},${l}`] || PLACES[b + l], n1 = v => v.toFixed(1);
+/** a pink balloon from the middle outwards */
+const cloud = d => { const [x, y, z, f] = view(d.map(v => v * .74)), r = 27 * f, L = Math.hypot(x - CX, y - CY); let s = `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="#ff7ac8" stroke="var(--ink)" stroke-width="2"/>`; if (L > r + 4) { const a = Math.atan2(CY - y, CX - x), g = Math.acos(r / L), p = q => `${n1(x + r * Math.cos(a + q))} ${n1(y + r * Math.sin(a + q))}`; s = `<path d="M${CX} ${CY}L${p(g)}A${n1(r)} ${n1(r)} 0 1 1 ${p(-g)}Z" fill="#ff7ac8" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`; } return [z, s + [-7, 7].map(q => `<circle cx="${n1(x + q * f)}" cy="${n1(y)}" r="${n1(4 * f)}" fill="#16140d"/>`).join('')]; };
+const stick = d => { const [x, y, z, f] = view(d); return [z, `<path d="M${CX} ${CY}L${n1(x)} ${n1(y)}" stroke="var(--ink)" stroke-width="${n1(7 * f)}" stroke-linecap="round"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(17 * f)}" fill="#8fdc55" stroke="var(--ink)" stroke-width="2.5"/>`]; };
+const draw = () => {
+  const P = places(), parts = [[0, `<circle cx="${CX}" cy="${CY}" r="22" fill="#a985ff" stroke="var(--ink)" stroke-width="2.5"/>`], ...P.slice(l).map(stick), ...(hidden ? [] : P.slice(0, l).map(cloud))]; stage.innerHTML = parts.sort((p, q) => p[0] - q[0]).map(p => p[1]).join('');
+  const [name, exam, like] = SHAPES[`${b},${l}`]; $('net').textContent = name; $('far').textContent = `Exam name: ${exam}. Like ${like}. ${b + l} pairs in all.`; $('bN').textContent = `${b} bonds`; $('lN').textContent = l === 1 ? '1 lone pair' : `${l || 'no'} lone pairs`; $('hide').setAttribute('aria-pressed', hidden); $('hide').disabled = !l;
+  for (const [k, off] of [['b-', b < 3], ['b+', b > 5], ['l-', !l], ['l+', l > 2]]) document.querySelector(`[data-n="${k}"]`).disabled = off;
+};
+/** no more than six pairs fit; the other kind makes room */
+const change = (kind, by) => { if (kind === 'b') { b += by; while (!SHAPES[`${b},${l}`]) l--; } else { l += by; while (!SHAPES[`${b},${l}`]) b--; } if (!l) hidden = false; draw(); const k = `${b},${l}`; if (k === '3,1') goal('pyramid'); if (k === '4,2') goal('square'); if (k === '2,3') goal('line'); };
+document.querySelectorAll('[data-n]').forEach(x => { x.onclick = () => change(x.dataset.n[0], x.dataset.n[1] === '+' ? 1 : -1); }); $('hide').onclick = () => { hidden = !hidden; draw(); };
+// sideways turns it, up and down still scrolls the page
+stage.style.touchAction = 'pan-y'; stage.style.cursor = 'grab'; let from = null; const turn = (dx, dy = 0) => { yaw += dx; pitch = Math.max(-1.2, Math.min(1.2, pitch + dy)); draw(); };
+stage.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY]; stage.setPointerCapture(e.pointerId); }); stage.addEventListener('pointermove', e => { if (!from) return; turn((e.clientX - from[0]) * .011, e.pointerType === 'mouse' ? (e.clientY - from[1]) * .011 : 0); from = [e.clientX, e.clientY]; }); for (const x of ['pointerup', 'pointercancel']) stage.addEventListener(x, () => { from = null; });
+stage.addEventListener('keydown', e => { const d = { ArrowLeft: [-.2], ArrowRight: [.2], ArrowUp: [0, -.2], ArrowDown: [0, .2] }[e.key]; if (d) { e.preventDefault(); turn(...d); } });
+draw(); globalThis.Build = { places, turned: () => [yaw, pitch] };
+}

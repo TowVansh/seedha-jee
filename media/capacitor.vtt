@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00.278 --> 00:05.770
+Slide a plastic slab between two charged plates. Does the voltage change? That depends on one wire.
+
+00:06.030 --> 00:13.479
+Take two metal plates, with a gap between them. A battery takes charge off one, and piles it on the other. That is a capacitor.
+
+00:13.738 --> 00:22.531
+Now think of a water tank. The height of the water is the voltage. The water itself is the charge. And how wide the tank is, that is the capacitance.
+
+00:22.791 --> 00:24.819
+So the charge is C times V.
+
+00:25.479 --> 00:35.135
+Filling it costs energy. The first drop is not lifted at all. The last one goes all the way up. On average, half the height. So the energy is half Q V.
+
+00:35.794 --> 00:40.914
+Want a wider tank? Take bigger plates. Or bring them closer. That is area over distance.
+
+00:41.573 --> 00:49.955
+Now slide the plastic in. It is a dielectric. The charges inside it shift, and cancel part of the field. The tank gets three times as wide.
+
+00:50.215 --> 00:55.804
+If the battery is connected, it holds the height. So more charge flows in. Three times the charge.
+
+00:56.064 --> 01:03.234
+If the battery is gone, nothing can flow in. The same water, in a wider tank. So the voltage drops to one third.
+
+01:03.993 --> 01:10.060
+Now the exam. The battery is gone. Pull the plates twice as far apart. What happens to the voltage?
+
+01:10.319 --> 01:16.514
+The tank gets half as wide. It is the same water, so it stands twice as high. Twice the voltage.
+
+01:16.774 --> 01:19.485
+And twice the energy, because you had to pull.
+
+01:20.244 --> 01:26.339
+Your turn. Put the battery back. Pull the plates twice as far apart again. What happens to the charge?
+
+01:29.376 --> 01:33.768
+The battery holds the height. The tank is half as wide. So there is half the charge.
+
+01:34.527 --> 01:39.702
+That is the trick. Battery on, the voltage stays. Battery off, the charge stays.

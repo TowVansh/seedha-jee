@@ -13,7 +13,9 @@
   "scripts": [
    "physics.js"
   ],
-  "about": "A short 3D video lesson on Coulomb's Law for JEE, with practice below. Students watch, drag a charge to the place where it feels no force, and answer questions that explain each mistake. Bold yellow page with red and blue charges."
+  "about": "A short 3D video lesson on Coulomb's Law for JEE, with practice below. Students watch, drag a charge to the place where it feels no force, and answer questions that explain each mistake. Bold yellow page with red and blue charges.",
+  "subject": "Physics",
+  "chapter": "Electrostatics"
  },
  {
   "id": "efield",
@@ -27,7 +29,9 @@
   ],
   "right": 2,
   "scripts": [],
-  "about": "A short 3D video lesson on the electric field for JEE, with practice below. Students watch, empty and flip charges on the corners of a hexagon to change the field at its centre, and answer questions that explain each mistake. Bold yellow page with red and blue charges."
+  "about": "A short 3D video lesson on the electric field for JEE, with practice below. Students watch, empty and flip charges on the corners of a hexagon to change the field at its centre, and answer questions that explain each mistake. Bold yellow page with red and blue charges.",
+  "subject": "Physics",
+  "chapter": "Electrostatics"
  },
  {
   "id": "gauss",
@@ -43,7 +47,9 @@
   "scripts": [
    "physics.js"
   ],
-  "about": "A short 3D video lesson on electric flux and Gauss's Law for JEE, with practice below. Students watch, drag charges in and out of a sphere, solve a cube-corner problem step by step and answer questions that explain each mistake. Bold yellow page with red and blue charges."
+  "about": "A short 3D video lesson on electric flux and Gauss's Law for JEE, with practice below. Students watch, drag charges in and out of a sphere, solve a cube-corner problem step by step and answer questions that explain each mistake. Bold yellow page with red and blue charges.",
+  "subject": "Physics",
+  "chapter": "Electrostatics"
  },
  {
   "id": "sheets",
@@ -57,7 +63,9 @@
   ],
   "right": 2,
   "scripts": [],
-  "about": "A short 3D video lesson on the field of a long wire, a big sheet and a hollow ball for JEE, with practice below. Students watch, drag a charge away from each shape while a graph shows the field at every distance, and answer questions that explain each mistake. Bold yellow page with red charges."
+  "about": "A short 3D video lesson on the field of a long wire, a big sheet and a hollow ball for JEE, with practice below. Students watch, drag a charge away from each shape while a graph shows the field at every distance, and answer questions that explain each mistake. Bold yellow page with red charges.",
+  "subject": "Physics",
+  "chapter": "Electrostatics"
  },
  {
   "id": "potential",
@@ -71,7 +79,9 @@
   ],
   "right": 2,
   "scripts": [],
-  "about": "A short 3D video lesson on electric potential for JEE, with practice below. Potential is shown as the height of a landscape with hills and holes. Students watch, flip two charges and walk a small one along the ground to compare height and slope, and answer questions that explain each mistake. Bold yellow page with red and blue charges."
+  "about": "A short 3D video lesson on electric potential for JEE, with practice below. Potential is shown as the height of a landscape with hills and holes. Students watch, flip two charges and walk a small one along the ground to compare height and slope, and answer questions that explain each mistake. Bold yellow page with red and blue charges.",
+  "subject": "Physics",
+  "chapter": "Electrostatics"
  },
  {
   "id": "dipole",
@@ -85,7 +95,9 @@
   ],
   "right": 1,
   "scripts": [],
-  "about": "A short 3D video lesson on the electric dipole for JEE, with practice below. Students watch, turn a dipole in a uniform field and see its energy as a ball on a hill, and answer questions that explain each mistake. Bold yellow page with red and blue charges."
+  "about": "A short 3D video lesson on the electric dipole for JEE, with practice below. Students watch, turn a dipole in a uniform field and see its energy as a ball on a hill, and answer questions that explain each mistake. Bold yellow page with red and blue charges.",
+  "subject": "Physics",
+  "chapter": "Electrostatics"
  },
  {
   "id": "conductor",
@@ -99,7 +111,9 @@
   ],
   "right": 1,
   "scripts": [],
-  "about": "A short 3D video lesson on conductors for JEE, with practice below: no field inside metal, charge on the surface, one voltage, and why a car is safe in lightning. Students watch, resize one of two joined metal balls to see how they share charge, and answer questions that explain each mistake. Bold yellow page with metal balls and red charges."
+  "about": "A short 3D video lesson on conductors for JEE, with practice below: no field inside metal, charge on the surface, one voltage, and why a car is safe in lightning. Students watch, resize one of two joined metal balls to see how they share charge, and answer questions that explain each mistake. Bold yellow page with metal balls and red charges.",
+  "subject": "Physics",
+  "chapter": "Electrostatics"
  },
  {
   "id": "capacitor",
@@ -113,7 +127,9 @@
   ],
   "right": 0,
   "scripts": [],
-  "about": "A short 3D video lesson on capacitors for JEE, with practice below. A capacitor is shown as a water tank: height is voltage, width is capacitance, water is charge. Students watch, slide a slab in, pull the plates apart with the battery on or off, and answer questions that explain each mistake. Bold yellow page with red and blue plates."
+  "about": "A short 3D video lesson on capacitors for JEE, with practice below. A capacitor is shown as a water tank: height is voltage, width is capacitance, water is charge. Students watch, slide a slab in, pull the plates apart with the battery on or off, and answer questions that explain each mistake. Bold yellow page with red and blue plates.",
+  "subject": "Physics",
+  "chapter": "Electrostatics"
  },
  {
   "id": "combo",
@@ -127,6 +143,40 @@
   ],
   "right": 3,
   "scripts": [],
-  "about": "A short 3D video lesson on capacitors in series and parallel for JEE, with practice below. Capacitors are shown as water tanks that stand side by side or on top of each other. Students watch, change two capacitors and see the one that acts the same, and answer questions that explain each mistake. Bold yellow page with blue water tanks."
+  "about": "A short 3D video lesson on capacitors in series and parallel for JEE, with practice below. Capacitors are shown as water tanks that stand side by side or on top of each other. Students watch, change two capacitors and see the one that acts the same, and answer questions that explain each mistake. Bold yellow page with blue water tanks.",
+  "subject": "Physics",
+  "chapter": "Electrostatics"
+ },
+ {
+  "id": "complex",
+  "title": "Complex Numbers",
+  "question": "What is i²⁰²⁶?",
+  "choices": [
+   "1",
+   "i",
+   "−1",
+   "−i"
+  ],
+  "right": 2,
+  "scripts": [],
+  "subject": "Maths",
+  "chapter": "Complex Numbers",
+  "about": "A short 3D video lesson on complex numbers for JEE maths, with practice below. Multiplying is shown as stretching and turning, and i as a quarter turn. Students watch, drag a number and see all its powers, and answer questions that explain each mistake. Bold yellow page with arrows turning on a circle."
+ },
+ {
+  "id": "shapes",
+  "title": "Shapes of Molecules",
+  "question": "What shape is it?",
+  "choices": [
+   "Tetrahedron",
+   "See-saw",
+   "Flat square",
+   "Pyramid"
+  ],
+  "right": 2,
+  "scripts": [],
+  "subject": "Chemistry",
+  "chapter": "Chemical Bonding",
+  "about": "A short 3D video lesson on the shapes of molecules (VSEPR) for JEE chemistry, with practice below. Pairs of electrons are shown as balloons that push each other apart. Students watch, build molecules from bonds and lone pairs and turn them, and answer questions that explain each mistake. Bold yellow page with a molecule in green, purple and pink."
  }
 ]

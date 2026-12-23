@@ -1,5 +1,5 @@
 """Use the site like a student would. Usage: py test/page_check.py URL OUTDIR [phone|desk|dark] [PAGE]     URL ends with /; pages: home, or a lesson's name"""
-import sys, pathlib
+import sys, math, pathlib
 from playwright.sync_api import sync_playwright
 url, out = sys.argv[1], pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True); only = sys.argv[3:]
 # what each lesson's lab must do: the result line has to come out right
@@ -73,6 +73,17 @@ def combo(c, g, w, name, t):
     done = lambda: g.locator("#goals .done").count(); assert t("net") == "Together: 7 µF" and "24 µC and 60 µC" in t("far") and done() == 0, (t("net"), t("far")); g.locator("#a").fill("3"); g.locator("#b").fill("6"); assert t("net") == "Together: 9 µF" and done() == 0
     g.click("#kinds [data-k=ser]"); assert t("net") == "Together: 2 µF" and "24 µC in both" in t("far") and done() == 2, (t("net"), t("far")); g.locator("#lab").screenshot(path=out / f"combo-{name}-series.png"); g.locator("#a").fill("2"); assert t("net") == "Together: 1.5 µF"
     g.click("#kinds [data-k=par]"); assert done() == 3 and "24 µC and 72 µC" in t("far"), t("far"); g.locator("#a").fill("6"); assert t("net") == "Together: 12 µF"; g.locator("#lab").screenshot(path=out / f"combo-{name}-wide.png"); g.locator("#a").fill("1")
+def complex(c, g, w, name, t):
+    done, at = lambda: g.locator("#goals .done").count(), spot(g); assert t("net") == "w: size 1 at 45°" and "size 1 at 90°" in t("far") and done() == 0, (t("net"), t("far")); on = lambda r, d: (220 + 100 * r * math.cos(math.radians(d)), 165 - 100 * r * math.sin(math.radians(d)))
+    for i, (r, d, net, far) in enumerate([(1, 90, "w: size 1 at 90°", "w² is size 1 at 180°"), (1, 240, "w: size 1 at 240°", "w³ is back at 1"), (.8, 30, "w: size 0.8 at 30°", "size 0.64 at 60°")]):
+        drag, swipe = dragged(c, g, w, name); drag(at(), on(r, d)); assert t("net") == net and far in t("far") and done() == i + 1, (t("net"), t("far"), done()); g.locator("#lab").screenshot(path=out / f"complex-{name}-{d}.png")
+    swipe and swipe((40, 300)); g.click("#reset"); g.locator("#hT").focus(); [g.keyboard.press("ArrowLeft") for _ in range(3)]; g.keyboard.press("ArrowUp"); assert t("net") == "w: size 1.1 at 90°", t("net")
+def shapes(c, g, w, name, t):
+    done, press = lambda: g.locator("#goals .done").count(), lambda k: g.click(f"[data-n='{k}']"); assert t("net") == "Tetrahedron" and "CH₄, 109.5°" in t("far") and done() == 0, (t("net"), t("far")); shot = lambda s: g.locator("#lab").screenshot(path=out / f"shapes-{name}-{s}.png"); seen = set()
+    press("b-"); assert t("net") == "Flat triangle"; press("l+"); assert t("net") == "Pyramid" and "trigonal pyramidal" in t("far") and done() == 1, t("net"); shot("pyramid"); press("b+"); assert t("net") == "See-saw"; press("l+"); assert t("net") == "Flat square" and done() == 2, t("net"); shot("square"); g.click("#hide"); shot("hidden"); g.click("#hide")
+    press("l+"); assert t("net") == "Straight line" and "XeF₂" in t("far") and done() == 3, t("net"); shot("line"); before = g.evaluate("Build.turned()"); drag, swipe = dragged(c, g, w, name); drag((120, 165), (260, 165)); assert abs(g.evaluate("Build.turned()")[0] - before[0]) > .5, "sideways does not turn it"; swipe and swipe((220, 300))
+    for k in ["l-", "l-", "l-", "b+", "b+", "b+", "b+", "l+", "b-", "b-", "b-", "l+"]: press(k); seen.add(t("net"))
+    assert {"Octahedron", "Square pyramid", "Bent"} <= seen and g.locator("[data-n]:disabled").count() == 1, seen
 def lesson(c, g, w, name, page, errs):
     g.goto(f"{url}{page}.html"); g.wait_for_timeout(500); t = lambda i: g.inner_text("#" + i)
     assert g.evaluate("document.documentElement.scrollWidth") <= w, "page is too wide"; g.screenshot(path=out / f"{page}-{name}-top.png")
@@ -97,13 +108,13 @@ with sync_playwright() as p:
         if only and name != only[0]: continue
         c = b.new_context(viewport={"width": w, "height": h}, has_touch=name != "desk", is_mobile=name != "desk", color_scheme="dark" if dark else "light"); g = c.new_page(); errs = []
         g.on("pageerror", lambda e: errs.append(str(e))); g.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-        g.goto(url); pages = g.evaluate("[...document.querySelectorAll('#cards a')].map(a=>a.dataset.id)")
+        g.goto(url); pages = g.evaluate("[...document.querySelectorAll('.cards a')].map(a=>a.dataset.id)")
         for page in pages:
             if only[1:] and page != only[1]: continue
             lesson(c, g, w, name, page, errs); assert not errs, errs; print(name, page, "ok", flush=True)
         if not only[1:] or only[1] == "home":
             g.goto(url); g.wait_for_timeout(600); assert g.evaluate("document.documentElement.scrollWidth") <= w, "page is too wide"; assert g.evaluate("[...document.images].every(i=>i.complete&&i.naturalWidth)"), "a poster is missing"; g.screenshot(path=out / f"home-{name}.png", full_page=True)
-            for i in range(g.locator("#cards a").count()): g.goto(url); g.locator("#cards a").nth(i).click(); g.wait_for_selector("#vid")
+            for i in range(g.locator(".cards a").count()): g.goto(url); g.locator(".cards a").nth(i).click(); g.wait_for_selector("#vid")
             assert not errs, errs; print(name, "home ok", flush=True)
         c.close()
     b.close()
