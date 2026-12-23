@@ -70,7 +70,7 @@ else:
     async def part(b, k, K, files):
         """one stretch of the film, drawn in its own tab"""
         a, z = N * k // K, N * (k + 1) // K; at = a; stuck = 0; f = files[k] = B / f"part{k}.mp4"; w = B / f"partweb{k}.mp4"; loop = asyncio.get_running_loop()
-        e = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-filter_complex", "[0]scale=out_range=tv:out_color_matrix=bt709,format=yuv420p" + (",split[a][s];[s]scale=720:-2:flags=lanczos[b]" if web else "[a]"), "-map", "[a]", *TV, "-preset", "veryfast", "-crf", "18", str(f), *(["-map", "[b]", *TV, "-preset", "slow", "-crf", crf, "-x264-params", "aq-mode=3", "-g", "60", str(w)] if web else [])], stdin=subprocess.PIPE, **HIDE)
+        e = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-filter_complex", "[0]scale=out_range=tv:out_color_matrix=bt709,format=yuv420p" + (",split[a][s];[s]scale=720:-2:flags=lanczos[b]" if web else "[a]"), "-map", "[a]", *TV, "-preset", "veryfast", "-crf", "18", str(f), *(["-map", "[b]", *TV, "-preset", "slow", "-crf", crf, "-maxrate", "1600k", "-bufsize", "3200k", "-x264-params", "aq-mode=3", "-g", "60", str(w)] if web else [])], stdin=subprocess.PIPE, **HIDE)
         try:
             while at < z:  # if a tab loses the graphics card, open a new one and go on from the same frame
                 g = None; was = at
