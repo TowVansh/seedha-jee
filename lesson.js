@@ -6,7 +6,10 @@ const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth(
 // ---- saved on this device only ----
 let S = { days: [], secs: 0, picks: {}, vote: '', goals: {} };
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object') S = { ...S, ...o }; } catch {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const core = [...Q.steps, ...Q.quiz], clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+function first(a) { return a.filter(q => (S.picks[q.id] || [])[0] === 0).length; }
+function tried(a) { return a.filter(q => (S.picks[q.id] || []).length).length; }
+const save = () => { S.marks = [first(core), tried(core), core.length]; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const markDay = () => { const t = today(); if (!S.days.includes(t)) { S.days.push(t); save(); } };
 markDay();
 let last = Date.now();
@@ -38,22 +41,21 @@ document.addEventListener('click', e => {
 });
 
 // ---- result ----
-const first = a => a.filter(q => (S.picks[q.id] || [])[0] === 0).length, tried = a => a.filter(q => (S.picks[q.id] || []).length).length;
 function showResult() {
-  const core = [...Q.steps, ...Q.quiz], min = Math.max(1, Math.round(S.secs / 60)), v = { this: 'a page to drag', video: 'a video like this', lecture: 'a full lecture' }[S.vote];
+  const min = Math.max(1, Math.round(S.secs / 60)), v = { this: 'a page to drag', video: 'a video like this', lecture: 'a full lecture' }[S.vote];
   $('score').textContent = `${first(core)} of ${core.length} right first try`;
   $('scoreNote').textContent = tried(core) < core.length ? `${core.length - tried(core)} still to answer above.` : `Extra practice: ${first(Q.extra)} right of ${tried(Q.extra)} tried.`;
-  const m = `${L.title}. Video watched: ${Math.round((S.seen || 0) * 100)}%, its question: ${S.turn || 'not reached'}. Questions: ${first(core)}/${core.length} first try, answered ${tried(core)}/${core.length}. Extra: ${first(Q.extra)}/${tried(Q.extra)}. Time: ${min} min. Days opened: ${S.days.length}. Next topic: ${v || 'no choice yet'}.`;
+  const m = `${L.title}. Video watched: ${Math.round((S.seen || 0) * 100)}%${S.at && S.seen < .97 ? `, stopped at ${clock(S.at)}` : ''}, its question: ${S.turn || 'not reached'}. Questions: ${first(core)}/${core.length} first try, answered ${tried(core)}/${core.length}. Extra: ${first(Q.extra)}/${tried(Q.extra)}. Time: ${min} min. Days opened: ${S.days.length}. Next topic: ${v || 'no choice yet'}.`;
   if ($('msg').textContent !== m) { $('msg').textContent = m; $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(m); }
 }
 document.querySelectorAll('[name=vote]').forEach(r => { r.checked = r.value === S.vote; r.onchange = () => { S.vote = r.value; save(); showResult(); }; });
 // share of the video really played, not skipped over
 const vid = $('vid');
-vid.addEventListener('timeupdate', () => { let s = 0; for (let i = 0; i < vid.played.length; i++) s += vid.played.end(i) - vid.played.start(i); const k = vid.duration ? Math.min(1, s / vid.duration) : 0; last = Date.now(); if (k > (S.seen || 0) + .01 || (k > .985 && S.seen !== 1)) { S.seen = k > .985 ? 1 : k; save(); showResult(); } });
+vid.addEventListener('timeupdate', () => { let s = 0; for (let i = 0; i < vid.played.length; i++) s += vid.played.end(i) - vid.played.start(i); const k = vid.duration ? Math.min(1, s / vid.duration) : 0; last = Date.now(); S.at = Math.floor(vid.currentTime); if (k > (S.seen || 0) + .01 || (k > .985 && S.seen !== 1)) { S.seen = k > .985 ? 1 : k; save(); showResult(); } });
 // the video stops at its own question and waits for a tap, then shows the answer; in full screen it only counts down
 const ask = $('ask'), asks = +vid.dataset.ask, goes = +vid.dataset.go; let was = 0;
 vid.addEventListener('timeupdate', () => { const now = vid.currentTime; if (asks && was < asks && now >= asks && now < asks + 2.5 && !document.fullscreenElement && !vid.webkitDisplayingFullscreen) { vid.pause(); ask.hidden = false; ask.scrollIntoView({ block: 'nearest' }); } was = now; });
-vid.addEventListener('play', () => { ask.hidden = true; });
+vid.addEventListener('play', () => { ask.hidden = true; }); vid.addEventListener('pause', () => { save(); showResult(); }); addEventListener('pagehide', save);
 ask.onclick = e => { const b = e.target.closest('button'); if (!b || b.className) return; b.className = b.value; S.turn ||= b.value; markDay(); save(); showResult(); setTimeout(() => { b.className = ''; was = vid.currentTime = goes; vid.play(); }, 700); };
 $('copy').onclick = async () => {
   try { await navigator.clipboard.writeText($('msg').textContent); $('copied').textContent = 'Copied. Paste it in your chat.'; }

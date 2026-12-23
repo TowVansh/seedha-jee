@@ -89,7 +89,7 @@ def lesson(c, g, w, name, page, errs):
     g.goto(f"{url}{page}.html"); g.wait_for_timeout(500); t = lambda i: g.inner_text("#" + i)
     assert g.evaluate("document.documentElement.scrollWidth") <= w, "page is too wide"; g.screenshot(path=out / f"{page}-{name}-top.png")
     g.evaluate("vid.muted=true; vid.play()"); g.wait_for_timeout(2500); v = g.evaluate("({t:vid.currentTime,d:vid.duration,h:vid.videoHeight,w:vid.videoWidth,s:+vid.dataset.secs})"); assert v["t"] > 1 and abs(v["d"] - v["s"]) < 1.5 and v["h"] == 1280 and v["w"] == 720, v
-    g.evaluate("vid.pause()"); assert "watched: 0%" not in t("msg"), t("msg")
+    g.evaluate("vid.pause()"); g.wait_for_timeout(200); assert "watched: 0%" not in t("msg") and "stopped at 0:0" in t("msg"), t("msg")
     g.evaluate("vid.currentTime=+vid.dataset.ask-1"); g.wait_for_function("!vid.seeking"); g.evaluate("vid.play()"); g.wait_for_function("vid.currentTime>+vid.dataset.ask", timeout=15000); g.wait_for_timeout(500)  # the video stops at its question and goes on after a tap
     assert g.evaluate("vid.paused && vid.currentTime-vid.dataset.ask<1") and g.is_visible("#ask") and "?" in t("asked"), "the video did not stop at its question"; g.screenshot(path=out / f"{page}-{name}-ask.png")
     g.click("#ask [value=right]"); g.wait_for_function("!vid.paused && !vid.seeking", timeout=15000); g.wait_for_timeout(400); assert not g.is_visible("#ask") and g.evaluate("!vid.paused && vid.currentTime>=+vid.dataset.go"), "no answer after the tap"; assert "its question: right" in t("msg"), t("msg"); g.evaluate("vid.pause()")
@@ -115,6 +115,8 @@ with sync_playwright() as p:
             lesson(c, g, w, name, page, errs); assert not errs, errs; print(name, page, "ok", flush=True)
         if not only[1:] or only[1] == "home":
             g.goto(url); g.wait_for_timeout(600); assert g.evaluate("document.documentElement.scrollWidth") <= w, "page is too wide"; assert g.evaluate("[...document.images].every(i=>i.complete&&i.naturalWidth)"), "a poster is missing"; g.screenshot(path=out / f"home-{name}.png", full_page=True)
+            g.evaluate("localStorage.clear()"); g.goto(url); assert not g.is_visible("#mine"), "results shown before anything was watched"; ids = g.evaluate("[...document.querySelectorAll('.cards a')].map(a=>a.dataset.id)")
+            g.evaluate("([a,b])=>{localStorage.setItem(`seedha-${a}-1`,JSON.stringify({seen:1,at:90,marks:[4,6,6],vote:'video'}));localStorage.setItem(`seedha-${b}-1`,JSON.stringify({seen:.45,at:52,marks:[0,0,5]}))}", ids[:2]); g.goto(url); m = g.inner_text("#msg"); assert "watched it all, 4 right first try of 6 answered" in m and "watched 45%, stopped at 0:52, no questions yet" in m and "Next topic: a video like this" in m and len(m.splitlines()) == 4, m; assert "stopped%20at%200%3A52" in g.get_attribute("#wa", "href"); g.locator("#mine").screenshot(path=out / f"home-{name}-mine.png"); g.evaluate("localStorage.clear()")
             for i in range(g.locator(".cards a").count()): g.goto(url); g.locator(".cards a").nth(i).click(); g.wait_for_selector("#vid")
             assert not errs, errs; print(name, "home ok", flush=True)
         c.close()
