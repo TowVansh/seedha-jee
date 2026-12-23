@@ -97,6 +97,6 @@ function trick() {
 
 const PARTS = [[() => said('Multiplying') - .05, hook], [() => said('So i') - .02, turning], [() => said('Now every') - .02, real], [() => said('Now multiply') - .02, points], [() => said('Turn by') - .02, multiply], [() => C('turn') - .2, thirds], [() => C('trk') - .18, turn], [null, trick]];
 function draw(time) {
-  setTime(time); K.begin(t); used = 0; for (const c of him) c.set(O, 0); mood(MOOD, DIM); PARTS.find(([a]) => !a || t < a())[1](); pen(g => { g.fillStyle = COL.sun; g.fillRect(0, 0, W * t / dur, 12); }); return K.finish(1);
+  setTime(time); K.begin(t); used = 0; for (const c of him) c.set(O, 0); square(0, 0, COL.sun); mood(MOOD, DIM); PARTS.find(([a]) => !a || t < a())[1](); pen(g => { g.fillStyle = COL.sun; g.fillRect(0, 0, W * t / dur, 12); }); return K.finish(1);
 }
 globalThis.LESSON = { dur, cues, draw, seen, gpu: K.gpu };
