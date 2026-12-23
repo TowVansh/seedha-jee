@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gauss's Law, hands on</title>
+<meta name="claude:search" content="An interactive JEE physics lesson on electric flux and Gauss's Law. Students tilt a plate in a field, drag charges in and out of a sphere, solve a cube-corner problem step by step and answer questions that explain each mistake. Bold yellow page with red and blue charges.">
+<meta name="description" content="Learn Gauss's Law for JEE by dragging charges around. No login, no intro speech.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d8232a'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@110,800&family=Mukta:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+
+<header class="band hero"><div class="wrap two">
+  <div>
+    <p class="brand">Seedha JEE</p>
+    <h1>Gauss's Law, by dragging things</h1>
+    <p>Start with flux: how much field passes through a surface. Tilt the plate and watch the lines that get through.</p>
+    <label for="tilt">Angle between field and the plate's normal: <b id="tiltV"></b></label>
+    <input type="range" id="tilt" min="0" max="180" value="40">
+    <p class="big" id="phi" aria-live="polite"></p>
+    <p id="phiNote"></p>
+  </div>
+  <figure><svg id="plate" viewBox="0 0 440 340" role="img" aria-label="Side view of a plate tilted in a uniform electric field"></svg>
+  <figcaption>Plate seen from its edge. E = 100 N/C, area = 0.5 m². The angle is measured from the <b>normal</b>, not from the plate. Mixing those up is the classic lost mark.</figcaption></figure>
+</div></header>
+
+<main>
+<section class="band" id="lab"><div class="wrap">
+  <h2>Now close the surface and put charges in it</h2>
+  <p>Drag the charges, the point P, or the size slider. One number refuses to change until a charge crosses the surface.</p>
+  <div class="two wide">
+    <figure><svg id="stage" viewBox="0 0 440 340" role="group" aria-label="Sphere with charges you can drag"></svg>
+    <figcaption>This is a slice through a 3D sphere. The bars add up the whole sphere, not only the ring you see. Red arrows leave, blue arrows enter.</figcaption></figure>
+    <div>
+      <p class="big" id="net" aria-live="polite"></p>
+      <p id="enc"></p>
+      <div class="bar"><span>Leaving</span><i><b id="bOut" class="out"></b></i><em id="vOut"></em></div>
+      <div class="bar"><span>Entering</span><i><b id="bIn" class="in"></b></i><em id="vIn"></em></div>
+      <p>Field at P: <b id="eP"></b></p>
+      <label for="size">Sphere radius: <b id="sizeV"></b></label>
+      <input type="range" id="size" min="5" max="12" step="0.5" value="8">
+      <div class="row"><button id="addP">Add +1 nC</button><button id="addN">Add −1 nC</button><button id="undo">Remove last</button><button id="reset">Reset</button></div>
+    </div>
+  </div>
+  <h3>Three things to make happen</h3>
+  <ul id="goals"></ul>
+</div></section>
+
+<section class="band law" id="why"><div class="wrap">
+  <h2>Why the size never matters</h2>
+  <div class="two">
+    <div>
+      <p>Take a sphere with charge q at its centre. Field weakens as 1/r². Area grows as r². Multiply them and r cancels:</p>
+      <p class="eq">E × A = <span class="fr"><span>q</span><span>4πε₀r²</span></span> × 4πr² = <span class="fr"><span>q</span><span>ε₀</span></span></p>
+      <p>For any other closed shape, every line from an inside charge still has to get out. A line from an outside charge that enters also leaves, so it adds nothing.</p>
+      <p class="eq strong">Net flux = <span class="fr"><span>charge inside</span><span>ε₀</span></span></p>
+    </div>
+    <div>
+      <p><b>The law is always true. Using it to find E needs symmetry</b>, so that E is the same all over your surface and can come out of the integral. For JEE that means these three:</p>
+      <dl>
+        <dt>Point charge, or outside a charged sphere</dt><dd>E = q / 4πε₀r²</dd>
+        <dt>Infinite line, charge λ per metre</dt><dd>E = λ / 2πε₀r</dd>
+        <dt>Infinite sheet, charge σ per m²</dt><dd>E = σ / 2ε₀</dd>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="solve"><div class="wrap">
+  <h2>Solve one: a charge on the corner of a cube</h2>
+  <p>A point charge q sits exactly at one corner of a cube. Find the flux through each of the six faces.</p>
+  <div class="two"><figure><svg id="cube" viewBox="0 0 440 340" role="img" aria-label="A cube with a charge q at one corner"></svg><figcaption id="cubeCap"></figcaption></figure>
+  <div id="steps"></div></div>
+</div></section>
+
+<section class="band" id="check"><div class="wrap">
+  <h2>Check yourself</h2>
+  <div class="two top" id="quiz"></div>
+  <h2 id="more">More practice</h2>
+  <div class="two top" id="extra"></div>
+</div></section>
+
+<section class="band end" id="result"><div class="wrap two">
+  <div><h2>Your result</h2><p class="big" id="score"></p><p id="scoreNote"></p>
+  <button id="again">Clear answers and retry</button></div>
+  <div>
+    <fieldset><legend>For the next topic, which would you pick?</legend>
+      <label><input type="radio" name="vote" value="this" id="vThis"> A page like this</label>
+      <label><input type="radio" name="vote" value="video" id="vVideo"> A short video</label>
+      <label><input type="radio" name="vote" value="lecture" id="vLec"> A full lecture</label>
+    </fieldset>
+    <p>Send your result to whoever shared this page. It contains no name.</p>
+    <p id="msg"></p>
+    <div class="row"><button id="copy">Copy result</button><a class="btn" id="wa" href="https://wa.me/" rel="noopener">Send on WhatsApp</a></div>
+    <p id="copied" role="status"></p>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><p>Seedha JEE. No login. Your answers stay on this device unless you send them. Written and built with AI assistance; the numbers are checked by independent calculation. Found a mistake? Tell the person who sent you this.</p></div></footer>
+<script src="physics.js"></script>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body></html>
