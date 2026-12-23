@@ -4,12 +4,18 @@ import json
 from html import escape as e
 from pathlib import Path
 P = Path(__file__).resolve().parent; ROOT = P.parent; read = lambda f: f.read_text(encoding="utf-8"); times = json.loads(read(ROOT / "media/times.json")); L = [{**l, **times[l["id"]]} for l in json.loads(read(P / "lessons.json")) if l["id"] in times and (ROOT / f"media/{l['id']}.mp4").exists()]  # a lesson is listed once its film is there
-def page(name, title, about, desc, body, scripts=(), attrs=""):
+SITE = "https://towvansh.github.io/seedha-jee/"
+def page(name, title, about, desc, body, scripts=(), attrs="", picture="share.jpg"):
     (ROOT / f"{name}.html").write_text(f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="claude:search" content="{e(about)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{SITE}{"" if name == "index" else name + ".html"}">
+<meta property="og:image" content="{SITE}media/{picture}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffd21f">
 <link rel="manifest" href="manifest.webmanifest">
@@ -49,7 +55,7 @@ for i, l in enumerate(L):
     <p>Send your result to whoever shared this page. It contains no name.</p><p id="msg"></p>
     <div class="row"><button id="copy">Copy result</button><a class="btn" id="wa" href="https://wa.me/" rel="noopener">Send on WhatsApp</a></div><p id="copied" role="status"></p></div>
 </div></section>
-</main>""", [f"questions-{n}.js", *l["scripts"], "lesson.js", f"{n}.js"], f' data-lesson="{n}" data-title="{t}"')
+</main>""", [f"questions-{n}.js", *l["scripts"], "lesson.js", f"{n}.js"], f' data-lesson="{n}" data-title="{t}"', f"{n}.jpg")
 card = lambda l: f'  <li><a href="{l["id"]}.html" data-id="{l["id"]}"><span class="pic"><img src="media/{l["id"]}.jpg" alt="" width="720" height="1280"><i class="play"></i><i class="seen"></i></span><b>{f'{place[l["id"]][0]}. ' if place[l["id"]][1] > 1 else ""}{e(l["title"])}</b><span>{l["secs"]} seconds</span></a></li>'
 what = {"Physics": "Physics"}.get(" ".join(subjects), "JEE"); part = lambda g: f'<section class="band"><div class="wrap"><h2>{e(g[0]["subject"])}: {e(g[0]["chapter"])}</h2><ol class="cards">' + "\n" + "\n".join(map(card, g)) + "\n</ol></div></section>"
 page("index", "Seedha JEE", f"Home page of Seedha JEE, short 3D video lessons for JEE {', '.join(s.lower() for s in subjects)} where almost every spoken word has its own picture. Lists the lessons by chapter with length and progress. Bold yellow page.", f"JEE {', '.join(s.lower() for s in subjects)} in short 3D videos. No login, no intro speech.", f"""<header class="band hero home"><div class="wrap"><p class="brand">Seedha JEE</p><h1>{what} you watch, not read</h1></div></header>
