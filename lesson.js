@@ -50,13 +50,17 @@ function showResult() {
 }
 document.querySelectorAll('[name=vote]').forEach(r => { r.checked = r.value === S.vote; r.onchange = () => { S.vote = r.value; save(); showResult(); }; });
 // share of the video really played, not skipped over
-const vid = $('vid');
+const vid = $('vid'), play = () => vid.play().catch(() => {});
 vid.addEventListener('timeupdate', () => { let s = 0; for (let i = 0; i < vid.played.length; i++) s += vid.played.end(i) - vid.played.start(i); const k = vid.duration ? Math.min(1, s / vid.duration) : 0; last = Date.now(); S.at = Math.floor(vid.currentTime); if (k > (S.seen || 0) + .01 || (k > .985 && S.seen !== 1)) { S.seen = k > .985 ? 1 : k; save(); showResult(); } });
 // the video stops at its own question and waits for a tap, then shows the answer; in full screen it only counts down
 const ask = $('ask'), asks = +vid.dataset.ask, goes = +vid.dataset.go; let was = 0;
 vid.addEventListener('timeupdate', () => { const now = vid.currentTime; if (asks && was < asks && now >= asks && now < asks + 2.5 && !document.fullscreenElement && !vid.webkitDisplayingFullscreen) { vid.pause(); ask.hidden = false; ask.scrollIntoView({ block: 'nearest' }); } was = now; });
 vid.addEventListener('play', () => { ask.hidden = true; }); vid.addEventListener('pause', () => { save(); showResult(); }); addEventListener('pagehide', save);
-ask.onclick = e => { const b = e.target.closest('button'); if (!b || b.className) return; b.className = b.value; S.turn ||= b.value; markDay(); save(); showResult(); setTimeout(() => { b.className = ''; was = vid.currentTime = goes; vid.play(); }, 700); };
+ask.onclick = e => { const b = e.target.closest('button'); if (!b || b.className) return; b.className = b.value; S.turn ||= b.value; markDay(); save(); showResult(); setTimeout(() => { b.className = ''; was = vid.currentTime = goes; play(); }, 700); };
+// at the end: try it, or the next video; a tap on a video's picture elsewhere starts it here, where the browser allows that
+const then = $('then'); vid.addEventListener('ended', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (vid.webkitDisplayingFullscreen) vid.webkitExitFullscreen(); setTimeout(() => { then.hidden = !vid.ended; }, 1000); }); for (const e of ['play', 'seeking']) vid.addEventListener(e, () => { then.hidden = true; });
+$('replay').onclick = () => { was = vid.currentTime = 0; play(); };
+if (location.hash === '#play') { history.replaceState(null, '', location.pathname); play(); }
 $('copy').onclick = async () => {
   try { await navigator.clipboard.writeText($('msg').textContent); $('copied').textContent = 'Copied. Paste it in your chat.'; }
   catch { getSelection().selectAllChildren($('msg')); $('copied').textContent = 'Could not copy by itself. The text is selected, so copy it from there.'; }

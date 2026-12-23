@@ -40,7 +40,8 @@ for i, l in enumerate(L):
   <div><nav aria-label="Lessons"><a class="brand" href="./">Seedha JEE</a><span>{f'{place[n][0]} of {place[n][1]}' if place[n][1] > 1 else e(l['subject'])}</span>{step(i - 1, "‹")}{step(i + 1, "›")}</nav>
     <h1>{e(name)}</h1><p>No reading. Press play.</p><p class="row"><a class="btn" href="#check">Skip to questions</a></p></div>
   <div class="screen"><video id="vid" data-ask="{l["ask"]}" data-go="{l["go"]}" data-secs="{l["secs"]}" controls playsinline preload="metadata" poster="media/{n}.jpg" width="720" height="1280"><source src="media/{n}.mp4" type="video/mp4"><track kind="captions" src="media/{n}.vtt" srclang="en" label="English"></video>
-    <div id="ask" hidden role="group" aria-labelledby="asked"><p id="asked">{e(l["question"])}</p>{buttons}<button value="skipped">Show me</button></div></div>
+    <div id="ask" hidden role="group" aria-labelledby="asked"><p id="asked">{e(l["question"])}</p>{buttons}<button value="skipped">Show me</button></div>
+    <div id="then" hidden><a class="btn" href="#lab">Try it yourself</a><a class="btn go" href="{after["id"] + ".html#play" if after else "./"}">{"Next: " + e(after["title"]) if after else "All videos"}</a><button id="replay">Watch again</button></div></div>
 </div></header>
 
 <main>
@@ -56,7 +57,7 @@ for i, l in enumerate(L):
     <div class="row"><button id="copy">Copy result</button><a class="btn" id="wa" href="https://wa.me/" rel="noopener">Send on WhatsApp</a></div><p id="copied" role="status"></p></div>
 </div></section>
 </main>""", [f"questions-{n}.js", *l["scripts"], "lesson.js", f"{n}.js"], f' data-lesson="{n}" data-title="{t}"', f"{n}.jpg")
-card = lambda l: f'  <li><a href="{l["id"]}.html" data-id="{l["id"]}"><span class="pic"><img src="media/{l["id"]}.jpg" alt="" width="720" height="1280"><i class="play"></i><i class="seen"></i></span><b>{f'{place[l["id"]][0]}. ' if place[l["id"]][1] > 1 else ""}{e(l["title"])}</b><span>{l["secs"]} seconds</span></a></li>'
+card = lambda l: f'  <li><a href="{l["id"]}.html#play" data-id="{l["id"]}"><span class="pic"><img src="media/{l["id"]}.jpg" alt="" width="720" height="1280"><i class="play"></i><i class="seen"></i></span><b>{f'{place[l["id"]][0]}. ' if place[l["id"]][1] > 1 else ""}{e(l["title"])}</b><span>{l["secs"]} seconds</span></a></li>'
 what = {"Physics": "Physics"}.get(" ".join(subjects), "JEE"); part = lambda g: f'<section class="band"><div class="wrap"><h2>{e(g[0]["subject"])}: {e(g[0]["chapter"])}</h2><ol class="cards">' + "\n" + "\n".join(map(card, g)) + "\n</ol></div></section>"
 page("index", "Seedha JEE", f"Home page of Seedha JEE, short 3D video lessons for JEE {', '.join(s.lower() for s in subjects)} where almost every spoken word has its own picture. Lists the lessons by chapter with length and progress. Bold yellow page.", f"JEE {', '.join(s.lower() for s in subjects)} in short 3D videos. No login, no intro speech.", f"""<header class="band hero home"><div class="wrap"><p class="brand">Seedha JEE</p><h1>{what} you watch, not read</h1></div></header>
 <main>{chr(10).join(map(part, groups))}
