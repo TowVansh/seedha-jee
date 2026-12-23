@@ -3,6 +3,8 @@
 const $ = q => document.querySelector(q), el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; return x; };
 const SVG = 'http://www.w3.org/2000/svg', NAMES = ['Maths', 'Physics', 'Chemistry'], CH = {}, LES = {};
 for (const c of MAP.chapters) { CH[c.id] = c; for (const l of c.l) LES[l.i] = { ...l, c: c.id }; }
+/* where a long word may break in a narrow box */
+const soft = t => t.replace(/(Thermo|Electro|Semi|Hydro|Bio|Trigono|Differen|Environ|Exponen|Measure|Permu|Combi|Determi|Coordi|Loga|Equi|Gravi|Oscil|Capaci|Experi)(?=[a-z]{4})/g, '$1\u00AD');
 const opens = i => Object.values(LES).filter(l => l.n.includes(i)), made = c => c.l.filter(l => l.f).length;
 
 /* arrows: right-angled lines with round corners, drawn behind the boxes */
@@ -23,7 +25,7 @@ const map = $('#map'), last = Math.max(...MAP.chapters.map(c => c.r)) + 1; let o
 const names = el('div', 'lanes'); names.style.gridRow = `1/span ${last}`; NAMES.forEach((n, s) => names.append(el('p', `lane s${s}`, n))); map.append(names);
 for (const [name, r] of MAP.parts) { const h = el('h2', 'part', name); h.style.gridRow = r + 1; map.append(h); }
 for (const c of MAP.chapters) {
-  const b = el('button', `ch s${c.s}`); b.id = 'c-' + c.id; b.style.gridArea = `${c.r + 1}/${c.s + 1}`; b.append(el('b', '', c.t)); const m = made(c), t = el('span', '', m ? `${m} of ${c.l.length} made` : `${c.l.length} lessons`); b.append(t);
+  const b = el('button', `ch s${c.s}`); b.id = 'c-' + c.id; b.style.gridArea = `${c.r + 1}/${c.s + 1}`; b.append(el('b', '', soft(c.t))); const m = made(c), t = el('span', '', m ? `${m} of ${c.l.length} made` : `${c.l.length} lessons`); b.append(t);
   const other = [...new Set(c.n.map(n => CH[n].s).filter(s => s !== c.s))]; if (other.length) { const d = el('i', 'dots'); d.title = 'also needs ' + other.map(s => NAMES[s]).join(' and '); other.forEach(s => d.append(el('i', `s${s}`))); b.append(d); }
   if (m) { b.classList.add('some'); b.style.setProperty('--w', m / c.l.length * 100 + '%'); } if (c.l.some(l => l.i === MAP.next)) { b.classList.add('next'); t.textContent += ', next'; }
   b.onclick = () => open(c.id); b.onpointerenter = e => { if (e.pointerType === 'mouse') light(c.id); }; b.onpointerleave = () => light(null); b.onfocus = () => light(c.id); b.onblur = () => light(null); map.append(b);
@@ -75,7 +77,8 @@ function pick(i, quiet) {
   one.replaceChildren(el('b', '', l.t), el('p', '', l.d)); if (l.n.length) { const r = el('div', 'row'); r.append(el('span', '', 'After')); for (const n of l.n) r.append(chip(LES[n].t, CH[LES[n].c].s, () => LES[n].c === l.c ? pick(n) : open(LES[n].c, n))); one.append(r); }
   if (l.f) { const a = el('a', 'btn go', l.f === i ? 'Watch' : `Watch inside ${LES[l.f].t}`); a.href = l.f + '.html#play'; one.append(a); } if (!quiet) $('#l-' + i).scrollIntoView({ block: 'center' });
 }
-$('#shut').onclick = () => box.close(); box.onclick = e => { if (e.target === box) box.close(); };
+$('#shut').onclick = () => box.close(); box.onclose = () => light(null); // closing gives the chapter its focus back, which would keep the rest faded
+ box.onclick = e => { if (e.target === box) box.close(); };
 
 /* find a topic */
 $('#find').oninput = e => { const q = e.target.value.trim().toLowerCase(), out = $('#found'); out.replaceChildren(); if (q.length < 2) return; const hit = Object.values(LES).filter(l => (l.t + ' ' + l.d + ' ' + CH[l.c].t).toLowerCase().includes(q)).sort((a, b) => b.t.toLowerCase().includes(q) - a.t.toLowerCase().includes(q)); for (const l of hit.slice(0, 8)) out.append(chip(l.t, CH[l.c].s, () => open(l.c, l.i))); if (!hit.length) out.append(el('span', '', 'Nothing with that word.')); };

@@ -95,9 +95,10 @@ def check():
     return chapters, lessons, order, path, before, bad
 
 def coming(lessons, path, before):
-    """First everything the live videos build on, then the rest of the path."""
+    """First the gaps under a live video in its own chapter, then everything else the live videos build on, then the rest of the path."""
     made = set(live(lessons)); holes = set().union(*(before[i] for i in made)) - made if made else set()
-    return [i for i in path if i in holes] + [i for i in path if i not in holes and i not in made], holes
+    chapter = lambda i: lessons[i]["chapter"]; count = lambda i: sum(chapter(m) == chapter(i) for m in made); gaps = sorted((i for i in path if i in holes and any(i in before[m] and chapter(m) == chapter(i) for m in made)), key=lambda i: -count(i))
+    return gaps + [i for i in path if i in holes and i not in gaps] + [i for i in path if i not in holes and i not in made], holes
 
 if __name__ == "__main__":
     a = sys.argv[1:] or ["check"]
