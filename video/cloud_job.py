@@ -12,13 +12,14 @@ sh(f"git clone -q --depth 1 -b {JOB['branch']} https://github.com/TowVansh/seedh
 for name, text in JOB.get("files", {}).items(): (V / name).parent.mkdir(parents=True, exist_ok=True); (V / name).write_text(text, encoding="utf-8")
 
 def voice():
-    """every line in each voice, one voice per graphics card"""
+    """every line in each voice: two voices take a graphics card each, one voice gets both"""
+    n = len(JOB["voices"])
     sh(f"{PY} -m pip install -q qwen-tts faster-whisper 2>&1 | tail -4")
     sh(f"""{PY} -c "from huggingface_hub import snapshot_download as d; d('Qwen/Qwen3-TTS-12Hz-1.7B-Base'); d('Systran/faster-whisper-small.en')" 2>&1 | tail -2""")
-    ps = [(v, subprocess.Popen([PY, "voice.py", JOB["lesson"], f"build_{v}", f"voices/{v}"], cwd=V, env={**os.environ, "CUDA_VISIBLE_DEVICES": str(i % 2)}, stdout=open(OUT / f"{v}.log", "w"), stderr=subprocess.STDOUT)) for i, v in enumerate(JOB["voices"])]
+    ps = [(v, subprocess.Popen([PY, "voice.py", JOB["lesson"], f"build_{v}", f"voices/{v}"], cwd=V, env={**os.environ, **({"SEEDHA_GPUS": "2"} if n == 1 else {"CUDA_VISIBLE_DEVICES": str(i % 2)})}, stdout=open(OUT / f"{v}.log", "w"), stderr=subprocess.STDOUT)) for i, v in enumerate(JOB["voices"])]
     for v, p in ps:
         print(v, "finished with", p.wait(), f"{time.time() - T:.0f}s", flush=True); print((OUT / f"{v}.log").read_text(errors="replace")[-3500:], flush=True); (OUT / v).mkdir(exist_ok=True)
-        for f in ("voice.wav", "cues.js", "speak.log"):
+        for f in ("voice.wav", "cues.js", "speak0.log"):
             if (V / f"build_{v}" / f).exists(): shutil.copy(V / f"build_{v}" / f, OUT / v / f)
 
 def graphics():

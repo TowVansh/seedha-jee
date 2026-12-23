@@ -1,8 +1,7 @@
 Watch this [ball]ball. [n32]Thirty two [come]arrows come out.
 [blow0]Blow it up. [h1]Thirty two.
 [sq0]Squash it into a [pot0]potato. [h2]Thirty two.
-[poke]Poke it. [twist]Twist it. The [numb]number never [chg]changes.
-[why]Why?
+[poke]Poke it. [twist]Twist it. The [numb]number never [chg]changes. [why]Why?
 [start]Start with one [ch]charge.
 It [push]pushes [outw]outwards, in [every]every [dirn]direction.
 Put a [tiny]tiny charge [here]here, and it gets [shove]shoved [away]away.
@@ -33,9 +32,7 @@ So only one thing [mat]matters. The total [tot]charge [insd]inside.
 That is [gauss]Gauss's Law.
 Now the [exam]exam. A [chq]charge sits on the [corn]corner of a [cube]cube. How much [flq]flux goes [thru]through it?
 One cube only [cov]covers a [bit]part. So [stack]stack more.
-[two2]Two.
-[four2]Four.
-[eight]Eight.
+[two2]Two. [four2]Four. [eight]Eight.
 Now the charge is [trapd]trapped in the [mid]middle, and [all2]all of its flux [co2]comes out.
 [split]Eight equal [cubes]cubes, so yours gets [eighth]one eighth.
 Your [turn]turn. [slide]Slide the charge to the [mdf]middle of a [fac]face. How [much]much flux goes through [now]now?
