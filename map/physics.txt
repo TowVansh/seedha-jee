@@ -192,7 +192,7 @@ sheets | Wire, Sheet and Shell | gauss | Look how the lines spread: over a ball,
 charged-ball | Inside a Charged Ball | sheets | Only the charge below you pulls or pushes, so the field grows from zero. | -
 potential | Electric Potential | sheets potential-energy slope | The field is the slope, the potential is the height. | potential, volt
 equipotential | Equipotential Surfaces | potential field-lines derivative | Lines of equal height: walking along one costs nothing. | equipotential
-charge-energy | Energy of a Group of Charges | potential combination | Bring them in one by one and add the work, pair by pair. | -
+charge-energy | Energy of a Group of Charges | potential | Bring them in one by one and add the work, pair by pair. | -
 dipole | Electric Dipole | potential torque trig-values formula | A uniform field does not move it, it turns it. | dipole
 dipole-potential | Potential of a Dipole | dipole approx | Two charges almost cancel; only the tilt is left. | -
 conductor | Conductors | potential charging equipotential | One piece of metal, one voltage, and nothing inside. | -
@@ -219,7 +219,8 @@ resistor-networks | Cubes and Endless Ladders | kirchhoff quadratic | Fold the c
 rc | Charging a Capacitor Through a Resistor | capacitor kirchhoff e integral | Fast at first, then slower and slower. | time constant
 
 [magnetism] Physics | Magnetism | 2
-magnetic-force | Force on a Moving Charge | charge cross velocity | It pushes sideways, so it turns the charge and never speeds it up. | magnetic field
+magnet-field | Magnets and Their Field | field-lines | Two ends you can never separate; the lines leave north and enter south. | magnetic field, magnetic pole
+magnetic-force | Force on a Moving Charge | magnet-field charge cross velocity | It pushes sideways, so it turns the charge and never speeds it up. | -
 magnetic-circle | Circles and Spirals | magnetic-force centripetal components | Faster means a bigger circle, but the same time round. | -
 crossed-fields | Electric and Magnetic Together | magnetic-circle charge-flight | At one speed the two forces cancel and the charge flies straight. | -
 wire-force | Force on a Wire | magnetic-force current | The electrons are pushed sideways and drag the wire along. | -
@@ -262,7 +263,7 @@ spectrum | From Radio to Gamma Rays | em-wave light | The same wave everywhere, 
 reflection | Reflection | angle | Angle in equals angle out, and the picture sits as far behind the mirror. | mirror, reflection
 curved-mirror | Curved Mirrors | reflection similar | A curved mirror sends parallel light through one point. | focus
 mirror-formula | Mirror Formula and Magnification | curved-mirror equation negative | Three distances and one simple rule, if you keep the signs. | magnification
-refraction | Refraction | reflection sincos speed | Light slows down in glass, so it bends. | refraction, refractive index
+refraction | Refraction | reflection sincos light | Light slows down in glass, so it bends. | refraction, refractive index
 apparent-depth | Apparent Depth | refraction small-angle | The coin in water looks closer than it is. | -
 total-reflection | Total Internal Reflection | refraction | Too slanted to get out, so all of it bounces back. | -
 prism | Prism | refraction | The light bends least when it goes through evenly. | prism
@@ -290,7 +291,7 @@ electron-wave | An Electron from a Voltage | debroglie potential kinetic-energy 
 
 [atoms-nuclei] Physics | Atoms and Nuclei | 2
 closest-distance | How Close Can It Get | rutherford charge-energy energy-conservation | All its motion turns into climbing the hill, then it comes back. | -
-bohr-derive | Bohr's Orbits from Scratch | bohr debroglie coulomb centripetal potential | The pull keeps it round, the wave must fit, and every size falls out. | -
+bohr-derive | Bohr's Orbits from Scratch | bohr debroglie coulomb centripetal charge-energy | The pull keeps it round, the wave must fit, and every size falls out. | -
 xray | X-Rays | bohr stopping spectrum | Stop a fast electron and get any colour; knock out an inner one and get sharp lines. | X-ray
 nucleus-size | Size of the Nucleus | rutherford element area ten | Every nucleus is packed equally tight. | -
 binding | Mass Defect and Binding Energy | nucleus-size energy | The parts weigh more than the whole; the missing mass holds it together. | binding energy

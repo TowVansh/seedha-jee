@@ -16,9 +16,10 @@ absolute | Absolute Value | inequality | Distance from zero, so it is never nega
 angle | Angles and Triangles | - | Measure the turn; the three angles of any triangle make half a turn. | angle, triangle, right angle
 similar | Similar Triangles | angle fractions | Same shape, different size: every side grows by the same ratio. | similar triangle
 pythagoras | Pythagoras | angle powers | The two small squares exactly fill the big one. | -
-area | Area and Volume | powers fractions | Twice the size has four times the area and eight times the volume. | area, volume
-radian | Radians | angle fractions | Lay the radius along the circle: that much turn is one radian. | radian
-circle-facts | Circle Facts | angle | A tangent line meets the radius at a right angle; a half circle holds a right angle. | tangent line
+pi | Circles and Pi | fractions | The way round is always a little more than three times the way across. | radius, diameter
+area | Area and Volume | powers pi | Twice the size has four times the area and eight times the volume. | area, volume
+radian | Radians | angle pi | Lay the radius along the circle: that much turn is one radian. | radian
+circle-facts | Circle Facts | angle pi | A tangent line meets the radius at a right angle; a half circle holds a right angle. | tangent line
 graph | Reading a Graph | negative | Two numbers make one point, and many points tell a story. | graph
 slope | Slope of a Line | graph fractions | How far up for one step right. | slope
 curves | Curves You Must Know | graph powers proportion | x squared, one over x, root x: each has its own face. | curve
@@ -58,7 +59,7 @@ compound-angle | Sine of a Sum | unit-circle trig-identity | Turn by one angle, 
 multiple-angle | Double and Half Angles | compound-angle | Turn by the same angle twice. | double angle, half angle
 sum-product | Sums into Products | compound-angle trig-graph | Two waves added become one wave times another. | -
 trig-range | Largest a sin x plus b cos x | compound-angle pythagoras trig-graph | Two waves join into one, as tall as the slanted side of a triangle. | -
-triangle-rules | Sine Rule and Cosine Rule | sincos compound-angle | Pythagoras for any triangle, with a correction for the angle. | sine rule, cosine rule
+triangle-rules | Sine Rule and Cosine Rule | unit-circle | Pythagoras for any triangle, with a correction for the angle. | sine rule, cosine rule
 trig-equation | Trigonometric Equations | multiple-angle sum-product quadratic trig-graph | One line cuts the wave again and again, so there are endless answers. | general solution
 
 [functions] Maths | Functions | 1

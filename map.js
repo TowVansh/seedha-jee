@@ -19,8 +19,8 @@ function lines(host, list) {
 }
 
 /* the three lanes */
-const map = $('#map'); let on = null;
-NAMES.forEach((n, s) => { const h = el('p', `lane s${s}`, n); h.style.gridArea = `1/${s + 1}`; map.append(h); });
+const map = $('#map'), last = Math.max(...MAP.chapters.map(c => c.r)) + 1; let on = null;
+NAMES.forEach((n, s) => { const h = el('p', `lane s${s}`, n); h.style.gridArea = `1/${s + 1}/span ${last}`; map.append(h); });
 for (const [name, r] of MAP.parts) { const h = el('h2', 'part', name); h.style.gridRow = r + 1; map.append(h); }
 for (const c of MAP.chapters) {
   const b = el('button', `ch s${c.s}`); b.id = 'c-' + c.id; b.style.gridArea = `${c.r + 1}/${c.s + 1}`; b.append(el('b', '', c.t)); const m = made(c), t = el('span', '', m ? `${m} of ${c.l.length} made` : `${c.l.length} lessons`); b.append(t);
@@ -29,11 +29,11 @@ for (const c of MAP.chapters) {
   b.onclick = () => open(c.id); b.onpointerenter = e => { if (e.pointerType === 'mouse') light(c.id); }; b.onpointerleave = () => light(null); b.onfocus = () => light(c.id); b.onblur = () => light(null); map.append(b);
 }
 function drawMap() {
-  const o = map.getBoundingClientRect(), at = id => { const b = $('#c-' + id).getBoundingClientRect(); return { x: b.left - o.left, y: b.top - o.top, w: b.width, h: b.height, m: b.left - o.left + b.width / 2 }; }, list = [], last = {}, gap = [0, 1, 2].map(() => 0);
+  const o = map.getBoundingClientRect(), at = id => { const b = $('#c-' + id).getBoundingClientRect(); return { x: b.left - o.left, y: b.top - o.top, w: b.width, h: b.height, m: b.left - o.left + b.width / 2 }; }, list = [], prev = {}, gap = [0, 1, 2].map(() => 0);
   for (const c of MAP.chapters) {
-    const B = at(c.id), before = last[c.s];
+    const B = at(c.id), before = prev[c.s];
     if (before) { const A = at(before); list.push({ pts: [[A.m, A.y + A.h], [B.m, B.y - 2]], cls: `s${c.s} own`, key: before + ' ' + c.id }); }
-    last[c.s] = c.id;
+    prev[c.s] = c.id;
     for (const n of c.n) { const A = at(n), s = CH[n].s; if (s === c.s) continue; const right = c.s > s, k = Math.min(s, c.s), room = at(c.id).x, gx = right ? A.x + A.w + (gap[k]++ % 5 - 2) * 4 + (o.width - 3 * A.w) / 4 : A.x + (gap[k]++ % 5 - 2) * 4 - (o.width - 3 * A.w) / 4, tx = B.x + B.w * (right ? .22 : .78), ty = B.y - 13; list.push({ pts: [[right ? A.x + A.w : A.x, A.y + A.h / 2], [gx, A.y + A.h / 2], [gx, ty], [tx, ty], [tx, B.y - 2]], cls: `s${s} far`, key: n + ' ' + c.id }); }
   }
   lines(map, list); if (on) light(on);
@@ -49,7 +49,7 @@ const box = $('#box'), inside = $('#in'), one = $('#one'); let flow = null;
 const chip = (text, s, go) => { const b = el('button', `chip s${s}`, text); b.onclick = go; return b; };
 function open(id, lesson) {
   const c = CH[id], mine = new Set(c.l.map(l => l.i)); $('#boxT').textContent = c.t; box.className = `s${c.s}`; inside.replaceChildren(); flow = el('div', 'flow');
-  const from = {}, to = {}; for (const l of c.l) { for (const n of l.n) if (!mine.has(n)) (from[LES[n].c] ??= new Set()).add(n); for (const o of opens(l.i)) if (!mine.has(o.i)) (to[o.c] ??= new Set()).add(o.i); }
+  const from = {}, to = {}; for (const l of c.l) { for (const n of l.n) if (c.n.includes(LES[n].c)) (from[LES[n].c] ??= new Set()).add(n); for (const o of opens(l.i)) if (CH[o.c].n.includes(id)) (to[o.c] ??= new Set()).add(o.i); }
   const list = (title, group) => { if (!Object.keys(group).length) return; const r = el('div', 'row'); for (const k of MAP.chapters.map(x => x.id)) if (group[k]) r.append(chip(CH[k].t, CH[k].s, () => open(k, [...group[k]][0]))); inside.append(el('h3', '', title), r); };
   list('First you need', from); inside.append(el('h3', '', 'Lessons'), flow);
   for (const l of c.l) { const b = el('button', 'les' + (l.f ? ' made' : '') + (l.i === MAP.next ? ' next' : ''), l.t); b.id = 'l-' + l.i; if (l.a) b.append(el('small', '', 'Advanced')); b.onclick = () => pick(l.i); flow.append(b); }
