@@ -21,6 +21,7 @@ A 137-second narrated 3D video where almost every spoken word has its own pictur
 - `video/render3d.py`: contact sheets, a list of every number painted, and the film
 - `video/cloud.py`: sends the heavy steps to a free Kaggle machine
 - `video/finish.py`: adds sound, poster and captions
+- `video/make.py`: runs all of the above, one command each for the voice, the sound and the film
 - `video/words.py`: reads the script the same way for all of these
 
 ## Checks
