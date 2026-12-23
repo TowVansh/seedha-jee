@@ -1,0 +1,293 @@
+# id | title | needs | the one idea | words it brings in
+[atoms] Chemistry | Atoms and Molecules | 0
+atom | Inside an Atom | matter | A tiny heavy centre of protons and neutrons with light electrons around it. | atom, proton, neutron, electron, nucleus
+element | Elements and Isotopes | atom | Count the protons: that number names the element, while neutrons may differ. | element, isotope
+charge | Electric Charge | atom push | Same kinds push apart, opposite kinds pull together, and closer is much stronger. | charge
+ion | Ions | charge negative | Lose an electron and become plus; gain one and become minus. | ion
+formula | Writing a Formula | element ion | Cross the charges until plus and minus cancel. | chemical formula, compound, molecule
+balance | Balancing an Equation | formula | Atoms are never lost: the same count on both sides. | reaction, chemical equation
+combining-laws | Laws of Chemical Combination | formula fractions | Water is always eight to one by mass, because whole atoms join in fixed numbers. | -
+
+[mole-chapter] Chemistry | Mole Concept | 1
+atomic-mass | How Heavy Is an Atom | element fractions ten | Weigh atoms against carbon, then average the isotopes. | atomic mass, molecular mass
+mole | The Mole | atomic-mass formula | Count by weighing: one mole is always the same huge number. | mole, molar mass
+empirical | From Percentages to a Formula | mole | Turn grams into moles and find the simplest ratio. | empirical formula
+stoichiometry | Recipes with Moles | balance mole | The balanced equation is a recipe, counted in moles. | stoichiometry
+limiting | What Runs Out First | stoichiometry | Ten slices of bread and one egg make one sandwich. | limiting reagent, yield
+gas-volume | Moles of a Gas | mole | Every gas takes the same room for the same number of molecules. | -
+molarity | Strength of a Solution | mole area | How many moles are in each litre, or in each kilogram of water. | molarity, molality, mole fraction, solution
+dilution | Mixing and Diluting | molarity stoichiometry | Add water and the moles stay the same. | -
+
+[atom-structure] Chemistry | Structure of the Atom | 1
+rutherford | Rutherford's Gold Foil | atom charge | Most shots go straight through, a few bounce back: the atom is almost empty. | -
+light | Light Is a Wave | wave ten | Speed is fixed, so a longer wave means a lower frequency. | light
+photon | Light Comes in Packets | light energy | Each packet's energy depends only on its colour. | photon, packet
+photoelectric | Photoelectric Effect | photon charge | One packet hits one electron: too weak a colour and nothing comes out. | photoelectric, work function
+line-spectrum | Lines of Hydrogen | photon | Hot hydrogen gives only a few sharp colours, never a full rainbow. | spectrum
+bohr | Bohr's Ladder | rutherford line-spectrum | The electron may stand only on certain steps; each jump gives one colour. | energy level
+bohr-lines | Which Line Is It | bohr fractions | Count the steps it falls: that names the line and its wavelength. | -
+debroglie | Everything Is a Wave | bohr | The heavier and faster it is, the shorter its wave; only whole waves fit round an orbit. | matter wave
+uncertainty | Uncertainty Principle | debroglie | Pin down where it is and you lose how fast it goes. | uncertainty
+orbital | A Cloud, Not a Path | uncertainty graph | We only know where the electron is likely to be. | orbital, node
+orbital-shapes | Shapes of Orbitals | orbital | A ball, a dumbbell, a clover. | s orbital, p orbital, d orbital
+quantum-numbers | Address of an Electron | orbital-shapes | Four numbers: how far, what shape, which way, which spin. | quantum number, spin
+filling | Filling the Orbitals | quantum-numbers | Lowest first, one in each room, and at most two with opposite spins. | configuration
+half-full | Half-Full and Full | filling ion | Chromium and copper cheat, and ions lose their outer electrons first. | -
+
+[periodic] Chemistry | Periodic Table | 1
+periodic-table | How the Table Is Built | filling element | Every row starts a new shell, and every block is an orbital being filled. | periodic table, group, period, block, halogen, noble gas, alkali metal
+screening | How Strongly the Centre Pulls | periodic-table charge | Inner electrons hide part of the centre from the outer ones. | effective nuclear charge, shielding
+atom-size | Atomic and Ionic Radius | screening ion | Smaller across, bigger down; plus ions shrink and minus ions swell. | radius
+ionization | Ionisation Enthalpy | atom-size half-full energy | How hard it is to pull one electron off. | ionisation enthalpy
+electron-gain | Electron Gain Enthalpy | ionization | How gladly an atom takes one more electron. | electron gain enthalpy
+electronegativity | Electronegativity | electron-gain | In a shared pair, who pulls harder? | electronegativity
+valence-trends | Valence and Reactivity | electronegativity | Metals give and non-metals take, and it changes smoothly across the table. | valence, oxide, metal
+
+[bonding] Chemistry | Chemical Bonding | 1
+octet | Why Atoms Join | filling | Eight outer electrons is a comfortable number, so atoms give, take or share. | octet, bond
+ionic-bond | Ionic Bond | octet charge ionization electron-gain | One gives, one takes, and opposite charges lock into a crystal. | ionic bond
+lattice | Lattice Enthalpy | ionic-bond atom-size | Small ions with big charges hold on hardest. | lattice enthalpy
+covalent | Covalent Bond | octet formula | Two atoms share a pair because neither can win it. | covalent, lone pair
+formal-charge | Counting Electrons in a Molecule | covalent | Which drawing is best? The one with the least charge on its atoms. | formal charge
+resonance | Resonance | formal-charge | Two drawings, one real molecule in between. | resonance
+shapes | Shapes of Molecules | covalent angle | Pairs of electrons push apart like balloons; hide the lone ones. | shape of a molecule, bond angle
+dipole-moment | Polar Molecules | shapes electronegativity vec-add | Add the bond arrows: some molecules cancel, water does not. | polar, dipole moment
+fajans | A Bit of Both | ionic-bond covalent atom-size | A small plus ion pulls the big minus ion out of shape. | polarise
+overlap | Sigma and Pi Bonds | orbital-shapes covalent | Head-on is strong, side by side is weaker. | sigma bond, pi bond
+hybridisation | Hybridisation | overlap shapes half-full | Mix the orbitals first, then all the bonds come out equal. | hybridisation
+molecular-orbitals | Molecular Orbitals | overlap | Two waves add into a low orbital, or cancel into a high one. | molecular orbital, antibonding
+bond-order | Bond Order and Magnetism | molecular-orbitals | Bonding minus antibonding, halved; oxygen is a magnet. | bond order, bond length
+hydrogen-bond | Hydrogen Bond | dipole-moment | Hydrogen caught between two greedy atoms: that is why ice floats. | hydrogen bond
+sticky-forces | Forces Between Molecules | hydrogen-bond | Even neutral molecules stick a little when they come close. | van der Waals
+metallic | Metallic Bond | octet valence-trends | Plus ions in a sea of shared electrons. | metallic bond
+
+[redox-chapter] Chemistry | Redox Reactions | 1
+oxidation-number | Oxidation Number | electronegativity covalent | Pretend the greedier atom took everything, then count. | oxidation number
+redox | Electrons Change Hands | oxidation-number balance | One loses, another gains, always the same number. | oxidation, reduction, redox
+balance-redox | Balancing a Redox Reaction | redox simultaneous | Make the electrons lost equal the electrons gained. | -
+self-redox | Reacting with Itself | redox | The same element goes up and down at once. | disproportionation
+equivalents | Counting Electrons, Not Molecules | balance-redox molarity | Equal equivalents react, so skip the equation. | equivalent, normality
+
+[gases] Chemistry | Gases and Liquids | 1
+gas-law | Gas Laws | pressure temperature gas-volume proportion equation | Squeeze it, heat it, add more: one equation holds all three. | gas law, ideal gas
+gas-mixture | Mixed Gases | gas-law molarity | Each gas pushes as if it were alone. | partial pressure
+gas-pressure | Why a Gas Pushes | gas-law momentum components | Billions of tiny knocks on the wall every second. | -
+gas-speed | Temperature Is Motion | gas-pressure kinetic-energy | Double the kelvin and you double the energy, not the speed. | root mean square speed
+speed-spread | Three Different Speeds | gas-speed e | Some molecules crawl, some race: the peak, the average and the root mean square. | -
+diffusion | Who Escapes First | gas-speed gas-mixture | Lighter molecules leak out faster. | diffusion
+real-gas | Real Gases | gas-law sticky-forces curves | Molecules take up room and pull on each other. | real gas
+vapour-pressure | Vapour Pressure and Boiling | sticky-forces speed-spread | The fastest molecules escape; it boils when they push as hard as the air. | vapour, vapour pressure
+
+[chemical-thermodynamics] Chemistry | Chemical Thermodynamics | 1
+system | System and Surroundings | energy temperature | Draw a box: some things depend only on where you are, not on how you came. | system, surroundings, state function
+gas-work | Work Done by a Gas | gas-law area-under work | The gas lifts the piston: the area under the curve is the work. | piston
+first-law | First Law of Thermodynamics | system gas-work | Heat in, work out, and the rest stays inside. | internal energy, first law
+enthalpy | Enthalpy | first-law | The heat you measure in an open beaker. | enthalpy
+calorimeter | Measuring the Heat of a Reaction | enthalpy equation stoichiometry | Watch the water warm up and work backwards. | calorimeter
+hess | Hess's Law | enthalpy | Go round by any road: the climb is the same. | Hess
+enthalpy-kinds | Formation, Combustion and the Others | hess | Every kind is a named step on the same map. | formation, combustion, atomisation, hydration
+bond-enthalpy | Bond Enthalpy | hess covalent | Pay to break the old bonds, get paid for the new ones. | bond enthalpy
+born-haber | Building Salt Step by Step | enthalpy-kinds lattice ionization electron-gain | Six steps round a loop give the one you cannot measure. | -
+entropy | Entropy | system | There are many more ways to be messy than tidy. | entropy
+gibbs | Will It Happen by Itself | entropy enthalpy | Heat out helps, mess helps, and temperature decides who wins. | Gibbs energy, spontaneous
+
+[equilibrium] Chemistry | Chemical Equilibrium | 1
+two-way | A Balance That Never Stops | balance vapour-pressure | Both directions run at the same speed, so nothing seems to change. | equilibrium
+equilibrium-constant | Equilibrium Constant | two-way molarity gas-mixture powers | However you start, the same ratio comes out. | equilibrium constant
+equilibrium-table | Finding the Final Amounts | equilibrium-constant quadratic | Start, change, end: three rows solve it. | degree of dissociation
+quotient | Which Way Will It Go | equilibrium-constant inequality | Compare where you are with where you must end. | reaction quotient
+le-chatelier | Le Chatelier's Principle | quotient enthalpy | Push it and it pushes back. | -
+gibbs-constant | Gibbs Energy and the Constant | gibbs quotient log | The lower the valley on the product side, the bigger the constant. | -
+
+[ionic-equilibrium] Chemistry | Ionic Equilibrium | 1
+acid-base | What Is an Acid | ion covalent two-way | It gives a proton, or it takes a pair. | acid, base
+ph | The pH Scale | acid-base equilibrium-constant log-rules | One step on the scale is ten times more acid. | pH
+weak-acid | Weak Acids and Bases | ph equilibrium-table | Only a few molecules let go, and more do when you add water. | weak acid
+many-protons | Acids That Give Twice | weak-acid | The second proton is much harder to pull off. | -
+buffer | Buffers | weak-acid le-chatelier | A sponge that soaks up added acid or base. | buffer, common ion
+hydrolysis | Salts That Are Not Neutral | weak-acid | The leftover of a weak acid steals protons back from water. | hydrolysis
+titration | Titration Curves | buffer hydrolysis dilution | Drop by drop, nothing, nothing, then a sudden jump. | titration, indicator
+ksp | Solubility Product | buffer | A salt that hardly dissolves still keeps one fixed product. | solubility product
+sort-ions | Which One Falls First | ksp quotient | Add drops slowly and the least soluble salt comes down first. | precipitate
+
+[organic-basics] Chemistry | Organic Chemistry Basics | 1
+carbon | Why Carbon | hybridisation | Four hands, strong chains, endless shapes. | carbon chain
+groups | Functional Groups | carbon electronegativity | One small group decides how the whole molecule behaves. | functional group, alcohol, ketone, amine, aldehyde, carboxylic acid, ester, amide, acid chloride
+naming | Naming a Chain | groups | Find the longest chain and number it from the nearer end. | -
+naming-groups | Naming with Several Groups | naming | The most important group gets the last word. | -
+isomers | Same Formula, Different Molecule | naming-groups | The same bricks, joined in another order. | isomer
+cis-trans | Same Side or Opposite Side | isomers overlap | A double bond cannot turn, so the sides stay fixed. | geometrical isomer
+chirality | Left Hand and Right Hand | isomers shapes | Four different groups: the mirror image will not fit on top. | chiral, mirror image
+two-centres | Two Chiral Centres | chirality | Some pairs are mirrors, some are not, and some cancel themselves. | meso
+bond-breaking | How a Bond Breaks | groups electronegativity ion | Each takes one electron, or one takes both. | radical, carbocation, carbanion, electrophile, nucleophile
+inductive | Inductive Effect | bond-breaking | The greedy atom's pull is felt along the chain and fades fast. | inductive
+resonance-effect | Resonance in Chains and Rings | resonance bond-breaking overlap | Electrons spread over many atoms, and spreading makes things calm. | -
+hyperconjugation | Help from Neighbour Hydrogens | resonance-effect | More neighbours lend a hand, more stable it is. | hyperconjugation
+stability | Which One Is More Stable | inductive hyperconjugation | Spread the charge and it lives longer. | -
+aromatic | Aromatic Rings | resonance-effect | A flat ring with six shared electrons is extra calm. | aromatic, benzene
+acid-strength | Stronger or Weaker Acid | stability weak-acid aromatic | Look at what is left after the proton goes: the calmer, the stronger the acid. | -
+reaction-kinds | Four Kinds of Reaction | bond-breaking balance | Swap, add, remove, rearrange. | substitution, addition, elimination, rearrangement
+
+[hydrocarbons] Chemistry | Hydrocarbons | 1
+alkanes | Alkanes | naming sticky-forces reaction-kinds redox | Longer chains boil hotter, branches boil cooler. | alkane
+conformations | Turning a Single Bond | alkanes energy-graph | Look along the bond: staggered is low, eclipsed is high. | conformation, staggered
+chain-reaction | Halogens on Alkanes | alkanes stability light | One radical makes the next, and the next. | halogenation
+alkenes | Making Alkenes | alkanes reaction-kinds cis-trans | Pull off two neighbours and a double bond is left. | alkene
+markovnikov | Adding to a Double Bond | alkenes stability | Hydrogen goes where hydrogen already is, because that ion is calmer. | -
+peroxide | The Peroxide Twist | markovnikov chain-reaction | With a radical starter, bromine gets there first. | -
+cut-double-bond | Cutting a Double Bond | alkenes oxidation-number | Ozone cuts it cleanly: read the pieces and rebuild the molecule. | ozonolysis
+plastic | From Ethene to Plastic | peroxide | Open the double bonds and thousands of small molecules join hands. | polymer
+alkynes | Alkynes | markovnikov acid-strength hybridisation | The end hydrogen can leave as a proton. | alkyne
+benzene | How Benzene Reacts | aromatic reaction-kinds | It swaps instead of adding, to keep its calm ring. | -
+benzene-swaps | Five Swaps on Benzene | benzene | Different attackers, the same two steps. | -
+directing | Who Directs the Next One | benzene-swaps resonance-effect inductive | The first group decides where the second one goes. | ortho, meta, para
+
+[purification] Chemistry | Purifying and Testing Organic Compounds | 1
+purify | Getting It Pure | vapour-pressure molarity | Use one difference: boiling, dissolving or turning straight to vapour. | distillation, crystallisation
+chromatography | Chromatography | purify | Some spots cling and some run ahead. | chromatography
+find-elements | Finding Nitrogen, Sulphur and Halogens | redox groups | Melt it with sodium, then look for a colour. | -
+measure-elements | How Much of Each Element | empirical gas-law find-elements | Burn it, catch what comes out, weigh it. | -
+
+[solutions] Chemistry | Solutions | 2
+henry | Gas in a Drink | gas-mixture two-way molarity | More pressure pushes more gas in; open the cap and it leaves. | -
+raoult | Raoult's Law | vapour-pressure molarity gas-mixture | Fewer molecules at the surface, fewer escape. | -
+not-ideal | Mixtures That Misbehave | raoult sticky-forces | Strangers like each other more, or less, than their own kind. | azeotrope
+pressure-lowering | Why Salt Water Boils Later | raoult | Particles that never escape sit in the way. | -
+boiling-freezing | Boiling Point Up, Freezing Point Down | pressure-lowering | Count the particles; their kind does not matter. | -
+osmosis | Osmosis | pressure-lowering gas-law | Water sneaks through to the crowded side. | osmosis, osmotic pressure
+vant-hoff | Counting the Real Particles | boiling-freezing osmosis equilibrium-table | Salt splits in two, so it counts twice. | -
+
+[electrochemistry] Chemistry | Electrochemistry | 2
+galvanic | Electricity from a Reaction | redox potential | Make the electrons take the long way round, through your wire. | electrode, anode, cathode
+electrode-potential | Who Wants Electrons More | galvanic | One long list from greedy to generous. | electrode potential
+cell-energy | Voltage and Gibbs Energy | electrode-potential gibbs-constant current | The work it can do is charge times voltage. | -
+nernst | Nernst Equation | cell-energy quotient log-rules | The voltage falls as the reaction nears its end. | -
+electrolysis | Electrolysis | galvanic mole current | Push the electrons backwards; count them to know the grams. | electrolysis
+ion-current | How Well a Solution Conducts | molarity ohm ion | More ions carry more, but crowding slows each one. | conductivity
+kohlrausch | Kohlrausch's Law | ion-current weak-acid | Far apart, every ion carries its own share. | -
+batteries | Batteries and Rust | electrode-potential | A battery, a fuel cell and a rusting nail are the same story. | battery
+
+[kinetics] Chemistry | Chemical Kinetics | 2
+reaction-rate | Speed of a Reaction | molarity derivative balance speed | The slope of the amount against time. | -
+rate-law | Order of a Reaction | reaction-rate powers log | Double one thing and watch: no change, double, or four times. | rate law
+zero-order | A Steady Reaction | rate-law integral | It uses up the same amount every second, whatever is left. | -
+first-order | Half, Then Half Again | zero-order log e | It takes the same time to halve, every time. | half-life
+steps | Step by Step | rate-law | The slowest step sets the speed. | molecularity
+activation | The Hill Before the Valley | steps speed-spread energy-graph | A hit works only if it is hard enough and turned the right way. | activation energy, catalyst
+arrhenius | Arrhenius Equation | activation e log-rules slope | Ten degrees more, and about twice as fast. | -
+
+[transition-metals] Chemistry | d- and f-Block Elements | 2
+transition | Transition Metals | half-full atom-size oxidation-number metallic | The inner room fills up, so the size hardly changes and many charges are possible. | transition metal
+transition-traits | Colour, Magnets and Alloys | transition light activation | Lonely electrons make magnets, colours and good catalysts. | alloy, magnetic
+dichromate | Chromate and Dichromate | transition balance-redox le-chatelier ph | Orange in acid, yellow in base. | dichromate
+permanganate | Potassium Permanganate | dichromate | Purple goes to colourless, brown or green: it depends on the acid. | permanganate
+lanthanoids | Lanthanoids and Actinoids | transition screening | A badly hidden centre pulls everyone in. | lanthanoid
+
+[coordination] Chemistry | Coordination Compounds | 2
+ligands | Ligands Around a Metal | transition covalent | They offer lone pairs and the metal takes them. | ligand, coordination number, complex ion
+complex-names | Naming Complexes | ligands oxidation-number | Ligands first in alphabetical order, then the metal with its number. | -
+complex-isomers | Isomers of Complexes | ligands cis-trans chirality | The same parts, sitting next to each other or across. | -
+complex-bonds | Hybridisation in Complexes | ligands hybridisation | Strong ligands squeeze the electrons into pairs. | -
+crystal-field | Crystal Field | ligands orbital-shapes charge | Orbitals that point at the ligands go up, the others go down. | crystal field
+complex-colour | Why Complexes Have Colour | crystal-field transition-traits photon | It swallows one colour and you see the rest. | -
+complex-stability | Claws That Hold On | crystal-field equilibrium-constant bond-order | A ligand that grabs with two hands is hard to pull off. | chelate
+
+[halides] Chemistry | Haloalkanes and Haloarenes | 2
+halide-make | Making Haloalkanes | markovnikov chain-reaction naming-groups | Add it, swap it, or trade one halogen for another. | haloalkane
+sn2 | Attack from Behind | halide-make reaction-kinds chirality rate-law | It enters from the back and the molecule flips like an umbrella. | -
+sn1 | Leave First, Then Attack | sn2 stability steps | A flat ion can be hit from both sides. | -
+which-path | Which Path Will It Take | sn1 sticky-forces | Crowded carbon, strong attacker, kind of liquid: read these three. | solvent
+eliminate | Swap or Remove | which-path alkenes acid-base | Heat and a bulky base pull off a hydrogen instead. | -
+grignard | Grignard Reagent | halide-make acid-strength | Magnesium turns carbon into an attacker. | Grignard
+haloarene | Halogen on a Ring | directing which-path | It is hard to swap, unless a pulling group helps. | haloarene
+halide-uses | Freons, Iodoform and DDT | halide-make | Useful once, and trouble in the sky and in the soil. | -
+
+[alcohols] Chemistry | Alcohols, Phenols and Ethers | 2
+alcohol-make | Making Alcohols | markovnikov grignard which-path hydrogen-bond | Add water to a double bond, or carbon to a carbonyl group. | carbonyl
+alcohol-react | Reactions of Alcohols | alcohol-make sn1 | Lucas test: the most crowded alcohol turns cloudy first. | -
+dehydration | Taking Water Out | alcohol-react eliminate | Hot acid gives an alkene, less hot gives an ether. | ether
+alcohol-oxidation | Alcohol to Aldehyde to Acid | alcohol-make redox | Stop halfway or go all the way. | -
+phenol | Phenol | acid-strength alcohol-make directing | The ring shares the charge, so it is a stronger acid than alcohol. | phenol
+phenol-reactions | Reactions of Phenol | phenol | The ring is so rich that three bromines jump on at once. | -
+ethers | Ethers | dehydration which-path | Join them from the uncrowded side and cut them with strong acid. | -
+
+[carbonyls] Chemistry | Aldehydes, Ketones and Acids | 2
+carbonyl-make | Making Aldehydes and Ketones | alcohol-oxidation cut-double-bond alkynes benzene-swaps | Oxidise gently, cut a double bond, or start from an acid chloride. | -
+carbonyl-addition | Attack on the Carbonyl | carbonyl-make grignard | The carbon is a little plus, so nucleophiles come for it. | -
+carbonyl-nitrogen | Adding Ammonia's Family | carbonyl-addition | Add, then lose water: orange crystals tell you it was there. | -
+carbonyl-redox | Silver Mirror and Red Powder | carbonyl-make redox | Aldehydes give in to mild attack, ketones do not. | -
+aldol | Aldol Reaction | carbonyl-addition acid-strength dehydration | One molecule's side hydrogen leaves and it attacks its own twin. | alpha hydrogen
+cannizzaro | Cannizzaro Reaction | aldol self-redox | No side hydrogen: one twin is oxidised, the other reduced. | -
+haloform | Haloform Reaction | aldol | A methyl next to the carbonyl falls off as yellow iodoform. | -
+acids | Carboxylic Acids | acid-strength grignard carbonyl-redox | Two oxygens share the charge, so the proton leaves easily. | -
+acid-family | Esters, Chlorides and Amides | acids carbonyl-addition | Swap the group on the carbonyl and climb down the ladder. | -
+
+[amines] Chemistry | Amines | 2
+amine-make | Making Amines | acid-family which-path | Reduce a nitro group, or cut one carbon off an amide. | -
+amine-base | How Strong a Base | amine-make acid-strength | How free is the lone pair? | -
+amine-tests | Telling Amines Apart | amine-base | First, second and third behave differently with one liquid. | -
+diazonium | Diazonium Salts | amine-tests phenol-reactions haloarene | A group that leaves as nitrogen gas opens every door on the ring. | diazonium
+
+[biomolecules] Chemistry | Biomolecules | 2
+glucose | Glucose and Fructose | chirality carbonyl-redox carbonyl-addition | A chain that bites its own tail and becomes a ring. | glucose, sugar
+double-sugar | Joined Sugars | glucose hydrolysis | Two rings joined by an oxygen; cut it with water. | sucrose
+amino-acids | Amino Acids | acid-family amine-base ph | An acid and a base in one molecule, linked into chains. | amino acid, peptide
+proteins | Proteins and Enzymes | amino-acids hydrogen-bond activation | A chain that folds; heat an egg and it unfolds. | protein, enzyme
+vitamins | Vitamins and Hormones | groups | Tiny amounts with big jobs: some dissolve in fat, some in water. | vitamin, hormone
+dna | DNA and RNA | glucose hydrogen-bond | Two strands held by hydrogen bonds, and only the right pairs fit. | DNA
+
+[p-block] Chemistry | p-Block Elements | 2
+first-odd | The First One Is Different | valence-trends hybridisation | Small, greedy and without d orbitals. | -
+boron | Boron and Aluminium | first-odd acid-base fajans | Only six electrons around it, so it always looks for a pair. | -
+carbon-group | Carbon and Silicon | first-odd covalent | Diamond, graphite and football: one element, different joints. | -
+nitrogen | Nitrogen, Ammonia and Nitric Acid | first-odd le-chatelier balance-redox acid-base | A triple bond that is very hard to break. | -
+phosphorus | Phosphorus | nitrogen shapes | White one burns by itself because its bonds are bent. | phosphorus
+oxygen | Oxygen and Ozone | first-odd bond-order resonance | Two together to breathe, three together to block the sun. | -
+sulphur | Sulphur and Sulphuric Acid | oxygen le-chatelier oxidation-number acid-base | Burn, burn again, then add water carefully. | -
+halogens | Halogens | first-odd electrode-potential self-redox | Fluorine takes electrons from everybody. | -
+halogen-acids | Oxoacids and Mixed Halogens | halogens acid-strength shapes | More oxygens on it, stronger acid. | -
+noble | Noble Gases | shapes halogens | Xenon can be forced to share with fluorine. | -
+
+[practical-chemistry] Chemistry | Practical Chemistry | 2
+anions | Finding the Minus Ion | sort-ions redox acid-base | Add acid and look for bubbles, smell or colour. | -
+cations | Finding the Plus Ion | sort-ions ligands anions | Drop them out group by group, using what hardly dissolves. | -
+group-tests | Testing for Functional Groups | carbonyl-nitrogen haloform acids phenol-reactions amine-tests | One drop, one colour, one group. | -
+titration-lab | Titration with Permanganate | equivalents permanganate titration | It is its own indicator: stop at the first pink that stays. | -
+preparations | Making Salts and Compounds | benzene-swaps diazonium haloform acid-family ligands | Six small recipes worth knowing. | -
+lab-energy | Four Classic Experiments | calorimeter first-order | Warm water, cloudy sols, and a clock that turns blue. | -
+
+[solid-state] Chemistry | Solid State | 3
+unit-cell | The Smallest Brick | lattice sticky-forces area fractions | Share corner atoms between eight boxes. | unit cell
+packing | Stacking Oranges | unit-cell | Two ways to stack the third layer. | close packing
+packing-density | How Full Is the Box | packing pythagoras mole | Find where the balls touch and the rest follows. | -
+voids | The Gaps Between | packing atom-size | Small ions sit in the holes the big ones leave. | void
+defects | Missing and Misplaced | unit-cell | No crystal is perfect: some seats are empty. | -
+
+[surface-chemistry] Chemistry | Surface Chemistry | 3
+adsorption | Sticking to a Surface | sticky-forces le-chatelier | Held weakly or held by a real bond. | adsorption
+freundlich | How Much Sticks | adsorption log-rules slope | It rises fast, then the surface is full. | -
+catalysis | How Catalysts Work | adsorption activation proteins | Hold both partners close and in the right pose. | -
+colloids | Milk, Fog and Paint | adsorption light charge | Bits too small to see and big enough to scatter light. | colloid
+micelles | How Soap Cleans | colloids hydrogen-bond acid-family | Tails into the grease, heads in the water. | micelle
+
+[hydrogen-s-block] Chemistry | Hydrogen and s-Block Elements | 3
+hydrogen | Hydrogen | valence-trends redox element | It can act like the first group or like a halogen. | hydride
+water-peroxide | Water and Hydrogen Peroxide | hydrogen hydrogen-bond self-redox | One more oxygen makes it an open book with a weak spine. | hydrogen peroxide
+alkali | Alkali Metals | valence-trends electrode-potential hydrogen | One loose electron: they float, fizz and burn. | -
+alkaline-earth | Alkaline Earth Metals | alkali lattice hydrogen | Two electrons to give; solubility is a fight between two enthalpies. | -
+sodium-calcium | Useful Salts of Sodium and Calcium | alkaline-earth ksp electrolysis | From sea salt and limestone to soap, glass and plaster. | -
+
+[metallurgy] Chemistry | Isolation of Metals | 3
+ores | From Rock to Rich Ore | oxidation-number valence-trends | Float it, wash it or pull it with a magnet. | ore
+ellingham | Who Takes the Oxygen | ores gibbs slope | The lower line on the graph wins. | -
+iron-copper | Iron, Copper and Zinc | ellingham | Carbon steals the oxygen in a hot tower. | furnace
+aluminium | Aluminium, Silver and Gold | iron-copper electrolysis ligands acid-base | Too greedy for carbon, so use electricity. | -
+
+[polymers-daily] Chemistry | Polymers and Chemistry in Daily Life | 3
+polymers | Joining with a Loss | plastic acid-family | Two different ends meet and a small molecule drops out at every joint. | condensation polymer
+polymer-list | Nylon, Bakelite and Rubber | polymers cis-trans phenol hydrogen-bond | Threads, nets or springs: the joints decide. | -
+medicines | How Medicines Work | proteins | A key that fits the lock and blocks it. | -
+
+[environment] Chemistry | Environmental Chemistry | 3
+air | Smog, Acid Rain and Ozone | oxygen chain-reaction halide-uses sulphur nitrogen | A few atoms of chlorine can eat thousands of ozone molecules. | -
+water-soil | Clean Water and Soil | air redox | Too much food for the algae leaves no air for the fish. | -

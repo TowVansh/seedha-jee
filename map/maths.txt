@@ -1,0 +1,234 @@
+# id | title | needs | the one idea | words it brings in
+[numbers] Maths | Numbers and Equations | 0
+negative | Negative Numbers | - | Minus turns you round, so minus times minus faces forward again. | negative number
+fractions | Fractions and Ratios | - | Cut the same cake into more pieces and each piece gets smaller. | fraction, ratio
+powers | Powers and Roots | negative fractions | Multiply again and again; a minus power divides, a half power is a square root. | power, square root
+ten | Huge and Tiny Numbers | powers | Count the zeros: powers of ten hold a galaxy and an atom. | powers of ten
+equation | Solving an Equation | negative fractions | A balance: do the same to both sides until the unknown stands alone. | equation, unknown
+simultaneous | Two Unknowns | equation | Two clues pin down two unknowns. | two unknowns
+brackets | Opening Brackets | negative powers | A square cut into four pieces shows where the middle part comes from. | bracket, factor
+proportion | How Things Scale | fractions powers | Double one thing and the other doubles, halves, or drops to a quarter. | inverse square
+inequality | Inequalities | equation | A whole stretch of the number line; it flips when you multiply by minus. | inequality
+sign-chart | Sign of a Product | inequality brackets | Walk along the number line: the sign changes when you cross a root. | sign chart
+absolute | Absolute Value | inequality | Distance from zero, so it is never negative. | absolute value
+
+[graphs] Maths | Shapes and Graphs | 0
+angle | Angles and Triangles | - | Measure the turn; the three angles of any triangle make half a turn. | angle, triangle, right angle
+similar | Similar Triangles | angle fractions | Same shape, different size: every side grows by the same ratio. | similar triangle
+pythagoras | Pythagoras | angle powers | The two small squares exactly fill the big one. | -
+area | Area and Volume | powers fractions | Twice the size has four times the area and eight times the volume. | area, volume
+radian | Radians | angle fractions | Lay the radius along the circle: that much turn is one radian. | radian
+circle-facts | Circle Facts | angle | A tangent line meets the radius at a right angle; a half circle holds a right angle. | tangent line
+graph | Reading a Graph | negative | Two numbers make one point, and many points tell a story. | graph
+slope | Slope of a Line | graph fractions | How far up for one step right. | slope
+curves | Curves You Must Know | graph powers proportion | x squared, one over x, root x: each has its own face. | curve
+
+[first-trig] Maths | First Trigonometry | 0
+sincos | Sine, Cosine and Tangent | similar pythagoras | Tilt a stick: sine is its height, cosine is its shadow. | sine, cosine, tangent
+trig-values | 30, 45 and 60 Degrees | sincos | Half a square and half an equal triangle give every value. | sixty degrees, forty five degrees
+unit-circle | The Unit Circle | sincos radian graph | A point goes round: cosine is how far across, sine is how far up. | unit circle
+trig-graph | Sine and Cosine Waves | unit-circle | Unroll the circle and a wave comes out. | sine wave
+trig-identity | Sine Squared plus Cosine Squared | unit-circle | Pythagoras on the unit circle always gives one. | identity
+small-angle | Small Angles | radian sincos | For a tiny angle the arc, the sine and the tangent are almost the same. | small angle
+
+[logarithms] Maths | Exponentials and Logarithms | 0
+exponential | Growth That Doubles | powers graph | Double again and again: flat at first, then a wall. | exponential
+log | What a Logarithm Is | exponential | How many times must you multiply? That count is the logarithm. | logarithm
+log-rules | Rules of Logarithms | log | Multiplying numbers adds their logarithms. | log rules
+e | The Number e | log slope curves | The one growth curve whose steepness equals its height. | natural logarithm, number e
+log-equations | Logarithm Equations and Inequalities | log-rules inequality | Same base, so compare the insides; a base below one flips the sign. | -
+
+[first-calculus] Maths | First Calculus | 0
+derivative | Slope of a Curve | slope curves | Zoom in until the curve looks straight, then read its slope. | derivative, rate
+derivative-list | Slopes You Must Know | derivative trig-graph e | x squared gives two x, sine gives cosine, e to the x gives itself. | -
+hill-top | Highest and Lowest Point | derivative | At the top of a hill the slope is zero. | -
+area-under | Area Under a Graph | graph area | Cut it into thin strips and add them up. | area under
+integral | Undoing a Slope | area-under derivative-list | The strips add up to the curve whose slope you started with. | integral
+approx | Small Changes | brackets derivative | A tiny change to the power n is just n tiny changes. | -
+
+[sets] Maths | Sets and Relations | 1
+set | Sets | - | A box of things with a clear rule for who is inside; its power set holds every smaller box. | set, power set
+set-operations | Union and Intersection | set | Two circles overlap: in either, in both, in neither. | union, intersection
+set-count | Counting with Circles | set-operations equation | Add the circles, then take away what you counted twice. | -
+relation | Relations | set graph | Every pair is a dot on a grid; a relation keeps some of the dots. | relation, ordered pair
+equivalence | Equivalence Relations | relation | Same as itself, both ways, and passed along: then it splits a set into groups. | equivalence
+
+[trigonometry] Maths | Trigonometry | 1
+compound-angle | Sine of a Sum | unit-circle trig-identity | Turn by one angle, then the other: four pieces, not two. | compound angle
+multiple-angle | Double and Half Angles | compound-angle | Turn by the same angle twice. | double angle, half angle
+sum-product | Sums into Products | compound-angle trig-graph | Two waves added become one wave times another. | -
+trig-range | Largest a sin x plus b cos x | compound-angle pythagoras trig-graph | Two waves join into one, as tall as the slanted side of a triangle. | -
+triangle-rules | Sine Rule and Cosine Rule | sincos compound-angle | Pythagoras for any triangle, with a correction for the angle. | sine rule, cosine rule
+trig-equation | Trigonometric Equations | multiple-angle sum-product quadratic trig-graph | One line cuts the wave again and again, so there are endless answers. | general solution
+
+[functions] Maths | Functions | 1
+function | What a Function Is | relation curves | One thing in, exactly one thing out. | function, domain, range
+domain-range | Finding Domain and Range | function sign-chart quadratic-graph | Which inputs are allowed, and which outputs can come out? | -
+special-functions | Special Functions | function absolute exponential log trig-graph | Steps, corners, saws, growth: learn each face once. | greatest integer, polynomial
+graph-moves | Moving a Graph | function curves | Change the input and it moves sideways; change the output and it moves up. | -
+even-odd | Even, Odd and Repeating | function trig-graph | A mirror, a half turn, or the same pattern again. | even function, odd function, periodic
+one-one | One-One and Onto | function | No two inputs share an output; no output is left empty. | one-one, onto
+compose | Function of a Function | function | Two machines in a row; the order matters. | composition
+inverse-function | Inverse Function | one-one compose | Run the machine backwards; the graph flips across the diagonal. | inverse function
+
+[quadratics] Maths | Quadratic Equations | 1
+quadratic | Quadratic Formula | brackets curves equation | Complete the square and the formula falls out. | quadratic
+discriminant | How Many Roots | quadratic | The curve cuts the line twice, touches it once, or misses it. | discriminant
+root-sums | Sum and Product of Roots | quadratic | Read both from the equation without solving it. | -
+quadratic-graph | Shape and Sign of a Quadratic | discriminant sign-chart | Up or down, its lowest point, and where it is below zero. | -
+root-location | Where the Roots Lie | quadratic-graph root-sums | Check the ends, the middle and the number of roots. | -
+common-roots | Common Roots | root-sums simultaneous | One number that solves two equations at once. | -
+
+[complex-numbers] Maths | Complex Numbers | 1
+complex | Complex Numbers | negative powers pythagoras angle graph | Multiplying by i is a quarter turn. | complex number, quarter turn
+conjugate | Conjugate and Division | complex brackets | Mirror it across the line; the two multiply to a real number. | conjugate
+polar | Polar Form | complex compound-angle radian | A length and a turn instead of steps across and up. | polar form, argument
+size-rules | Triangle Inequality | conjugate vec-add | Two arrows never reach farther than their lengths added. | triangle inequality
+cube-roots | Cube Roots of Unity | polar geometric vec-add | Three arrows, a third of a turn apart, that add to zero. | omega
+complex-shapes | Circles and Lines in the Complex Plane | polar size-rules locus | Distance from a point stays fixed: that is a circle. | -
+complex-quadratic | Quadratics with No Real Root | complex conjugate discriminant root-sums | The roots leave the line and come as mirror twins. | -
+
+[sequences] Maths | Sequences and Series | 1
+arithmetic | Arithmetic Progression | equation graph | The same step every time; pair the ends to add it fast. | arithmetic progression
+geometric | Geometric Progression | powers fractions | The same multiple every time. | geometric progression
+infinite-geometric | Endless Sums | geometric | Keep adding half of what is left and you never pass two. | -
+means | Arithmetic and Geometric Mean | arithmetic geometric brackets | The middle by adding is never below the middle by multiplying. | arithmetic mean, geometric mean
+power-sums | Sums of Squares and Cubes | arithmetic brackets | Stack the numbers as blocks and see the formula. | -
+telescope-sum | Sums That Cancel | power-sums infinite-geometric | Write each term as a difference and almost everything disappears. | -
+
+[counting] Maths | Permutations and Combinations | 1
+count-rule | Multiply or Add | fractions | This and that multiply; this or that add. | -
+permutation | Arrangements | count-rule | Fewer choices left at every step: that is a factorial. | permutation, factorial
+combination | Choosing | permutation | Order does not matter, so divide out the repeats. | combination
+identical-circle | Repeats and Round Tables | permutation | Twins can swap unseen, and a round table can turn. | -
+sharing | Sharing Identical Things | combination | Stars and bars: place the walls between the sweets. | -
+distribution | Groups and Wrong Envelopes | combination set-count | Split people into teams, or put every letter in a wrong envelope. | -
+
+[binomial-theorem] Maths | Binomial Theorem | 1
+binomial | Binomial Theorem | combination brackets | From each bracket choose one: the count is a combination. | binomial
+general-term | Finding One Term | binomial | Jump straight to the term you want, or the one with no x. | -
+coefficient-sums | Sums of Coefficients | binomial | Put in one, put in minus one, and add. | -
+binomial-use | Remainders and Close Guesses | general-term | Write 9 as 10 minus 1 and nearly every term dies. | -
+
+[straight-lines] Maths | Straight Lines | 1
+distance | Distance and Section Formula | graph pythagoras similar | Pythagoras between two points; ratios for the point in between. | distance formula, section formula
+locus | Locus | distance equation | A point obeys one rule and draws a path. | locus
+line-forms | Equations of a Line | slope distance equation | A slope and a point, two points, or two cuts: one line, many clothes. | -
+line-angle | Angle Between Two Lines | line-forms compound-angle | Subtract the tilts; at a right angle the slopes multiply to minus one. | -
+point-line | Point and Line | line-angle | The shortest way is the straight drop; double it to find the mirror image. | -
+line-family | Lines Through One Point | line-forms simultaneous | Mix two lines and you get every line through where they meet. | concurrent
+bisector | Angle Bisectors | point-line absolute | Equally far from both lines. | -
+triangle-centres | Centres of a Triangle | line-angle bisector | Four centres, four different ways to balance. | centroid, orthocentre
+shift-origin | Moving the Origin | line-forms | Slide the axes and an ugly equation turns simple. | -
+
+[circles] Maths | Circles | 1
+circle-equation | Equation of a Circle | distance quadratic circle-facts | Every point sits at the same distance from the centre. | -
+circle-angle | Points on a Circle by Angle | circle-equation unit-circle | One angle gives you the whole point. | parametric
+circle-line | Line and Circle | circle-equation point-line | Compare the distance from the centre with the radius: cut, touch or miss. | chord
+circle-tangent | Tangents to a Circle | circle-line circle-angle | Two tangents from one point are equally long. | -
+two-circles | Two Circles | circle-tangent | Compare the gap between centres with the two radii. | radical axis
+circle-family | Families of Circles | two-circles line-family | Mix two circles and you get every circle through their crossing points. | -
+
+[conics] Maths | Parabola, Ellipse and Hyperbola | 1
+conic | Cutting a Cone | locus | One cone, four cuts: circle, ellipse, parabola, hyperbola. | conic, directrix, eccentricity, parabola, ellipse, hyperbola
+parabola | Parabola | conic | Equally far from a point and a line. | -
+parabola-tangent | Tangents to a Parabola | parabola circle-line discriminant | Light from the focus bounces out straight. | normal line
+ellipse | Ellipse | conic | Two pins and a loose string: the two distances always add to the same. | -
+ellipse-tangent | Tangents to an Ellipse | ellipse parabola-tangent circle-angle | A squashed circle, so its tangents are squashed circle tangents. | -
+hyperbola | Hyperbola | ellipse | The two distances always differ by the same amount. | -
+hyperbola-tangent | Tangents and Asymptotes | hyperbola ellipse-tangent | Two lines it runs towards and never meets. | asymptote
+
+[limits] Maths | Limits | 1
+limit | What a Limit Is | function | Come closer from both sides: do you arrive at the same height? | limit
+zero-by-zero | Zero over Zero | limit quadratic | Cancel the hidden factor that makes both parts zero. | -
+sine-limit | Sine x over x | zero-by-zero small-angle | Trap it between two curves and both squeeze it to one. | -
+e-limit | Limits with e and Logarithms | zero-by-zero e | A bit more than one, to a huge power, lands on e. | -
+limit-infinity | Limits Far Away | limit | Only the strongest term counts in the end. | infinity
+
+[statistics] Maths | Statistics | 1
+average | Mean, Median and Mode | fractions graph | The balance point, the middle one, the most common one. | median, mode
+mean-deviation | Mean Deviation | average absolute | On average, how far from the middle? | mean deviation
+variance | Variance and Standard Deviation | mean-deviation power-sums | Same average, very different spread. | variance, standard deviation
+
+[inverse-trigonometry] Maths | Inverse Trigonometric Functions | 2
+inverse-trig | Principal Values | inverse-function trig-graph | Many angles have the same sine, so agree on one. | principal value
+inverse-trig-rules | Rules of Inverse Functions | inverse-trig compound-angle | Two angles of one triangle always add to a right angle. | -
+inverse-trig-sums | Adding Inverse Tangents | inverse-trig-rules telescope-sum | Write each as a difference and the long sum collapses. | -
+
+[matrices] Maths | Matrices and Determinants | 2
+matrix | What a Matrix Is | graph | A table of numbers that moves every point of the plane. | matrix
+matrix-product | Multiplying Matrices | matrix compose | One move after another, so the order matters. | -
+transpose | Symmetric and Skew-Symmetric | matrix-product | Flip across the diagonal: same, or same with a minus. | transpose, symmetric matrix
+determinant | Determinant | matrix area distance | How much the move stretches area; zero means everything is squashed flat. | determinant
+determinant-rules | Shortcuts for Determinants | determinant | Subtract rows to make zeros before you open it. | -
+matrix-inverse | Adjoint and Inverse | matrix-product determinant | The move that takes every point back home. | inverse matrix, adjoint
+linear-systems | Solving with Matrices | matrix-inverse determinant-rules simultaneous | Three planes meet at one point, along a line, or never. | consistent
+matrix-powers | Powers of a Matrix | matrix-product binomial | Find the pattern, or split off the part that dies. | -
+
+[differentiation] Maths | Continuity and Differentiation | 2
+continuity | Continuity | limit special-functions | Draw it without lifting your pen. | continuous
+in-between | Every Height in Between | continuity | From below the river to above it, you must cross the water. | -
+first-principles | Derivative from a Limit | limit derivative brackets | Let the second point slide into the first. | -
+differentiable | Corners Have No Slope | continuity first-principles absolute | Smooth means one slope from both sides. | differentiable
+product-rule | Product and Quotient Rule | first-principles derivative-list | A rectangle grows on two sides at once. | -
+chain-rule | Chain Rule | compose derivative-list first-principles | Gears: the turning rates multiply. | chain rule
+inverse-slopes | Slopes of Inverse Functions | chain-rule inverse-trig | Flip the graph and the slope turns upside down. | -
+implicit | When y Is Tangled Up | chain-rule product-rule log-rules | Differentiate everything and then untangle. | implicit
+parameter-slope | Slope from a Moving Point | chain-rule circle-angle | How fast it goes up, over how fast it goes across. | -
+second-derivative | Slope of the Slope | product-rule parameter-slope | It says which way the curve bends. | second derivative
+lhopital | L'Hospital's Rule | product-rule zero-by-zero | Zero over zero: compare how fast each one dies. | -
+
+[derivative-use] Maths | Using Derivatives | 2
+related-rates | Rates That Are Tied Together | chain-rule area | The ladder's foot slides out and its top comes down. | -
+tangent-normal | Tangent and Normal to a Curve | implicit line-forms | The line that kisses the curve, and the one that stands on it. | -
+monotonic | Going Up or Going Down | product-rule chain-rule sign-chart | Plus slope climbs, minus slope falls. | increasing, decreasing
+maxima | Maxima and Minima | monotonic second-derivative hill-top | Flat is not enough: the slope must change sign. | maximum, minimum
+best-box | The Biggest Box | maxima area | Write the volume with one letter, then find the top. | -
+rolle | Rolle's and Lagrange's Theorems | differentiable in-between tangent-normal speed | Somewhere on the way, your speed equals your average speed. | -
+sketch-count | Counting Solutions with a Sketch | maxima limit-infinity | Draw the hills and count how often the line cuts. | -
+
+[integration] Maths | Integration | 2
+antiderivative | The Basic List | integral chain-rule inverse-slopes | Every slope you know, read backwards. | antiderivative
+substitution | Substitution | antiderivative | Rename the messy inside and it turns simple. | -
+trig-integral | Integrating Sines and Cosines | substitution multiple-angle sum-product | Turn powers into double angles first. | -
+special-integrals | Ten Standard Integrals | substitution inverse-trig quadratic | Complete the square, then recognise the face. | -
+partial-fractions | Splitting a Fraction | antiderivative simultaneous | One hard fraction is two easy ones added. | partial fractions
+by-parts | Integration by Parts | antiderivative product-rule | The product rule, read backwards. | -
+root-integrals | Integrals with a Square Root | by-parts special-integrals | Do it by parts and the same integral comes back. | -
+
+[definite-integrals] Maths | Definite Integrals and Areas | 2
+definite | Area with a Sign | antiderivative power-sums limit | Above the line counts plus, below counts minus. | definite integral
+fundamental-theorem | Fundamental Theorem of Calculus | definite chain-rule continuity | How fast does the painted area grow? As fast as the wall is high. | -
+definite-properties | Folding an Integral | fundamental-theorem even-odd | Read it from the other end, add both, and it collapses. | -
+curve-area | Area Between Curves | definite parabola absolute | Top minus bottom, strip by strip. | -
+
+[differential-equations] Maths | Differential Equations | 2
+diff-equation | What a Differential Equation Is | second-derivative | You know the slope everywhere: find the path. | differential equation
+separate | Separating the Variables | diff-equation special-integrals partial-fractions | All the y on one side, all the x on the other. | -
+homogeneous | Homogeneous Equations | separate | Only the ratio y over x matters, so give it a name. | homogeneous
+linear-equation | Linear Equations | separate product-rule | Multiply by the right helper and the left side becomes one slope. | integrating factor
+
+[vector-algebra] Maths | Vector Algebra | 2
+vector-space | Vectors in Space | components distance | Three steps: across, up and out. | unit vector
+dot-maths | Angle and Projection | dot vector-space triangle-rules | Multiply matching steps and add: that gives the angle. | projection
+cross-maths | Area of Two Vectors | cross vector-space determinant | A determinant gives the arrow that stands on both. | -
+triple | Scalar Triple Product | dot-maths cross-maths | Volume of the slanted box; zero means the arrows lie flat. | triple product, coplanar
+vector-triple | Vector Triple Product | triple | The result falls back into the plane of two of them. | -
+
+[space-geometry] Maths | Three Dimensional Geometry | 2
+direction-cosines | Direction Cosines | vector-space distance | The shadows of a unit arrow on the three axes. | direction cosines, direction ratios
+line-space | A Line in Space | direction-cosines | A starting point and a direction to walk. | -
+lines-angle-space | Angle and Meeting of Two Lines | line-space dot-maths | Compare the directions; then check whether they really meet. | -
+skew | Shortest Distance Between Two Lines | lines-angle-space triple | Two roads on different bridges: measure along the arrow square to both. | skew lines
+plane | Equation of a Plane | line-space cross-maths locus | One arrow standing on it fixes its tilt. | -
+plane-distance | Point and Plane | plane point-line | Drop straight down; double it to find the image. | -
+plane-angles | Planes and Lines Together | plane lines-angle-space triple | Compare the arrows that stand on them. | -
+
+[probability-chapter] Maths | Probability | 2
+probability | Events and Chances | set-operations combination | Good cases over all cases, if all are equally likely. | probability, event, sample space
+addition-rule | This or That | probability set-count | Add, then take away the overlap. | -
+conditional | Given That | addition-rule | New information shrinks the world you count in. | conditional probability
+independent | Independent Events | conditional | One coin does not know what the other did. | independent event
+bayes | Total Probability and Bayes' Theorem | conditional | You see the result: which road did it come by? | -
+random-variable | Random Variables | independent variance | Give every outcome a number and find its average. | random variable
+repeated-trials | Same Try Again and Again | random-variable binomial | Choose which tries succeed, then multiply. | -

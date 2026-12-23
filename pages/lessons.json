@@ -129,7 +129,7 @@
   "scripts": [],
   "about": "A short 3D video lesson on capacitors for JEE, with practice below. A capacitor is shown as a water tank: height is voltage, width is capacitance, water is charge. Students watch, slide a slab in, pull the plates apart with the battery on or off, and answer questions that explain each mistake. Bold yellow page with red and blue plates.",
   "subject": "Physics",
-  "chapter": "Electrostatics"
+  "chapter": "Capacitors"
  },
  {
   "id": "combo",
@@ -145,7 +145,7 @@
   "scripts": [],
   "about": "A short 3D video lesson on capacitors in series and parallel for JEE, with practice below. Capacitors are shown as water tanks that stand side by side or on top of each other. Students watch, change two capacitors and see the one that acts the same, and answer questions that explain each mistake. Bold yellow page with blue water tanks.",
   "subject": "Physics",
-  "chapter": "Electrostatics"
+  "chapter": "Capacitors"
  },
  {
   "id": "complex",

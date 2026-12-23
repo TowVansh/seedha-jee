@@ -1,0 +1,323 @@
+# id | title | needs | the one idea | words it brings in
+[first-ideas] Physics | First Ideas | 0
+speed | How Fast | fractions graph | The distance you cover in one second. | speed
+push | Push and Pull | - | Unbalanced pushes change how a thing moves; balanced ones change nothing. | force, push, pull
+energy | Energy | push speed | It moves from height to speed to heat, and the total never changes. | energy, heat
+matter | What Things Are Made Of | - | Zoom in on anything: tiny particles, packed in solids, sliding in liquids, flying in gases. | particle, solid, liquid, gas
+pressure | Pressure | push area | Same push on a smaller area: the nail goes in. | pressure
+temperature | Temperature | matter energy | How fast the particles jiggle; heat flows from hot to cold until they match. | temperature, kelvin
+wave | Waves | speed graph | The shape travels but the water only bobs; wavelength times frequency is speed. | wave, wavelength, frequency
+
+[vectors] Physics | Vectors | 0
+vector | What a Vector Is | angle graph | An arrow: its length says how much, its tip says which way. | vector, arrow
+vec-add | Adding Vectors | vector negative | Tip to tail: the shortcut is the sum. | -
+vec-subtract | Subtracting Vectors | vec-add | Turn the second arrow round, then add. | -
+components | Splitting a Vector | vec-add trig-values unit-circle | Any slanted arrow is one step across and one step up. | component
+dot | Dot Product | components | How much of one arrow lies along the other. | dot product
+cross | Cross Product | components area | The area two arrows sweep, pointing straight out of their plane. | cross product
+
+[units] Physics | Units and Measurement | 1
+units-si | Units | ten | Seven basic units build all the others. | unit
+dimensions | Dimensions | units-si powers | Strip any quantity down to mass, length and time. | dimension
+dimension-use | Finding a Formula from Dimensions | dimensions simultaneous | Match the powers on both sides and the formula falls out. | -
+significant | Significant Figures and Least Count | ten | Write only the digits you really measured. | significant figure, least count
+errors | Errors in Measurement | significant absolute | No reading is exact, so say how far off it can be. | percentage error
+error-combine | How Errors Add Up | errors approx | Add the percentage errors; a power multiplies its own. | -
+vernier | Vernier Calipers | significant | Two scales that almost match: the line that meets gives the last digit. | vernier
+screw-gauge | Screw Gauge | vernier | One turn moves it half a millimetre, so one of fifty marks is a hundredth. | -
+
+[line-motion] Physics | Motion in a Straight Line | 1
+position | Distance and Displacement | vector negative | The path you walked, and the straight arrow from start to end. | displacement
+velocity | Velocity | position speed derivative | The slope of the position graph, at one instant. | velocity
+acceleration | Acceleration | velocity | How fast the velocity itself changes; slowing down counts too. | acceleration
+motion-graphs | Motion Graphs | acceleration area-under | Slope of the velocity graph is acceleration, area under it is displacement. | -
+motion-equations | Three Equations of Motion | motion-graphs equation | One shape under a straight graph gives all three. | equations of motion
+free-fall | Free Fall | motion-equations | Everything falls with the same acceleration; the way down is the way up, played backwards. | free fall, gravity
+changing-acceleration | When Acceleration Changes | acceleration integral motion-equations | Add up tiny slices when the three equations fail. | -
+relative-velocity | Relative Velocity | velocity vec-subtract | Sit on one train and watch the other. | relative velocity
+
+[plane-motion] Physics | Motion in a Plane | 1
+projectile | Throwing a Ball | components free-fall | Steady sideways, falling downwards: two motions that never disturb each other. | projectile
+projectile-range | Height, Time and Range | projectile multiple-angle | On flat ground the farthest throw is at forty five degrees. | -
+projectile-slope | Throwing on a Slope | projectile | Tilt your axes with the hill and split gravity. | -
+river-rain | Rain and River | relative-velocity components | Point the boat a little upstream; tilt the umbrella into the rain. | -
+closest-pass | How Close Do They Pass | relative-velocity components pythagoras | Stand on one body and the other moves in a straight line past you. | -
+circular-motion | Motion in a Circle | vec-subtract radian similar acceleration | Steady speed, always turning: the acceleration points to the centre. | angular speed
+
+[newton] Physics | Newton's Laws | 1
+first-law-motion | Newton's First Law | push velocity vec-add | With no net force, a thing keeps doing what it was doing. | inertia, net force
+second-law | Newton's Second Law | first-law-motion acceleration | Twice the force, twice the acceleration; twice the mass, half of it. | -
+third-law | Newton's Third Law | first-law-motion | You push the wall and the wall pushes you, just as hard. | -
+free-body | Free-Body Diagram | second-law third-law components free-fall | Cut the body out alone and draw every force on it. | weight, normal force, tension
+balanced-forces | Three Balanced Forces | free-body triangle-rules | Three forces that balance close into a triangle. | -
+slope-block | Block on a Slope | free-body | Tilt the axes: part of the weight slides it, part presses it. | -
+pulleys | Strings and Pulleys | free-body simultaneous | One light string has one tension; what one side loses the other gains. | pulley
+spring-force | Springs | push proportion vector | Stretch it twice as far and it pulls back twice as hard. | spring
+moving-frame | Inside an Accelerating Lift | free-body relative-velocity | In an accelerating box, add a false force pointing backwards. | pseudo force, frame
+
+[friction] Physics | Friction | 1
+static-friction | Friction That Adjusts | free-body | It matches your push, until it cannot. | friction
+kinetic-friction | Sliding and Rolling Friction | static-friction | Once it slips friction drops and stays fixed; rolling is far smaller. | -
+repose | Angle of Repose | static-friction slope-block | Tilt until it slips: the tangent of that angle is the friction coefficient. | -
+pull-angle | Pull or Push | static-friction trig-range | Pull slightly upwards and the ground presses less, so friction shrinks. | -
+two-blocks | Block on a Block | kinetic-friction pulleys | Do they move together or does one slip? Ask how much friction it needs. | -
+
+[circle-forces] Physics | Forces in a Circle | 1
+centripetal | The Force That Turns You | circular-motion free-body static-friction | Something real must pull towards the centre: a string, friction or gravity. | centripetal
+road-turn | Flat and Banked Roads | centripetal static-friction slope-block | Friction turns a car on a flat road; a banked road helps. | -
+
+[work-energy] Physics | Work, Energy and Power | 1
+work | Work | dot second-law energy | Only the part of the force along the motion does work. | work
+work-variable | Work by a Changing Force | work area-under spring-force | It is the area under the force graph. | -
+kinetic-energy | Kinetic Energy | work motion-equations energy | All the work done on a body turns into its motion. | kinetic energy
+potential-energy | Potential Energy | work-variable kinetic-energy | Work stored in height or in a squeezed spring, ready to come back. | potential energy, conservative
+energy-conservation | Conservation of Energy | potential-energy | What height loses, speed gains, if nothing rubs. | -
+energy-graph | Reading an Energy Graph | energy-conservation derivative | The force points downhill; valleys are stable, hilltops are not. | stable
+power | Power | work derivative | How fast the work is done. | power
+vertical-circle | Round a Vertical Circle | energy-conservation centripetal | Too slow at the bottom and you leave the circle before the top. | -
+
+[momentum-chapter] Physics | Momentum and Collisions | 1
+momentum | Momentum and Impulse | second-law area-under | A small force for a long time does as much as a big force for a short time. | momentum, impulse
+momentum-conservation | Conservation of Momentum | momentum third-law | Forces inside the group cancel in pairs, so the total never changes. | -
+mass-centre | Centre of Mass | vector proportion | The balance point, closer to the heavier one. | centre of mass
+mass-centre-body | Centre of Mass of a Body | mass-centre integral | Slice it into strips, or treat a hole as minus mass. | -
+mass-centre-motion | How the Centre of Mass Moves | mass-centre momentum-conservation projectile | The firework bursts, but its centre of mass keeps to the old path. | -
+collision | Collisions in a Line | momentum-conservation kinetic-energy simultaneous | Momentum always survives; kinetic energy survives only a perfect bounce. | collision, elastic
+bounce | How Bouncy Is It | collision relative-velocity | Speed of parting over speed of meeting. | restitution
+collision-plane | Collisions in a Plane | bounce components | Split along the line of contact; the sideways part does not change. | -
+
+[rotation] Physics | Rotation | 1
+spinning | Angular Speed and Acceleration | circular-motion motion-equations | The same three equations, with angles instead of distances. | angular acceleration
+torque | Torque | push cross | Push far from the hinge and the door turns easily. | torque
+rigid-balance | Balancing a Body | torque balanced-forces | The forces cancel, and the turning effects cancel too. | -
+topple | Slide or Topple | rigid-balance static-friction | Push high and it tips; push low and it slides. | -
+inertia-moment | Moment of Inertia | spinning kinetic-energy | Mass far from the axis is harder to spin. | moment of inertia
+inertia-shapes | Ring, Disc, Rod and Ball | inertia-moment integral | The farther out the mass sits, the bigger it is: ring, then disc, then ball. | radius of gyration
+axis-rules | Moving the Axis | inertia-shapes mass-centre pythagoras | Shift the axis and add mass times the gap squared; a flat body adds its two axes. | parallel axis
+torque-law | Torque Makes It Spin Faster | torque inertia-moment pulleys | Newton's second law, written for turning. | -
+angular-momentum | Angular Momentum | momentum torque inertia-moment | How much turning a moving body carries about a point. | angular momentum
+spin-conservation | Conservation of Angular Momentum | angular-momentum | The skater pulls both arms in and spins faster. | -
+rolling | Rolling Without Slipping | spinning vec-add | The point touching the ground is standing still. | rolling without slipping
+rolling-energy | The Rolling Race | rolling inertia-shapes energy-conservation | The ball reaches the bottom before the ring, whatever they weigh. | -
+rolling-friction | Friction on a Rolling Body | rolling torque-law static-friction slope-block | Friction only makes sure it turns as fast as it moves. | -
+rod-hit | A Ball Hits a Rod | spin-conservation bounce mass-centre-motion | On a hinge keep angular momentum; if free, keep momentum too. | -
+
+[gravitation] Physics | Gravitation | 1
+gravity | Newton's Law of Gravitation | second-law proportion vec-add area | Every mass pulls every other; twice as far, a quarter of the pull. | gravitation
+gravity-changes | How g Changes | gravity approx | Climb and it drops; dig and it drops too, to zero at the centre. | -
+gravity-well | Gravitational Field and Potential | gravity potential-energy integral | A well in space: steep near the planet, flat far away. | gravitational potential
+gravity-shell | Inside a Shell and a Planet | gravity-well gravity-changes | Inside a shell you feel nothing; inside a planet only the ball below you pulls. | -
+escape | Escape Velocity | gravity-well energy-conservation | Throw it hard enough to climb out of the well and never fall back. | escape velocity
+satellite | Satellites | gravity centripetal | Always falling, and always missing the Earth. | satellite
+satellite-energy | Energy of a Satellite | satellite gravity-well kinetic-energy | Its total energy is minus its kinetic energy. | -
+kepler | Kepler's Laws | satellite spin-conservation | Fast when near, slow when far; the year squared grows as the distance cubed. | -
+
+[elasticity] Physics | Elasticity | 1
+stress | Stress and Strain | pressure spring-force | Force on each square metre, stretch on each metre. | stress, strain
+young | Young's Modulus | stress slope | The stiffness of the material, not of the rod. | Young's modulus
+bulk-shear | Squeezing and Twisting | stress | One number for squashing all round, one for pushing the top sideways. | bulk modulus
+stretch-energy | Energy in a Stretched Wire | young work-variable | Half of the force times the stretch. | -
+
+[fluids] Physics | Fluids | 1
+depth-pressure | Pressure Under Water | pressure balanced-forces | It depends on the depth, not on the shape of the tank. | density
+pascal | Pascal's Law | depth-pressure | A small push on a small piston lifts a car. | -
+buoyancy | Why Things Float | depth-pressure free-body | The push up equals the weight of the water moved aside. | buoyancy
+tilted-water | Water in a Speeding Tank | depth-pressure moving-frame | Speed up the tank and the water surface tilts. | -
+continuity-flow | Narrow Pipe, Faster Flow | area velocity | The same water must get through every part. | streamline
+bernoulli | Bernoulli's Principle | continuity-flow energy-conservation depth-pressure | Where the flow is fast, the pressure is low. | -
+tank-hole | A Hole in the Tank | bernoulli projectile | Water leaves as fast as if it had fallen from the top. | -
+viscosity | Viscosity | push derivative area velocity | Layers drag on each other, like honey on a spoon. | viscosity
+terminal-velocity | Terminal Velocity | viscosity buoyancy | The drag grows until it balances the weight, then the speed stays fixed. | -
+
+[surface-tension-chapter] Physics | Surface Tension | 1
+surface-tension | Surface Tension | push work area | The skin of water pulls itself as small as it can. | surface tension
+drop-merge | Splitting and Joining Drops | surface-tension | Many small drops have more skin, so splitting one costs energy. | -
+bubble-pressure | Pressure Inside a Bubble | surface-tension balanced-forces pressure | The smaller the bubble, the higher the pressure inside. | -
+capillary | Capillary Rise | bubble-pressure depth-pressure | Water climbs a thin tube, and mercury goes down. | capillary
+
+[heat-chapter] Physics | Heat | 1
+expansion | Thermal Expansion | temperature approx area | Heat a plate with a hole and the hole grows too. | expansion
+thermal-stress | A Rod That Cannot Expand | expansion young | Hold both ends, heat it, and it pushes hard. | -
+heat-mixing | Mixing Hot and Cold | temperature equation | Heat lost by one is heat gained by the other. | specific heat
+latent-heat | Melting and Boiling | heat-mixing graph | The temperature waits while the ice melts. | latent heat
+conduction | Heat Through a Rod | temperature proportion derivative area | Heat flows like water through a pipe: long and thin lets less through. | conduction
+radiation | Convection and Radiation | conduction powers wave | Twice as hot in kelvin, sixteen times the glow. | radiation, black body
+wien | The Colour of Hot Things | radiation wave | Hotter means shorter waves: red, then yellow, then blue. | -
+cooling | Newton's Law of Cooling | radiation derivative e | The bigger the gap, the faster it cools. | -
+
+[thermodynamics] Physics | Kinetic Theory and Thermodynamics | 1
+freedom | Degrees of Freedom | gas-speed inertia-moment | Every way a molecule can move gets the same share of energy. | degree of freedom
+free-path | Mean Free Path | gas-speed area | How far a molecule flies before it hits another. | -
+gas-heat | Two Heat Capacities of a Gas | first-law freedom heat-mixing | At fixed pressure the gas also has to push, so it needs more heat. | heat capacity
+isothermal | Fixed Temperature | first-law e integral | All the heat that goes in comes out as work. | isothermal
+adiabatic | No Heat In or Out | gas-heat isothermal | Squeeze it fast and it heats itself. | adiabatic
+heat-loop | Loops on a Pressure-Volume Graph | isothermal adiabatic | Go round once: the area inside is the work you win. | cycle
+second-law-heat | Second Law of Thermodynamics | heat-loop | Heat never flows from cold to hot by itself, so no engine is perfect. | reversible, engine
+carnot | Carnot Engine | second-law-heat | The best any engine can do depends only on its two temperatures. | -
+
+[oscillations] Physics | Oscillations | 1
+oscillation | To and Fro | spring-force trig-graph second-law | A force that always pulls back to the middle. | oscillation, period, amplitude, frequency
+shm | Simple Harmonic Motion | oscillation circular-motion | The shadow of a point going round a circle. | simple harmonic motion, phase
+shm-speed | Speed and Acceleration of an Oscillation | shm derivative-list | Fastest in the middle, pulled hardest at the ends. | -
+spring-period | Mass on a Spring | shm-speed free-body | Heavier is slower, stiffer is faster, and gravity does not matter. | -
+spring-join | Springs Together | spring-period | Side by side they are stiffer, end to end they are softer. | -
+shm-energy | Energy of an Oscillation | shm-speed potential-energy | It swaps between motion and stretch while the total stays level. | -
+pendulum | Simple Pendulum | shm-speed torque small-angle | Only the length matters, not the mass. | pendulum
+body-pendulum | Any Body Can Swing | pendulum torque-law axis-rules | A swinging rod keeps time like a shorter pendulum. | -
+damping | Damping and Resonance | shm-energy e kinetic-friction | Friction shrinks the swing; push in time and it grows. | damping, resonance
+phasor | Adding Two Oscillations | shm vec-add | Turn them into arrows, then add the arrows. | phase difference
+
+[waves] Physics | Waves | 1
+wave-types | Shaking Across and Along | wave oscillation | A rope shakes across the wave, air shakes along it. | transverse, longitudinal
+wave-equation | Equation of a Wave | wave-types shm graph-moves equation | Every point does the same dance, a little later. | -
+string-speed | Speed on a String | wave-types free-body | Tighter is faster, heavier is slower. | -
+intensity | Intensity | wave-types shm-energy area power | Energy goes as amplitude squared and thins out over a bigger ball. | intensity
+superposition | When Waves Meet | wave-equation phasor | They pass through each other, and for a moment they add. | superposition
+standing-wave | Standing Waves | superposition string-speed sum-product | Two opposite waves make a pattern that stays in place. | standing wave, node, harmonic
+sound-speed | Speed of Sound | wave-types bulk-shear adiabatic | Stiffer air carries it faster, and so does warmer air. | sound
+pipes | Organ Pipes | standing-wave sound-speed | Closed end still, open end free: that decides which notes fit. | -
+beats | Beats | superposition sound-speed sum-product | Two almost equal notes make the loudness throb. | beats
+doppler | Doppler Effect | sound-speed relative-velocity | Coming towards you the waves crowd together, so the note rises. | -
+
+[electrostatics] Physics | Electrostatics | 2
+charging | Charging Things | charge | Rub, touch, or only bring near: charge moves but is never made. | conductor, insulator, induction
+coulomb | Coulomb's Law | charging third-law vec-add proportion area ten | Multiply the charges, divide by the distance squared. | coulomb
+efield | Electric Field | coulomb components | A push waiting at every point, even when nobody is there. | electric field
+field-lines | Electric Field Lines | efield | Out of plus, into minus, crowded where the field is strong. | field line
+field-rods | Field of Rods, Arcs and Rings | efield integral | Cut it into crumbs of charge and add their arrows. | -
+charge-flight | A Charge Flying Through a Field | efield projectile | It curves like a thrown ball. | -
+flux | Electric Flux | field-lines dot area | How many field lines go through a window: field, area and tilt. | flux
+gauss | Gauss's Law | flux | Only the charge trapped inside counts. | Gauss
+sheets | Wire, Sheet and Shell | gauss | Look how the lines spread: over a ball, a cylinder, or not at all. | -
+charged-ball | Inside a Charged Ball | sheets | Only the charge below you pulls or pushes, so the field grows from zero. | -
+potential | Electric Potential | sheets potential-energy slope | The field is the slope, the potential is the height. | potential, volt
+equipotential | Equipotential Surfaces | potential field-lines derivative | Lines of equal height: walking along one costs nothing. | equipotential
+charge-energy | Energy of a Group of Charges | potential combination | Bring them in one by one and add the work, pair by pair. | -
+dipole | Electric Dipole | potential torque trig-values formula | A uniform field does not move it, it turns it. | dipole
+dipole-potential | Potential of a Dipole | dipole approx | Two charges almost cancel; only the tilt is left. | -
+conductor | Conductors | potential charging equipotential | One piece of metal, one voltage, and nothing inside. | -
+shells | Shells Inside Shells | conductor sheets | Add the potential of every shell; a wire makes two of them equal. | -
+
+[capacitors] Physics | Capacitors | 2
+capacitor | Capacitors | conductor sheets | Charge is water, voltage is its height, capacitance is how wide the tank is. | capacitor, capacitance
+dielectric | Slabs Between the Plates | capacitor dipole | Its molecules turn and cancel part of the field; half a slab makes two capacitors. | dielectric
+combo | Series and Parallel | capacitor | In parallel the same height, in series the same charge. | in parallel, in series
+capacitor-energy | Energy Lives in the Field | capacitor work-variable | Pull the plates apart and the new space fills with energy. | -
+capacitor-networks | Capacitor Networks | combo simultaneous | Join points of equal voltage and the mess falls apart. | -
+
+[current-electricity] Physics | Current Electricity | 2
+current | Electric Current | charging efield derivative area | Electrons crawl slower than a snail, yet the lamp lights at once. | current, drift
+ohm | Resistance and Ohm's Law | current potential proportion | Long and thin resists more; double the voltage, double the current. | resistance, resistivity
+ohm-fails | When Resistance Changes | ohm temperature | Hot metal resists more, and some things never follow a straight line. | -
+resistor-combo | Resistors Together | ohm combo | One path: they add. Many paths: it gets easier. | resistor
+electric-power | Electric Power | ohm power | Which bulb is brighter? Ask what they share: the current or the voltage. | -
+emf | Cells and Internal Resistance | resistor-combo electric-power | A real cell keeps some of its voltage for itself. | emf
+cells-together | Cells Together | emf | In a row they push harder, side by side they last longer. | -
+kirchhoff | Kirchhoff's Laws | emf simultaneous | What flows in flows out, and every round trip ends at the same height. | -
+bridge | Wheatstone Bridge | kirchhoff | When the two middle points are level, nothing flows between them. | bridge
+resistor-networks | Cubes and Endless Ladders | kirchhoff quadratic | Fold the cube where the voltages match; an endless ladder minus one step is still endless. | -
+rc | Charging a Capacitor Through a Resistor | capacitor kirchhoff e integral | Fast at first, then slower and slower. | time constant
+
+[magnetism] Physics | Magnetism | 2
+magnetic-force | Force on a Moving Charge | charge cross velocity | It pushes sideways, so it turns the charge and never speeds it up. | magnetic field
+magnetic-circle | Circles and Spirals | magnetic-force centripetal components | Faster means a bigger circle, but the same time round. | -
+crossed-fields | Electric and Magnetic Together | magnetic-circle charge-flight | At one speed the two forces cancel and the charge flies straight. | -
+wire-force | Force on a Wire | magnetic-force current | The electrons are pushed sideways and drag the wire along. | -
+biot-savart | Biot-Savart Law | current cross coulomb magnetic-force | Every small piece of current makes a field that curls round it. | -
+straight-wire | Field of a Straight Wire | biot-savart integral trig-values | Thumb along the current, fingers show the field. | -
+loop-field | Field of a Loop | biot-savart field-rods | All pieces push the same way through the middle. | -
+ampere | Ampere's Law | straight-wire dot | Walk round a loop and add up the field: only the current inside counts. | -
+solenoid | Solenoid | ampere loop-field | Many loops in a row make a strong, even field inside. | solenoid
+parallel-wires | Two Wires | wire-force straight-wire | Same direction pull together, opposite push apart. | -
+loop-torque | Torque on a Loop | wire-force torque | Two sides are pushed opposite ways, so it turns. | magnetic moment
+galvanometer | Galvanometer, Ammeter and Voltmeter | loop-torque resistor-combo spring-force | Add a tiny resistor beside it, or a huge one in line. | galvanometer, ammeter, voltmeter
+bar-magnet | Bar Magnet | solenoid loop-torque dipole | It acts like a solenoid, and its field is a dipole's field. | bar magnet
+magnet-materials | Three Kinds of Magnetic Material | bar-magnet temperature | Weakly pushed away, weakly pulled, or strongly pulled; heat spoils it. | -
+
+[induction] Physics | Electromagnetic Induction | 2
+faraday | Faraday's Law | flux magnetic-force derivative emf | Change the flux through a loop and a voltage appears. | -
+lenz | Lenz's Law | faraday energy-conservation solenoid | The new current always fights the change. | induced current
+motional-emf | A Moving Rod Is a Battery | faraday magnetic-force | The field pushes the charges to one end. | -
+sliding-rod | Rod on Rails | motional-emf wire-force lenz electric-power | Push the rod, feel it drag, and all your work becomes heat. | -
+eddy | Eddy Currents | lenz | A magnet falls slowly through a copper pipe. | eddy current
+self-inductance | Self Inductance | lenz | A coil hates change, like a heavy flywheel. | inductance
+mutual-inductance | Mutual Inductance | self-inductance | Change the current here and a voltage appears there. | -
+rl-circuit | Switching On a Coil | self-inductance rc | The current climbs slowly and energy is stored in the coil. | -
+lc-circuit | Coil Meets Capacitor | self-inductance capacitor shm-energy | The charge swings to and fro like a mass on a spring. | -
+
+[alternating-current] Physics | Alternating Current | 2
+alternating | Alternating Current | faraday shm electric-power area-under | A turning coil makes a sine wave; its useful value is the peak over root two. | alternating current
+reactance | Coil or Capacitor on Alternating Current | alternating self-inductance capacitor phasor derivative-list | In one the current is late, in the other it is early. | reactance
+lcr | Resistor, Coil and Capacitor Together | reactance pythagoras | Add the three voltages as arrows, not as numbers. | impedance
+circuit-resonance | Resonance in a Circuit | lcr damping | At one frequency coil and capacitor cancel and the current peaks. | -
+power-factor | Power in an Alternating Circuit | lcr dot | Only the part of the current in step with the voltage does work. | power factor
+transformer | Transformer | mutual-inductance alternating | More turns, more voltage, less current. | transformer
+
+[electromagnetic-waves] Physics | Electromagnetic Waves | 2
+displacement-current | The Missing Current | ampere capacitor | Between the plates nothing flows, yet a magnetic field appears. | displacement current
+em-wave | Electromagnetic Waves | displacement-current faraday wave-equation | Each field makes the other, and the pair runs off at the speed of light. | electromagnetic wave
+spectrum | From Radio to Gamma Rays | em-wave light | The same wave everywhere, only the length changes. | -
+
+[ray-optics] Physics | Ray Optics | 2
+reflection | Reflection | angle | Angle in equals angle out, and the picture sits as far behind the mirror. | mirror, reflection
+curved-mirror | Curved Mirrors | reflection similar | A curved mirror sends parallel light through one point. | focus
+mirror-formula | Mirror Formula and Magnification | curved-mirror equation negative | Three distances and one simple rule, if you keep the signs. | magnification
+refraction | Refraction | reflection sincos speed | Light slows down in glass, so it bends. | refraction, refractive index
+apparent-depth | Apparent Depth | refraction small-angle | The coin in water looks closer than it is. | -
+total-reflection | Total Internal Reflection | refraction | Too slanted to get out, so all of it bounces back. | -
+prism | Prism | refraction | The light bends least when it goes through evenly. | prism
+dispersion | Colours from a Prism | prism light | Violet slows more than red, so it bends more. | dispersion
+curved-surface | Bending at a Curved Surface | apparent-depth mirror-formula | Each ray bends a little differently and they meet at one point. | -
+lens | Thin Lens | curved-surface | Two rays you can always draw show where the picture is. | lens
+lens-maker | Lens Maker's Formula | lens | Two curved surfaces, one after the other. | -
+lens-join | Lenses Together | lens-maker | Touching lenses just add their powers. | -
+mirror-lens | Mirrors and Lenses in a Row | lens-join | The picture made by one is the object for the next. | -
+microscope | Microscope | lens | One lens makes it big, the next makes it bigger. | -
+telescope | Telescope | microscope curved-mirror | A long lens brings the star near, a short one opens the angle. | -
+
+[wave-optics] Physics | Wave Optics | 2
+huygens | Huygens' Principle | refraction wave-types | Every point of a wave starts its own little wave. | wavefront
+interference | Interference | superposition intensity huygens | Crest on crest is bright, crest on trough is dark. | interference, coherent
+double-slit | Young's Double Slit | interference small-angle similar | One path is a little longer, so bright and dark take turns. | fringe
+fringe-shift | Moving the Fringes | double-slit refraction | Cover one slit with glass and the whole pattern slides. | -
+diffraction | Diffraction at One Slit | double-slit | The narrower the gap, the wider the light spreads. | diffraction
+polarisation | Polarised Light | em-wave refraction components | A fence lets through only the shaking along its gaps. | polarised
+
+[photons] Physics | Photons and Matter Waves | 2
+stopping | Stopping the Electrons | photoelectric potential slope | The slope of the graph is the same for every metal. | stopping potential
+light-push | Light Pushes | photoelectric momentum intensity | Every photon carries momentum, so light presses on what it hits. | -
+electron-wave | An Electron from a Voltage | debroglie potential kinetic-energy | More volts, more speed, shorter wave. | -
+
+[atoms-nuclei] Physics | Atoms and Nuclei | 2
+closest-distance | How Close Can It Get | rutherford charge-energy energy-conservation | All its motion turns into climbing the hill, then it comes back. | -
+bohr-derive | Bohr's Orbits from Scratch | bohr debroglie coulomb centripetal potential | The pull keeps it round, the wave must fit, and every size falls out. | -
+xray | X-Rays | bohr stopping spectrum | Stop a fast electron and get any colour; knock out an inner one and get sharp lines. | X-ray
+nucleus-size | Size of the Nucleus | rutherford element area ten | Every nucleus is packed equally tight. | -
+binding | Mass Defect and Binding Energy | nucleus-size energy | The parts weigh more than the whole; the missing mass holds it together. | binding energy
+fission-fusion | Fission and Fusion | binding | Split the heavy, join the light: both climb towards iron. | fission, fusion
+radioactivity | Alpha, Beta and Gamma | nucleus-size photon | Three ways an unhappy nucleus lets go. | radioactive
+decay-law | Half-Life and Mean Life | radioactivity first-order | Half are gone, then half of the rest, and so on. | -
+decay-energy | Energy from a Nuclear Reaction | binding radioactivity | Weigh before, weigh after: the difference comes out as energy. | -
+
+[semiconductors] Physics | Semiconductors | 2
+semiconductor | Holes and Electrons | covalent charge current temperature | An empty seat moves the other way when people shift along. | semiconductor
+junction | The Junction | semiconductor potential | Where the two sides meet, a small hill builds itself. | junction
+diode | Diode | junction ohm-fails | Push one way and the hill shrinks, push the other way and it grows. | diode
+rectifier | Making It Flow One Way | diode alternating capacitor | Diodes flip the lower half of the wave up. | rectifier
+zener | Zener Diode | diode kirchhoff | It breaks down on purpose and holds the voltage steady. | -
+light-diodes | Lamps, Sensors and Solar Cells | diode photon | Electrons fall into holes and give light, or light lifts them out. | -
+logic | Logic Gates | diode | Switches that say AND, OR and NOT. | gate
+
+[experiments] Physics | Experiments | 2
+lab-pendulum | Pendulum in the Lab | pendulum damping error-combine | Time many swings, not one. | -
+lab-metre-scale | Weighing with a Ruler | rigid-balance | Balance it on an edge and the turning effects tell you the mass. | -
+lab-young | Stretching a Wire | young screw-gauge free-body | Add weights, measure a tiny stretch, take the slope. | -
+lab-surface | Water in a Thin Tube | capillary | The height gives surface tension, and soap lowers it. | -
+lab-viscosity | A Ball Falling Through Oil | terminal-velocity | Wait until the speed is steady, then time it. | -
+lab-sound | Speed of Sound with a Tube | pipes | Lower the water until it sings, twice. | -
+lab-heat | Measuring Specific Heat | heat-mixing | Drop the hot thing in water and watch the thermometer. | -
+lab-wire | Resistance of a Wire | bridge screw-gauge | Slide until the needle rests, then compare the two lengths. | -
+lab-galvanometer | Half Deflection | galvanometer | Let half the current escape through a side path. | -
+lab-focus | Finding a Focal Length | lens-join mirror-formula | Move the pin until it and its image do not shift apart. | -
+lab-glass | Prism Curve and Glass Slab | prism apparent-depth vernier curves | The deviation falls, turns, and rises again. | -
+lab-diode | Curves of a Diode and a Zener Diode | zener | Turn the voltage up slowly and plot what flows. | -
