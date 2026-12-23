@@ -29,7 +29,7 @@ for i, l in enumerate(L):
   <div><nav aria-label="Lessons"><a class="brand" href="./">Seedha JEE</a>{steps}</nav>
     <h1>{e(name)}</h1><p>No reading. Press play.</p><p class="row"><a class="btn" href="#check">Skip to questions</a></p></div>
   <div class="screen"><video id="vid" data-ask="{l["ask"]}" data-go="{l["go"]}" data-secs="{l["secs"]}" controls playsinline preload="metadata" poster="media/{n}.jpg" width="720" height="1280"><source src="media/{n}.mp4" type="video/mp4"><track kind="captions" src="media/{n}.vtt" srclang="en" label="English"></video>
-    <div id="ask" hidden role="group" aria-label="{e(l["question"])}">{buttons}<button value="skipped">Show me</button></div></div>
+    <div id="ask" hidden role="group" aria-labelledby="asked"><p id="asked">{e(l["question"])}</p>{buttons}<button value="skipped">Show me</button></div></div>
 </div></header>
 
 <main>

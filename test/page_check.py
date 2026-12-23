@@ -58,7 +58,7 @@ def lesson(c, g, w, name, page, errs):
     g.evaluate("vid.muted=true; vid.play()"); g.wait_for_timeout(2500); v = g.evaluate("({t:vid.currentTime,d:vid.duration,h:vid.videoHeight,w:vid.videoWidth,s:+vid.dataset.secs})"); assert v["t"] > 1 and abs(v["d"] - v["s"]) < 1.5 and v["h"] == 1280 and v["w"] == 720, v
     g.evaluate("vid.pause()"); assert "watched: 0%" not in t("msg"), t("msg")
     g.evaluate("vid.currentTime=+vid.dataset.ask-1"); g.wait_for_function("!vid.seeking"); g.evaluate("vid.play()"); g.wait_for_function("vid.currentTime>+vid.dataset.ask", timeout=15000); g.wait_for_timeout(500)  # the video stops at its question and goes on after a tap
-    assert g.evaluate("vid.paused && vid.currentTime-vid.dataset.ask<1") and g.is_visible("#ask"), "the video did not stop at its question"; g.screenshot(path=out / f"{page}-{name}-ask.png")
+    assert g.evaluate("vid.paused && vid.currentTime-vid.dataset.ask<1") and g.is_visible("#ask") and "?" in t("asked"), "the video did not stop at its question"; g.screenshot(path=out / f"{page}-{name}-ask.png")
     g.click("#ask [value=right]"); g.wait_for_function("!vid.paused && !vid.seeking", timeout=15000); g.wait_for_timeout(400); assert not g.is_visible("#ask") and g.evaluate("!vid.paused && vid.currentTime>=+vid.dataset.go"), "no answer after the tap"; assert "its question: right" in t("msg"), t("msg"); g.evaluate("vid.pause()")
     globals()[page](c, g, w, name, t); g.locator("#lab").screenshot(path=out / f"{page}-{name}-lab.png")
     ids = g.evaluate("Object.values(QUESTIONS).flat().map(q=>[q.id,q.o.length])"); core = g.evaluate("(QUESTIONS.steps||[]).length+QUESTIONS.quiz.length")

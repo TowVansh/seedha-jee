@@ -37,7 +37,7 @@ extra: [
        ['None', 'The charge is kept, the energy is not. ½QV has halved, because V halved.'],
        ['A quarter', 'Compare ½QV before and after. Q is the same and V is half.'],
        ['Three quarters', 'That is what one capacitor alone loses. The other one gained some of it.']] },
- { id: 'e5', q: 'A thin metal sheet is slid halfway into the gap, touching neither plate. Its thickness is almost nothing. The capacitance?', order: [0, 3, 1, 2],
+ { id: 'e5', q: 'A very thin metal sheet is placed in the middle of the gap, parallel to the plates, touching neither. The capacitance?', order: [0, 3, 1, 2],
    o: [['Does not change', 'It makes two capacitors of half the gap, 2C each, in series. That gives C again.'],
        ['Doubles', 'Each half is 2C. But they are in series, and that brings it back to C.'],
        ['Halves', 'Two of the same in series halve. But each one here is 2C, because its gap is half.'],

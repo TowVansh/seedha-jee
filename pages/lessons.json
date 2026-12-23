@@ -2,7 +2,7 @@
  {
   "id": "coulomb",
   "title": "Coulomb's Law",
-  "question": "Where does the third charge feel nothing now?",
+  "question": "Where does it feel nothing?",
   "choices": [
    "Between",
    "Left of q",
@@ -18,7 +18,7 @@
  {
   "id": "efield",
   "title": "Electric Field",
-  "question": "What is the field at the centre now?",
+  "question": "The field at the centre?",
   "choices": [
    "Zero",
    "kq / r²",
@@ -32,7 +32,7 @@
  {
   "id": "gauss",
   "title": "Gauss's Law",
-  "question": "How much flux goes through the cube now?",
+  "question": "How much flux comes out?",
   "choices": [
    "q / ε₀",
    "q / 2ε₀",
@@ -48,12 +48,12 @@
  {
   "id": "potential",
   "title": "Electric Potential",
-  "question": "How many volts at the centre of the ball?",
+  "question": "Volts at the centre?",
   "choices": [
    "0 V",
    "5 V",
    "10 V",
-   "More than 10 V"
+   "Over 10 V"
   ],
   "right": 2,
   "scripts": [],

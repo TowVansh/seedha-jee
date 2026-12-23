@@ -95,6 +95,8 @@ export const makeHand = () => { const g = new T.Group(), skin = new T.MeshStanda
   const X = new T.Vector3(), Yv = new T.Vector3(), Z = new T.Vector3(), mm = new T.Matrix4(); return { g, set(p, dir, k = 1, s = 1) { g.visible = k > .02; if (!g.visible) return; Yv.set(...unit(dir)); Z.copy(camera.position).sub(A.set(...p)).normalize(); Z.addScaledVector(Yv, -Z.dot(Yv)).normalize(); X.crossVectors(Yv, Z); mm.makeBasis(X, Yv, Z); g.quaternion.setFromRotationMatrix(mm); g.position.set(...p); g.scale.setScalar(s); g.traverse(o => { if (o.material) o.material.opacity = k; }); } }; };
 /** a sheet of paper; paint draws on a 1000 x 1300 canvas */
 export const makePaper = paint => { const m = new T.Mesh(new T.PlaneGeometry(2.6, 3.38), new T.MeshBasicMaterial({ map: canvas(1000, 1300, paint), transparent: true, color: new T.Color(.74, .74, .74) })); m.renderOrder = 6; scene.add(m); return m; };
+/** the exam sheet drops in (pin 0..1), drifts closer while it is read (secs since it landed), and shrinks away (pout 0..1) */
+export const holdPaper = (m, [x, y, z], size, pin, pout, secs) => { m.visible = pout < 1; if (!m.visible) return; const s = Math.max(0, secs); m.material.opacity = 1 - pout; m.quaternion.copy(camera.quaternion); m.position.set(x, y + 4.4 * (1 - pin) - .3 * pout, z); m.scale.setScalar(size * (1 + .035 * s) * (1 - .4 * pout)); m.rotateZ(.06 - .25 * (1 - pin) - .03 * s); };
 
 // ---- camera and flat labels ----
 let camYaw = 0; export const right = () => [Math.cos(camYaw), 0, -Math.sin(camYaw)], toward = () => [Math.sin(camYaw), 0, Math.cos(camYaw)];
