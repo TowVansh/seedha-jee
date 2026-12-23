@@ -3,6 +3,7 @@ Usage: check_film.py LESSON_DIR BUILD_DIR FILM.mp4 FFMPEG [listen]      ends wit
 import difflib, json, os, re, subprocess, sys
 from pathlib import Path
 import numpy as np
+if os.name == "nt": import ctypes; ctypes.windll.kernel32.SetPriorityClass(ctypes.c_void_p(-1), 0x40)  # only use what nothing else on the computer wants
 from words import lines, norm, rest, tokens
 lesson, build, film, ff = Path(sys.argv[1]), Path(sys.argv[2]), *sys.argv[3:5]; HIDE = {"creationflags": 0x08000000} if os.name == "nt" else {}; W, H, FPS = 90, 160, 30; bad = []
 d = json.loads((build / "cues.js").read_text(encoding="utf-8").split("=", 1)[1]); order = sorted((t, c) for c, t in d["cues"].items()); near = lambda t: max((q for q in order if q[0] <= t + .05), default=(0, "start"))[1]

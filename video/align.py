@@ -4,6 +4,7 @@ import json, sys
 from pathlib import Path
 import numpy as np, soundfile as sf, torch, torchaudio
 from words import lines, rest, tokens
+if sys.platform == "win32": import ctypes; ctypes.windll.kernel32.SetPriorityClass(ctypes.c_void_p(-1), 0x40)  # only use what nothing else on the computer wants
 lesson, src = Path(sys.argv[1]), Path(sys.argv[2]); torch.set_num_threads(6); torch.set_grad_enabled(False); kit = torchaudio.pipelines.WAV2VEC2_ASR_BASE_960H; model = kit.get_model().eval(); index = {c: i for i, c in enumerate(kit.get_labels())}
 a, sr = sf.read(src / "voice.wav", dtype="float32"); d = json.loads((src / "cues.js").read_text(encoding="utf-8").split("=", 1)[1]); h = sr // 100; db = 20 * np.log10(np.sqrt((a[:len(a) // h * h].reshape(-1, h) ** 2).mean(1)) + 1e-6); talk = db > np.percentile(db, 80) - 20
 starts = [i / 100 for i in range(3, len(talk) - 3) if talk[i:i + 3].all() and not talk[i - 3:i].any()]  # sound after at least 30 ms of quiet
