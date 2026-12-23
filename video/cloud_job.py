@@ -40,10 +40,10 @@ def graphics():
 def speed():
     """which way of drawing works here, and how fast"""
     for gl in ("vulkan", "gl-egl", "cpu"):
-        sh(f"timeout 170 {PY} render3d.py {JOB['build']} shots {OUT}/speed_{gl}.png {' '.join(JOB['shots'])}", check=False, cwd=V, env={**os.environ, "SEEDHA_GL": gl})
+        sh(f"timeout 170 {PY} render3d.py {JOB['lesson']} {JOB['build']} shots {OUT}/speed_{gl}.png {' '.join(JOB['shots'])}", check=False, cwd=V, env={**os.environ, "SEEDHA_GL": gl})
 
 def draw():
-    for c in JOB["commands"]: sh(f"{PY} render3d.py {c}", cwd=V, env={**os.environ, "SEEDHA_GL": JOB["gl"], "SEEDHA_WORKERS": str(JOB.get("workers", 3))})
+    for c in JOB["commands"]: sh(f"{PY} render3d.py {JOB['lesson']} {JOB['build']} {c}", cwd=V, env={**os.environ, "SEEDHA_GL": JOB["gl"], "SEEDHA_WORKERS": str(JOB.get("workers", 3))})
     for f in (V / JOB["build"]).glob("*"):
         if f.suffix in (".png", ".mp4") and not f.name.startswith("part"): shutil.copy(f, OUT / f.name)
 for step in JOB["do"]: globals()[step]()
