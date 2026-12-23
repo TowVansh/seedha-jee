@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Complex Numbers in 74 seconds</title>
+<meta name="description" content="Complex Numbers for JEE in a 74-second 3D video. No login, no intro speech.">
+<meta name="claude:search" content="A short 3D video lesson on complex numbers for JEE maths, with practice below. Multiplying is shown as stretching and turning, and i as a quarter turn. Students watch, drag a number and see all its powers, and answer questions that explain each mistake. Bold yellow page with arrows turning on a circle.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Complex Numbers in 74 seconds">
+<meta property="og:description" content="Complex Numbers for JEE in a 74-second 3D video. No login, no intro speech.">
+<meta property="og:url" content="https://towvansh.github.io/seedha-jee/complex.html">
+<meta property="og:image" content="https://towvansh.github.io/seedha-jee/media/complex.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd21f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d8232a'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@110,800&family=Mukta:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-lesson="complex" data-title="Complex Numbers">
+<header class="band hero"><div class="wrap two">
+  <div><nav aria-label="Lessons"><a class="brand" href="./">Seedha JEE</a><span>Maths</span><a class="step" href="combo.html" title="Series and Parallel" aria-label="Back: Series and Parallel">‹</a><a class="step" href="shapes.html" title="Shapes of Molecules" aria-label="Next: Shapes of Molecules">›</a></nav>
+    <h1>Complex Numbers in 74 seconds</h1><p>No reading. Press play.</p><p class="row"><a class="btn" href="#check">Skip to questions</a></p></div>
+  <div class="screen"><video id="vid" data-ask="58.34" data-go="60.75" data-secs="74" controls playsinline preload="metadata" poster="media/complex.jpg" width="720" height="1280"><source src="media/complex.mp4" type="video/mp4"><track kind="captions" src="media/complex.vtt" srclang="en" label="English"></video>
+    <div id="ask" hidden role="group" aria-labelledby="asked"><p id="asked">What is i²⁰²⁶?</p><button value="wrong">1</button><button value="wrong">i</button><button value="right">−1</button><button value="wrong">−i</button><button value="skipped">Show me</button></div>
+    <div id="then" hidden><a class="btn" href="#lab">Try it yourself</a><a class="btn go" href="shapes.html#play">Next: Shapes of Molecules</a><button id="replay">Watch again</button></div></div>
+</div></header>
+
+<main>
+<section class="band" id="lab"><div class="wrap">
+  <h2>Now you turn it</h2>
+  <div class="two wide">
+    <figure><svg id="stage" viewBox="0 0 440 330" role="group" aria-label="The plane of complex numbers with a circle of size 1, a point w that can be dragged, and the points w squared, w cubed and so on"></svg>
+    <figcaption>Drag the yellow point w. The dots are w², w³, w⁴ and so on: the same stretch and turn, again and again.</figcaption></figure>
+    <div>
+      <p class="big" id="net" aria-live="polite"></p>
+      <p id="far"></p>
+      <div class="row"><button id="reset">Start again</button></div>
+    </div>
+  </div>
+  <h3>Three things to make happen</h3>
+  <ul id="goals"></ul>
+</div></section>
+
+<section class="band" id="check"><div class="wrap">
+  <h2>Check yourself</h2>
+  <div class="two top" id="quiz"></div>
+  <h2 id="more">More practice</h2>
+  <div class="two top" id="extra"></div>
+
+  <h2 id="more2">The three things to remember</h2>
+  <dl class="three"><div><dt>i is a quarter turn</dt><dd>i² = −1, i⁴ = 1</dd></div><div><dt>Multiplying</dt><dd>sizes multiply, angles add</dd></div><div><dt>Cube roots of 1</dt><dd>1 + ω + ω² = 0, ω³ = 1</dd></div></dl>
+</div></section>
+
+<section class="band end" id="result"><div class="wrap two">
+  <div><h2>Your result</h2><p class="big" id="score"></p><p id="scoreNote"></p>
+    <div class="row"><a class="btn go" href="shapes.html">Next: Shapes of Molecules</a><button id="again">Clear answers and retry</button></div></div>
+  <div><fieldset><legend>What do you want for the next topic?</legend>
+      <label><input type="radio" name="vote" value="a video in English" id="vEn"> A video like this, in English</label>
+      <label><input type="radio" name="vote" value="a video in Hinglish" id="vHi"> A video like this, in Hinglish</label>
+      <label><input type="radio" name="vote" value="a full lecture" id="vLec"> A full lecture</label></fieldset>
+    <p>Send your result to whoever shared this page. It contains no name.</p><p id="msg"></p>
+    <div class="row"><button id="copy">Copy result</button><a class="btn" id="wa" href="https://wa.me/" rel="noopener">Send on WhatsApp</a></div><p id="copied" role="status"></p></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><p>Seedha JEE. No login. Your answers stay on this device unless you send them. Written and built with AI assistance; the numbers are checked by independent calculation. Found a mistake? Tell the person who sent you this.</p></div></footer>
+<script src="questions-complex.js"></script>
+<script src="lesson.js"></script>
+<script src="complex.js"></script>
+</body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Shapes of Molecules in 70 seconds</title>
+<meta name="description" content="Shapes of Molecules for JEE in a 70-second 3D video. No login, no intro speech.">
+<meta name="claude:search" content="A short 3D video lesson on the shapes of molecules (VSEPR) for JEE chemistry, with practice below. Pairs of electrons are shown as balloons that push each other apart. Students watch, build molecules from bonds and lone pairs and turn them, and answer questions that explain each mistake. Bold yellow page with a molecule in green, purple and pink.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shapes of Molecules in 70 seconds">
+<meta property="og:description" content="Shapes of Molecules for JEE in a 70-second 3D video. No login, no intro speech.">
+<meta property="og:url" content="https://towvansh.github.io/seedha-jee/shapes.html">
+<meta property="og:image" content="https://towvansh.github.io/seedha-jee/media/shapes.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd21f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d8232a'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@110,800&family=Mukta:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-lesson="shapes" data-title="Shapes of Molecules">
+<header class="band hero"><div class="wrap two">
+  <div><nav aria-label="Lessons"><a class="brand" href="./">Seedha JEE</a><span>Chemistry</span><a class="step" href="complex.html" title="Complex Numbers" aria-label="Back: Complex Numbers">‹</a><span class="step off" aria-hidden="true">›</span></nav>
+    <h1>Shapes of Molecules in 70 seconds</h1><p>No reading. Press play.</p><p class="row"><a class="btn" href="#check">Skip to questions</a></p></div>
+  <div class="screen"><video id="vid" data-ask="53.54" data-go="55.95" data-secs="70" controls playsinline preload="metadata" poster="media/shapes.jpg" width="720" height="1280"><source src="media/shapes.mp4" type="video/mp4"><track kind="captions" src="media/shapes.vtt" srclang="en" label="English"></video>
+    <div id="ask" hidden role="group" aria-labelledby="asked"><p id="asked">What shape is it?</p><button value="wrong">Tetrahedron</button><button value="wrong">See-saw</button><button value="right">Flat square</button><button value="wrong">Pyramid</button><button value="skipped">Show me</button></div>
+    <div id="then" hidden><a class="btn" href="#lab">Try it yourself</a><a class="btn go" href="./">All videos</a><button id="replay">Watch again</button></div></div>
+</div></header>
+
+<main>
+<section class="band" id="lab"><div class="wrap">
+  <h2>Now you build one</h2>
+  <div class="two wide">
+    <figure><svg id="stage" viewBox="0 0 440 330" role="group" tabindex="0" aria-label="A molecule in 3D: green atoms on bonds, pink lone pairs. Arrow keys turn it."></svg>
+    <figcaption>Green atoms sit on bonds, pink ones are lone pairs. Slide sideways over the molecule to turn it.</figcaption></figure>
+    <div>
+      <p class="big" id="net" aria-live="polite"></p>
+      <p id="far"></p>
+      <div class="pick"><button data-n="b-" aria-label="One bond less">−</button><b id="bN"></b><button data-n="b+" aria-label="One bond more">+</button></div>
+      <div class="pick"><button data-n="l-" aria-label="One lone pair less">−</button><b id="lN"></b><button data-n="l+" aria-label="One lone pair more">+</button></div>
+      <div class="row"><button id="hide" aria-pressed="false">Hide the lone pairs</button></div>
+    </div>
+  </div>
+  <h3>Three things to make happen</h3>
+  <ul id="goals"></ul>
+</div></section>
+
+<section class="band" id="check"><div class="wrap">
+  <h2>Check yourself</h2>
+  <div class="two top" id="quiz"></div>
+  <h2 id="more">More practice</h2>
+  <div class="two top" id="extra"></div>
+
+  <h2 id="more2">The three things to remember</h2>
+  <dl class="three"><div><dt>2, 3, 4, 5, 6 pairs</dt><dd>180°, 120°, 109.5°, 120° and 90°, 90°</dd></div><div><dt>Lone pairs</dt><dd>push harder, and are hidden in the shape</dd></div><div><dt>How many lone pairs</dt><dd>(outer electrons − electrons in bonds) ÷ 2</dd></div></dl>
+</div></section>
+
+<section class="band end" id="result"><div class="wrap two">
+  <div><h2>Your result</h2><p class="big" id="score"></p><p id="scoreNote"></p>
+    <div class="row"><button id="again">Clear answers and retry</button></div></div>
+  <div><fieldset><legend>What do you want for the next topic?</legend>
+      <label><input type="radio" name="vote" value="a video in English" id="vEn"> A video like this, in English</label>
+      <label><input type="radio" name="vote" value="a video in Hinglish" id="vHi"> A video like this, in Hinglish</label>
+      <label><input type="radio" name="vote" value="a full lecture" id="vLec"> A full lecture</label></fieldset>
+    <p>Send your result to whoever shared this page. It contains no name.</p><p id="msg"></p>
+    <div class="row"><button id="copy">Copy result</button><a class="btn" id="wa" href="https://wa.me/" rel="noopener">Send on WhatsApp</a></div><p id="copied" role="status"></p></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><p>Seedha JEE. No login. Your answers stay on this device unless you send them. Written and built with AI assistance; the numbers are checked by independent calculation. Found a mistake? Tell the person who sent you this.</p></div></footer>
+<script src="questions-shapes.js"></script>
+<script src="lesson.js"></script>
+<script src="shapes.js"></script>
+</body></html>

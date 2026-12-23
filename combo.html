@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Series and Parallel in 73 seconds</title>
+<meta name="description" content="Series and Parallel for JEE in a 73-second 3D video. No login, no intro speech.">
+<meta name="claude:search" content="A short 3D video lesson on capacitors in series and parallel for JEE, with practice below. Capacitors are shown as water tanks that stand side by side or on top of each other. Students watch, change two capacitors and see the one that acts the same, and answer questions that explain each mistake. Bold yellow page with blue water tanks.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Series and Parallel in 73 seconds">
+<meta property="og:description" content="Series and Parallel for JEE in a 73-second 3D video. No login, no intro speech.">
+<meta property="og:url" content="https://towvansh.github.io/seedha-jee/combo.html">
+<meta property="og:image" content="https://towvansh.github.io/seedha-jee/media/combo.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd21f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d8232a'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@110,800&family=Mukta:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-lesson="combo" data-title="Series and Parallel">
+<header class="band hero"><div class="wrap two">
+  <div><nav aria-label="Lessons"><a class="brand" href="./">Seedha JEE</a><span>9 of 9</span><a class="step" href="capacitor.html" title="Capacitors" aria-label="Back: Capacitors">‹</a><a class="step" href="complex.html" title="Complex Numbers" aria-label="Next: Complex Numbers">›</a></nav>
+    <h1>Series and Parallel in 73 seconds</h1><p>No reading. Press play.</p><p class="row"><a class="btn" href="#check">Skip to questions</a></p></div>
+  <div class="screen"><video id="vid" data-ask="57.81" data-go="60.24" data-secs="73" controls playsinline preload="metadata" poster="media/combo.jpg" width="720" height="1280"><source src="media/combo.mp4" type="video/mp4"><track kind="captions" src="media/combo.vtt" srclang="en" label="English"></video>
+    <div id="ask" hidden role="group" aria-labelledby="asked"><p id="asked">How many volts now?</p><button value="wrong">12 V</button><button value="wrong">8 V</button><button value="wrong">6 V</button><button value="right">4 V</button><button value="skipped">Show me</button></div>
+    <div id="then" hidden><a class="btn" href="#lab">Try it yourself</a><a class="btn go" href="complex.html#play">Next: Complex Numbers</a><button id="replay">Watch again</button></div></div>
+</div></header>
+
+<main>
+<section class="band" id="lab"><div class="wrap">
+  <h2>Now you join them</h2>
+  <div class="two wide">
+    <figure><svg id="stage" viewBox="0 0 440 330" role="img" aria-label="Two capacitors as water tanks on the left, and on the right the one tank that acts the same"></svg>
+    <figcaption>Height is voltage, width is capacitance, water is charge. The battery gives 12 V.</figcaption></figure>
+    <div>
+      <div class="row" id="kinds" role="group" aria-label="How they are joined"><button data-k="par">Side by side</button><button data-k="ser">One after the other</button></div>
+      <p class="big" id="net" aria-live="polite"></p>
+      <p id="far"></p>
+      <label for="a">First: <b id="aOut"></b></label><input type="range" id="a" min="1" max="6" step="1" value="2">
+      <label for="b">Second: <b id="bOut"></b></label><input type="range" id="b" min="1" max="6" step="1" value="5">
+    </div>
+  </div>
+  <h3>Three things to make happen</h3>
+  <ul id="goals"></ul>
+</div></section>
+
+<section class="band" id="check"><div class="wrap">
+  <h2>Check yourself</h2>
+  <div class="two top" id="quiz"></div>
+  <h2 id="more">More practice</h2>
+  <div class="two top" id="extra"></div>
+
+  <h2 id="more2">The three things to remember</h2>
+  <dl class="three"><div><dt>Parallel: the same height</dt><dd>C = C₁ + C₂</dd></div><div><dt>Series: the same water</dt><dd>C = C₁C₂ / (C₁ + C₂)</dd></div><div><dt>Full joined to empty</dt><dd>V = Q / (C₁ + C₂)</dd></div></dl>
+</div></section>
+
+<section class="band end" id="result"><div class="wrap two">
+  <div><h2>Your result</h2><p class="big" id="score"></p><p id="scoreNote"></p>
+    <div class="row"><a class="btn go" href="complex.html">Next: Complex Numbers</a><button id="again">Clear answers and retry</button></div></div>
+  <div><fieldset><legend>What do you want for the next topic?</legend>
+      <label><input type="radio" name="vote" value="a video in English" id="vEn"> A video like this, in English</label>
+      <label><input type="radio" name="vote" value="a video in Hinglish" id="vHi"> A video like this, in Hinglish</label>
+      <label><input type="radio" name="vote" value="a full lecture" id="vLec"> A full lecture</label></fieldset>
+    <p>Send your result to whoever shared this page. It contains no name.</p><p id="msg"></p>
+    <div class="row"><button id="copy">Copy result</button><a class="btn" id="wa" href="https://wa.me/" rel="noopener">Send on WhatsApp</a></div><p id="copied" role="status"></p></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><p>Seedha JEE. No login. Your answers stay on this device unless you send them. Written and built with AI assistance; the numbers are checked by independent calculation. Found a mistake? Tell the person who sent you this.</p></div></footer>
+<script src="questions-combo.js"></script>
+<script src="lesson.js"></script>
+<script src="combo.js"></script>
+</body></html>
