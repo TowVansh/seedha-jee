@@ -7,36 +7,48 @@ It [push]pushes [outw]outwards, in [every]every [dirn]direction.
 Put a [tiny]tiny charge [here]here, and it gets [shove]shoved [away]away.
 [near]Close by, a [hard]hard shove. [far]Far away, a [gent]gentle one.
 [dbl]Twice as far, the push is [four0]four times [weak0]weaker.
+(+0.3)
 Now [draw]draw every push as an [arr]arrow. This is the [elec]electric [field]field.
 [hold]Hold up a [win]window. [cnt]Sixteen arrows go [thr]through.
 [tilt]Tilt it by [sixty]sixty degrees, and only [half]half get in. [cos]Cosine sixty is one [hf2]half.
+(+0.4)
 Turn it [edge]edge on. [none]None.
 [face]Face it again, and [big]stretch it [wider]wider. [n36]Thirty six.
 So the [cntd]count depends on the [fld]field, the [area]area, and the [til2]tilt. We call it [flux]flux.
+(+0.5)
 Now [wrap]wrap that window into a [ball2]ball, and [trap]trap a charge [ins]inside.
 Every arrow [burst]bursts out through the [skin]skin. [c32]Thirty two.
 [inf]Inflate it, twice as [wid]wide. [i32]Still thirty two. [how]How?
 [cut]Cut out one [slice]slice. Four [f4]arrows, through one [tile]tile.
 Go [twice]twice as far, and it takes [four]four tiles to [same]catch them.
 Four times the [x4]area. A quarter of the [q4]field. They [cancel]cancel.
+(+0.5)
 So [pot]potato or [round]ball, the [cnt2]count is the [sm]same.
 [move]Move the charge [arnd]around. [m32]Still thirty two.
 Now [pull]pull the charge [outs]outside.
 [this]This arrow goes [in]in, minus [m1]one. It comes [ex]out, plus [p1]one. Total, [zero]zero.
+(+0.5)
 [all]Every arrow that goes [in2]in, [lea]leaves again. So a charge [os2]outside adds [noth]nothing.
+(+0.3)
 But be [care]careful. The [zfx]flux is zero, but the [farr]field is still [there]there.
+(+0.3)
 Now put [two]two charges inside. Their arrows [bend]bend [apart]apart, but [n64]sixty four still come out.
 Make one [minus]minus. Now every arrow that [lv]leaves gets [suck]sucked back [bk]in. [z2]Zero.
 So only one thing [mat]matters. The total [tot]charge [insd]inside.
+(+0.3)
 [phi]Flux equals the [qin]charge inside, [div]divided by [eps]epsilon nought, a [fix]fixed number.
 That is [gauss]Gauss's Law.
+(+0.5)
 Now the [exam]exam. A [chq]charge sits on the [corn]corner of a [cube]cube. How much [flq]flux goes [thru]through it?
 One cube only [cov]covers a [bit]part. So [stack]stack more.
 [two2]Two. [four2]Four. [eight]Eight.
 Now the charge is [trapd]trapped in the [mid]middle, and [all2]all of its flux [co2]comes out.
 [split]Eight equal [cubes]cubes, so yours gets [eighth]one eighth.
+(+0.6)
 Your [turn]turn. [slide]Slide the charge to the [mdf]middle of a [fac]face. How [much]much flux goes through [now]now?
 (3 think)
 [one2]One more cube [blw]below, and the charge is [trp]trapped again. Two [eq2]equal cubes, so yours gets [hlf]one half.
+(+0.3)
 That is the [trk]trick. [tr3]Trap the charge, then [shr]share.
+(+0.5)
 [crn]Corner, one [e8]eighth. [edg]Edge, one [e4]quarter. [fce]Face, one [e2]half.

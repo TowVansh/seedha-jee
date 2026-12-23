@@ -7,7 +7,15 @@ def norm(w):
     w = re.sub(r"[^a-z0-9/+\-']", "", w.lower().replace("’", "'").replace("%", "")).strip("-"); return NUM.get(w, w).replace("-", " ").split()
 def rest(line): return re.fullmatch(r"\(([\d.]+) (\w+)\)", line.strip())  # (3 think) = three quiet seconds
 def plain(line): return re.sub(r"\[\w+\]", "", line)
-def lines(lesson): return [l for l in (lesson / "script.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+def hold(line): return re.fullmatch(r"\(\+([\d.]+)\)", line.strip())  # (+0.5) = the line before it stays half a second longer
+def lines(lesson, holds=False): return [l for l in (lesson / "script.txt").read_text(encoding="utf-8").splitlines() if l.strip() and (holds or not hold(l))]
+def holds(lesson):
+    """{number of a spoken line: extra quiet seconds after it}"""
+    out, n = {}, -1
+    for l in lines(lesson, True):
+        if hold(l): out[n] = float(hold(l)[1])
+        elif not rest(l): n += 1
+    return out
 def tokens(line):
     """[(word, cue or None)]"""
     out = []
