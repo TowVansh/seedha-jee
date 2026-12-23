@@ -176,7 +176,7 @@ const vid = $('vid');
 vid.addEventListener('timeupdate', () => { let s = 0; for (let i = 0; i < vid.played.length; i++) s += vid.played.end(i) - vid.played.start(i); const k = vid.duration ? Math.min(1, s / vid.duration) : 0; last = Date.now(); if (k > (S.seen || 0) + .01 || (k > .985 && S.seen !== 1)) { S.seen = k > .985 ? 1 : k; save(); showResult(); } });
 // the video stops at its own question and waits for a tap, then shows the answer; in full screen it only counts down
 const ask = $('ask'), asks = +vid.dataset.ask; let was = 0;
-vid.addEventListener('timeupdate', () => { const now = vid.currentTime; if (asks && was < asks && now >= asks && now < asks + 2.5 && !document.fullscreenElement && !vid.webkitDisplayingFullscreen) { vid.pause(); ask.hidden = false; } was = now; });
+vid.addEventListener('timeupdate', () => { const now = vid.currentTime; if (asks && was < asks && now >= asks && now < asks + 2.5 && !document.fullscreenElement && !vid.webkitDisplayingFullscreen) { vid.pause(); ask.hidden = false; ask.scrollIntoView({ block: 'nearest' }); } was = now; });
 vid.addEventListener('play', () => { ask.hidden = true; });
 ask.onclick = e => { const b = e.target.closest('button'); if (!b || b.className) return; b.className = b.value; S.turn ||= b.value; markDay(); save(); showResult(); setTimeout(() => { b.className = ''; was = vid.currentTime = asks + 2.8; vid.play(); }, 700); };
 $('copy').onclick = async () => {

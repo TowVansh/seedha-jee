@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent; B = (HERE / sys.argv[2]).resolve(); FPS = 30; NT = os.name == "nt"; HIDE = {"creationflags": 0x08000000} if NT else {}
 GL = os.environ.get("SEEDHA_GL", "d3d11" if NT else "vulkan"); WORKERS = int(os.environ.get("SEEDHA_WORKERS", 1 if NT else 3))
-ARGS = {"d3d11": ["--use-angle=d3d11"], "vulkan": ["--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"], "gl-egl": ["--use-angle=gl-egl"], "cpu": ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]}[GL] + ["--enable-gpu", "--ignore-gpu-blocklist"] + ([] if NT else ["--no-sandbox"])
+ARGS = {"d3d11": ["--use-angle=d3d11"], "vulkan": ["--use-angle=vulkan", "--enable-features=Vulkan", "--disable-vulkan-surface"], "gl-egl": ["--use-angle=gl-egl"], "cpu": ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]}[GL] + ["--disable-gpu-watchdog", "--enable-gpu", "--ignore-gpu-blocklist"] + ([] if NT else ["--no-sandbox"])
 if NT: import ctypes; ctypes.windll.kernel32.SetPriorityClass(ctypes.c_void_p(-1), 0x4000)  # step aside for whatever else the computer is doing
 class Hd(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, p): return str(B / "cues.js") if p.startswith("/cues.js") else super().translate_path(p)
@@ -58,12 +58,17 @@ elif mode == "sheet":
 else:
     ff, out = sys.argv[4:6]; dur = session(lambda g: g.evaluate("LESSON.dur")); N = int(dur * FPS); K = WORKERS
     def part(k):
-        a, z = N * k // K, N * (k + 1) // K; f = B / f"part{k}.mp4"
+        a, z = N * k // K, N * (k + 1) // K; f = B / f"part{k}.mp4"; at = a; stuck = 0; e = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-threads", "4", str(f)], stdin=subprocess.PIPE, **HIDE)
         def run(g):
-            e = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-threads", "4", str(f)], stdin=subprocess.PIPE, **HIDE)
-            for i in range(a, z): e.stdin.write(raw(g, i / FPS))
-            e.stdin.close(); assert e.wait() == 0
-        session(run); return f
+            nonlocal at
+            while at < z: e.stdin.write(raw(g, at / FPS)); at += 1
+        while at < z:  # if Chrome loses the graphics card, open it again and go on from the same frame
+            was = at
+            try: session(run)
+            except (Exception, SystemExit) as x:
+                stuck = 0 if at > was else stuck + 1; print(f"part {k}: starting again at frame {at}: {str(x)[:200]}", flush=True)
+                if stuck > 4: raise
+        e.stdin.close(); assert e.wait() == 0; return f
     with ThreadPoolExecutor(K) as x: parts = list(x.map(part, range(K)))
     (B / "parts.txt").write_text("".join(f"file '{q.name}'\n" for q in parts))
     subprocess.run([ff, "-y", "-loglevel", "error", "-f", "concat", "-i", str(B / "parts.txt"), *(["-i", str(B / "mix.wav")] if (B / "mix.wav").exists() else []), "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", out], check=True, **HIDE); print(out, round(Path(out).stat().st_size / 1e6, 1), "MB")
