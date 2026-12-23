@@ -14,6 +14,7 @@ with sync_playwright() as p:
         c = b.new_context(viewport={"width": w, "height": h}, color_scheme="dark" if dark else "light", has_touch=w < 700, is_mobile=w < 700, device_scale_factor=2 if w < 700 else 1); g = c.new_page(); g.set_default_timeout(5000); errs = []; g.on("pageerror", lambda e: errs.append(str(e))); g.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         g.goto(url + "map.html"); g.evaluate("document.fonts.ready"); g.wait_for_timeout(400); r = g.evaluate(LOOK, ["#map", ".ch"]); bad = r["bad"]; boxes, arrows = r["boxes"], r["arrows"]; g.screenshot(path=out / f"map_{name}.png", full_page=name == "desk")
         if g.evaluate("document.documentElement.scrollWidth > innerWidth"): bad.append("the page scrolls sideways")
+        if g.evaluate("document.querySelector('.lanes').getBoundingClientRect().bottom > document.querySelector('.part').getBoundingClientRect().top + 1"): bad.append("the lane names cover the first heading")
         for ch in g.evaluate("MAP.chapters.map(c => c.id)"):
             g.evaluate("id => document.getElementById('c-' + id).click()", ch); g.wait_for_timeout(30); r = g.evaluate(LOOK, [".flow", ".les"]); bad += [f"{ch}: {x}" for x in r["bad"]]; boxes += r["boxes"]; arrows += r["arrows"]
             if g.evaluate("document.querySelector('#box').scrollWidth > document.querySelector('#box').clientWidth"): bad.append(f"{ch}: scrolls sideways")

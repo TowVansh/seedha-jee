@@ -20,7 +20,7 @@ function lines(host, list) {
 
 /* the three lanes */
 const map = $('#map'), last = Math.max(...MAP.chapters.map(c => c.r)) + 1; let on = null;
-NAMES.forEach((n, s) => { const h = el('p', `lane s${s}`, n); h.style.gridArea = `1/${s + 1}/span ${last}`; map.append(h); });
+const names = el('div', 'lanes'); names.style.gridRow = `1/span ${last}`; NAMES.forEach((n, s) => names.append(el('p', `lane s${s}`, n))); map.append(names);
 for (const [name, r] of MAP.parts) { const h = el('h2', 'part', name); h.style.gridRow = r + 1; map.append(h); }
 for (const c of MAP.chapters) {
   const b = el('button', `ch s${c.s}`); b.id = 'c-' + c.id; b.style.gridArea = `${c.r + 1}/${c.s + 1}`; b.append(el('b', '', c.t)); const m = made(c), t = el('span', '', m ? `${m} of ${c.l.length} made` : `${c.l.length} lessons`); b.append(t);
