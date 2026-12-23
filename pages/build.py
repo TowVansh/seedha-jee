@@ -1,6 +1,6 @@
 """Writes index.html and one page per lesson, from lessons.json, each lesson's own middle part in this folder, and media/times.json (length and stopping point of each film).
 Usage: py pages/build.py"""
-import json
+import importlib.util, json
 from html import escape as e
 from pathlib import Path
 P = Path(__file__).resolve().parent; ROOT = P.parent; read = lambda f: f.read_text(encoding="utf-8"); times = json.loads(read(ROOT / "media/times.json")); L = [{**l, **times[l["id"]]} for l in json.loads(read(P / "lessons.json")) if l["id"] in times and (ROOT / f"media/{l['id']}.mp4").exists()]  # a lesson is listed once its film is there
@@ -62,4 +62,11 @@ what = {"Physics": "Physics"}.get(" ".join(subjects), "JEE"); part = lambda g: f
 page("index", "Seedha JEE", f"Home page of Seedha JEE, short 3D video lessons for JEE {', '.join(s.lower() for s in subjects)} where almost every spoken word has its own picture. Lists the lessons by chapter with length and progress. Bold yellow page.", f"JEE {', '.join(s.lower() for s in subjects)} in short 3D videos. No login, no intro speech.", f"""<header class="band hero home"><div class="wrap"><p class="brand">Seedha JEE</p><h1>{what} you watch, not read</h1></div></header>
 <main>{chr(10).join(map(part, groups))}
 <section class="band end" id="mine" hidden><div class="wrap"><h2>So far</h2><p id="msg"></p><p>Send it to whoever shared this page. It contains no name.</p><div class="row"><a class="btn go" id="wa" href="https://wa.me/" rel="noopener">Send on WhatsApp</a><button id="copy">Copy</button></div><p id="copied" role="status"></p></div></section></main>""", ["home.js"])
+spec = importlib.util.spec_from_file_location("learning_map", ROOT / "map/map.py"); learning_map = importlib.util.module_from_spec(spec); spec.loader.exec_module(learning_map); M = learning_map.for_page(); n = sum(len(c["l"]) for c in M["chapters"]); made = sum(bool(l["f"]) for c in M["chapters"] for l in c["l"]); hours = round(n * sum(l["secs"] for l in L) / len(L) / 3600)
+(ROOT / "map-data.js").write_text("const MAP=" + json.dumps(M, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8", newline="\n")
+page("map", "The whole of JEE, in order", f"A map of every lesson for JEE Main and Advanced in physics, chemistry and maths, {n} in all. Three lanes of chapters run from the basics to JEE Advanced; tapping a chapter opens a flow chart of its lessons with arrows for what must come first. Lessons that already have a video are yellow.", "Every lesson of JEE Main and Advanced, and what to learn before what.", f"""<header class="band hero home"><div class="wrap"><nav><a class="brand" href="./">Seedha JEE</a></nav><h1>The whole of JEE, in order</h1><p>{n} short lessons, about {hours} hours of video. {made} are made so far.</p><p>Start at the top. An arrow means: learn this first. Tap a chapter to see inside.</p>
+<label for="find">Find a topic</label><input id="find" type="search" autocomplete="off"><div id="found" class="row" role="status"></div></div></header>
+<main class="band"><div class="wrap"><div id="map"></div></div></main>
+<dialog id="box" aria-labelledby="boxT"><div class="top"><h2 id="boxT"></h2><button id="shut" aria-label="Close">✕</button></div><div id="in"></div><div id="one" role="status"></div></dialog>""", ["map-data.js", "map.js"])
+print("map:", n, "lessons,", made, "made, about", hours, "hours")
 print("pages:", ", ".join(["index", *(l["id"] for l in L)]))

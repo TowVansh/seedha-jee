@@ -29,7 +29,25 @@ def load():
     return chapters, lessons, order, path, before, bad
 
 def live(lessons):
-    times = json.loads(read(ROOT / "media/times.json")); return [i for i in lessons if i in times and (ROOT / f"media/{i}.mp4").exists()]
+    """Lesson => the video that teaches it, for every lesson that has one."""
+    times = json.loads(read(ROOT / "media/times.json")); out = {i: i for i in lessons if i in times and (ROOT / f"media/{i}.mp4").exists()}
+    return out | {i: f for i, f in (l.split() for l in rows("films.txt")) if f in out}
+
+def advanced_only(lessons, before):
+    main = {i for t in topics() if t["exam"] == "Main" for i in t["lessons"]}; return set(lessons) - main - set().union(*(before[i] for i in main))
+
+def for_page():
+    """What the map page needs: every chapter with its row, the chapters it needs and its lessons."""
+    chapters, lessons, order, path, before, bad = load(); film, adv = live(lessons), advanced_only(lessons, before); needs = {c: list(dict.fromkeys(lessons[n]["chapter"] for i in chapters[c]["lessons"] for n in lessons[i]["needs"] if lessons[n]["chapter"] != c)) for c in order}
+    up = {}
+    for c in order: up[c] = set().union(*({n} | up[n] for n in needs[c])) if needs[c] else set()
+    arrows = {c: [n for n in needs[c] if not any(n in up[m] for m in needs[c] if m != n)] for c in order}  # only the arrows that say something new
+    row, lane, r, heads = {}, {}, 1, []
+    for part in range(len(PARTS)):
+        heads.append(r); start = r + 1; lane = {}
+        for c in (c for c in order if chapters[c]["part"] == part): s = chapters[c]["subject"]; row[c] = max([start, lane.get(s, 0) + 1] + [row[n] + 1 for n in arrows[c]]); lane[s] = row[c]; r = max(r, row[c])
+        r += 1
+    return {"parts": [[p, h] for p, h in zip(PARTS, heads)], "next": coming(lessons, path, before)[0][0], "chapters": [{"id": c, "s": SUBJECTS.index(chapters[c]["subject"]), "t": chapters[c]["title"], "r": row[c], "n": arrows[c], "l": [{"i": i, "t": lessons[i]["title"], "d": lessons[i]["idea"], "n": lessons[i]["needs"], "f": film.get(i, 0), "a": int(i in adv)} for i in chapters[c]["lessons"]]} for c in order]}
 
 def topics():
     """The official lists, one topic a line: text => lessons. A line in brackets is a unit's name."""
