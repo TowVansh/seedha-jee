@@ -20,10 +20,10 @@ if __name__ == "__main__":
         job = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8")); gpu = "cpu" not in sys.argv[4:]; d = Path(tempfile.mkdtemp()); code = (HERE / "cloud_job.py").read_text(encoding="utf-8"); assert code.count("\nJOB = {}\n") == 1
         (d / "run.py").write_text(code.replace("\nJOB = {}\n", f"\nJOB = {job!r}\n"), encoding="utf-8", newline="\n")
         (d / "kernel-metadata.json").write_text(json.dumps({"id": f"{user()}/{name}", "title": name, "code_file": "run.py", "language": "python", "kernel_type": "script", "is_private": True, "enable_gpu": gpu, "enable_internet": True, **({"machine_shape": os.environ.get("SEEDHA_GPU", "NvidiaTeslaT4")} if gpu else {}), "dataset_sources": [], "competition_sources": [], "kernel_sources": []}))
-        for _ in range(240):  # only two graphics runs may wait or run at once: try again until one is over
+        for n in range(100):  # only two graphics runs may wait or run at once, and Kaggle limits how often one may ask: try again until it works
             c, o = kag("kernels", "push", "-p", str(d))
-            if "session count" not in o: break
-            print(time.strftime("%H:%M:%S"), "both places are taken, waiting", flush=True) if not _ else None; time.sleep(60)
+            if "session count" not in o and "429" not in o: break
+            print(time.strftime("%H:%M:%S"), "no place yet, waiting", flush=True) if not n else None; time.sleep(240)
         print(o[-400:]); sys.exit(c or int("push error" in o.lower()))
     if do == "wait":
         want = sys.argv[3] if len(sys.argv) > 3 else "DONE"; end = time.time() + 60 * float(sys.argv[4] if len(sys.argv) > 4 else 180); last = ""
@@ -31,6 +31,6 @@ if __name__ == "__main__":
             s = state(name)
             if s != last: print(time.strftime("%H:%M:%S"), s, flush=True); last = s
             if s in ("COMPLETE", "ERROR", "CANCEL", want): sys.exit(0)
-            time.sleep(20)
+            time.sleep(30)
         sys.exit("still " + last)
     if do == "get": Path(sys.argv[3]).mkdir(parents=True, exist_ok=True); c, o = kag("kernels", "output", f"{user()}/{name}", "-p", sys.argv[3], "-o"); print(o[-600:]); sys.exit(c)
