@@ -3,7 +3,7 @@ import * as K from '../kit.js';
 import { DIRS, crossings, skinPoint, straight, trace } from '../field.js';
 const { COL } = K, skin = K.makeSkin(), q = K.makeCharge(), q2 = K.makeCharge(), tiny = K.makeCharge(true), win = K.makeWindow(), hand = K.makeHand(), box = K.makeBox(), box2 = K.makeBox(), panel = K.makePanel();
 const paper = K.makePaper(g => { g.fillStyle = '#f7f1df'; g.fillRect(0, 0, 1000, 1300); g.fillStyle = '#1c2b2e'; g.font = '800 92px "Baloo 2"'; g.fillText('Q 7', 70, 150); g.fillRect(70, 200, 860, 8); });
-const sheet = S => (u, v) => { const a = u * 2 * Math.PI, b = v * Math.PI; return skinPoint(S, [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)]); };
+const sheet = S => (u, v) => { const a = u * 2 * Math.PI, b = v * Math.PI; return skinPoint(S, [-Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)]); };
 const O = [0, 0, 0], ball = (S, k, pot) => skin.set(sheet(S), k, pot), out = (S, L) => { for (const d of DIRS) { const p = straight(O, d, L); K.arrow(p, { r: .022 }); for (const c of crossings(S, p)) K.dot(c.p, .05, '#fff'); } };
 const PICS = [
   () => { K.look(.5, .2, 9); const S = { c: O, R: 1.75 }; q.set(O, .3); ball(S, 1, 0); out(S, 2.75); K.text('32', 540, 1420, 260, COL.sun); },

@@ -17,3 +17,5 @@ export const inSkin = (S, x) => { let d = add(x, S.c, -1); const [w, s] = flat(S
 /** where a path goes through the skin: [{p, out, s}], s = share of the path */
 export const crossings = (S, path) => { const out = []; let a = inSkin(S, path[0]); for (let i = 1; i < path.length; i++) { const b = inSkin(S, path[i]); if (a !== b) { let lo = path[i - 1], hi = path[i]; for (let k = 0; k < 12; k++) { const m = lo.map((v, j) => (v + hi[j]) / 2); if (inSkin(S, m) === a) lo = m; else hi = m; } out.push({ p: hi, out: a, s: i / (path.length - 1) }); } a = b; } return out; };
 export const straight = (o, d, L, from = .2, n = 70) => Array.from({ length: n + 1 }, (_, i) => add(o, d, from + (L - from) * i / n));
+/** a square window of half-width h, turned by th, in a grid of parallel arrows: does the arrow at height y, depth z pass through? */
+export const GRID = [-1.5, -.9, -.3, .3, .9, 1.5], through = (h, th, y, z) => Math.abs(y) < h && Math.abs(z) < h * Math.cos(th) - .02;

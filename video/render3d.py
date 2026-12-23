@@ -1,5 +1,6 @@
 """Usage: render3d.py LESSON BUILD shots OUT.png t1 t2 ...    chosen moments, large
           render3d.py LESSON BUILD sheet                      every cue and halfway to the next one
+          render3d.py LESSON BUILD numbers                    every number painted, with its time, to hold against the script
           render3d.py LESSON BUILD video FFMPEG OUT.mp4       the finished film (with BUILD/mix.wav as sound, if it is there)"""
 import base64, functools, http.server, io, os, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
@@ -30,6 +31,14 @@ def grid(cells, path, w, cols):
 mode = sys.argv[3]
 if mode == "shots":
     def f(g): print(g.evaluate("LESSON.gpu()")); a = time.time(); cs = g.evaluate("LESSON.cues"); ts = [cs[x.split("+")[0]] + float((x.split("+") + ["0"])[1]) if x[0].isalpha() else float(x) for x in sys.argv[5:]]; c = [(f"{x} {t:.1f}s", im(g, t)) for x, t in zip(sys.argv[5:], ts)]; print(round((time.time() - a) / len(c), 2), "s per frame"); grid(c, sys.argv[4], 480, 5)
+    session(f)
+elif mode == "numbers":
+    def f(g):
+        S = g.evaluate("()=>{const o=[];for(let t=0;t<LESSON.dur;t+=.1){LESSON.draw(t);o.push([t,LESSON.seen.join('+')])}return o}"); runs = []
+        for t, n in S:
+            if not runs or runs[-1][2] != n: runs.append([t, t, n])
+            runs[-1][1] = t
+        print("  ".join(f"{a:.1f}{f'-{b:.1f}' if b > a else ''}:{n or '.'}" for a, b, n in runs))
     session(f)
 elif mode == "sheet":
     def f(g):

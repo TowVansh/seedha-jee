@@ -22,12 +22,3 @@ test('mixed charges, 3 nC enclosed', () => near(3 * PER_NC, 339, 1, '339'));
 test('hemisphere curved part is pi', () => { let t = 0; const n = 2000; for (let i = 0; i < n; i++) { const a = (i + .5) / n * Math.PI / 2; t += 100 * Math.cos(a) * 2 * Math.PI * .01 * Math.sin(a) * Math.PI / 2 / n; } near(t, Math.PI, 1e-4, 'pi'); });
 test('E = 200x cube gives 25', () => near(sum(cube((x) => [200 * x / 100, 0, 0], 50)), 25, 1e-6, '25'));
 test('every question lists each option once', () => { for (const q of Object.values(globalThis.QUESTIONS).flat()) assert.deepEqual([...q.order].sort(), q.o.map((_, i) => i), q.id); });
-import { readFileSync, existsSync } from 'node:fs';
-// Needs the video build folder: every count spoken in the video must match the real arrow crossings.
-test('video: arrow counts are true', { skip: !existsSync(new URL('../video/build/cues.js', import.meta.url)) }, () => {
-  for (const f of ['../video/build/cues.js', '../video/gauss/scene.js']) (0, eval)(readFileSync(new URL(f, import.meta.url), 'utf8'));
-  const { crossings, DIRS } = globalThis.LESSON, net = (o, S, L = 6) => DIRS.reduce((n, d) => n + crossings(o, d, L, S).reduce((a, c) => a + (c.out ? 1 : -1), 0), 0);
-  assert.equal(DIRS.length, 32); assert.equal(DIRS.filter(d => d.every(v => v > 0)).length, 4);
-  for (const pot of [0, 1]) for (const o of [[0, 0, 0], [.6, .3, -.4], [-.6, -.5, .2]]) assert.equal(net(o, { c: [0, 0, 0], R: 1.6, pot }), 32);
-  const S = { c: [0, -.75, 0], R: 1.4, pot: 0 }; assert.equal(net([0, 1.15, 0], S), 0); assert.equal(DIRS.filter(d => crossings([0, 1.15, 0], d, 6, S).length === 2).length, 4);
-});

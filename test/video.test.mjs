@@ -1,0 +1,15 @@
+// Every number the video says must come out of the drawing itself.
+import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+import { DIRS, GRID, field, trace, crossings, straight, through } from '../video/field.js';
+const O = [0, 0, 0], text = f => readFileSync(new URL('../video/gauss/' + f, import.meta.url), 'utf8'), size = v => Math.hypot(...v);
+const cross = (S, P) => crossings(S, P), net = (S, paths) => paths.reduce((n, P) => n + cross(S, P).reduce((a, c) => a + (c.out ? 1 : -1), 0), 0), rays = o => DIRS.map(d => straight(o, d, 6));
+
+test('32 arrows, 4 in each eighth of space', () => { assert.equal(DIRS.length, 32); for (const x of [1, -1]) for (const y of [1, -1]) for (const z of [1, -1]) assert.equal(DIRS.filter(d => d[0] * x > 0 && d[1] * y > 0 && d[2] * z > 0).length, 4); for (const d of DIRS) assert.ok(Math.abs(size(d) - 1) < 1e-4); });
+test('ball, squashed, potato, poked, twisted: still 32', () => { const dd = [.62, .72, .31]; for (const S of [{ R: 1 }, { R: 1.6 }, { R: 1.5, sq: 1, pot: .5 }, { R: 1.5, sq: .3, pot: 1 }, { R: 1.5, sq: .3, pot: 1, dent: 1, dd }, { R: 1.5, sq: .3, pot: 1, tw: 1.1 }]) assert.equal(net({ c: O, ...S }, rays(O)), 32, JSON.stringify(S)); });
+test('charge moved around inside: still 32', () => { for (let a = 0; a < 12; a += .3) assert.equal(net({ c: O, R: 1.6 }, rays([.85 * Math.sin(a), .55 * Math.sin(a * 1.5), .65 * Math.sin(a * .75)])), 32); });
+test('charge outside: arrows go in and out, total 0', () => { const S = { c: [0, -.85, 0], R: 1.45 }, P = rays([0, 1.4, 0]), hit = P.map(p => cross(S, p)).filter(c => c.length); assert.ok(hit.length >= 4); for (const c of hit) { assert.equal(c.length, 2); assert.deepEqual(c.map(x => x.out), [false, true]); } assert.equal(net(S, P), 0); });
+test('window: 16 square on, 8 at sixty degrees, 0 edge on, 36 stretched, 24 at cos = 2/3', () => { const n = (h, deg) => GRID.flatMap(y => GRID.map(z => through(h, deg * Math.PI / 180, y, z))).filter(Boolean).length; assert.deepEqual([n(1.2, 0), n(1.2, 60), n(1.2, 90), n(1.8, 0), n(1.8, Math.acos(2 / 3) * 180 / Math.PI)], [16, 8, 0, 36, 24]); });
+test('twice as far, a quarter of the push', () => { const f = r => size(field([{ p: O, q: 1 }], [r, 0, 0])); assert.ok(Math.abs(f(1) / f(2) - 4) < 1e-9); });
+test('two pluses 64, plus and minus 0', () => { const at = [[-.62, -.1, 0], [.62, .12, 0]], S = { c: O, R: 1.6 }, lines = (cs, from, L) => from.flatMap(c => DIRS.map(d => trace(cs, c.map((v, i) => v + d[i] * .12), L, .045)));
+  const same = at.map(p => ({ p, q: 1 })); assert.equal(net(S, lines(same, at, 6)), 64); const pair = [{ p: at[0], q: 1 }, { p: at[1], q: -1 }]; assert.equal(net(S, lines(pair, [at[0]], 24)), 0); });
+test('every marked word has a picture, and sounds sit on real words', () => { const cues = [...text('script.txt').matchAll(/\[(\w+)\]/g)].map(m => m[1]), scene = text('scene3d.js'); assert.equal(new Set(cues).size, cues.length); for (const c of cues) assert.ok(scene.includes(`'${c}'`), c); for (const c of Object.keys(JSON.parse(text('sounds.json')))) assert.ok(cues.includes(c), c); });
