@@ -1,6 +1,6 @@
 """Quiet sound effects under the voice, each placed on the word it belongs to. All of them are made here from sine waves and noise.
 Usage: sound.py LESSON_DIR BUILD_DIR FFMPEG     reads LESSON_DIR/sounds.json and BUILD_DIR/voice.wav + cues.js, writes BUILD_DIR/mix.wav"""
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 SR = 48000; HIDE = {"creationflags": 0x08000000} if os.name == "nt" else {}; rng = np.random.default_rng(5)
@@ -41,5 +41,7 @@ if __name__ == "__main__":
         for name in names.split():
             s = MAKE[name](); s = s / np.abs(s).max() * .17 * GAIN.get(name, .7); a = max(0, int((cues["cues"][cue] - .03) * SR)); pan = .5 + .16 * ((n * 7 % 5) / 2 - 1); fx[a:a + len(s), 0] += s * np.cos(pan * np.pi / 2) * 1.2; fx[a:a + len(s), 1] += s * np.sin(pan * np.pi / 2) * 1.2
     fx = fx[:len(v)]; w = int(.03 * SR); talk = np.convolve(np.abs(v), np.ones(w) / w, "same"); fx *= (1 - .45 * np.clip(talk / .1, 0, 1))[:, None]  # step back while someone is speaking
-    mix = v[:, None] + fx; mix *= min(1, .97 / np.abs(mix).max()); p = subprocess.run([ff, "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", str(SR), "-c:a", "pcm_s16le", str(build / "mix.wav")], input=mix.astype(np.float32).tobytes(), check=True, **HIDE)
-    db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9); print(f"{len(plan)} cues with sound, voice {db(v):.1f} dB, effects {db(fx):.1f} dB, {len(v) / SR:.1f} s")
+    mix = v[:, None] + fx; pipe = lambda af, *out: subprocess.run([ff, "-y", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", af, *out], input=mix.astype(np.float32).tobytes(), capture_output=True, check=True, **HIDE).stderr.decode(errors="replace")
+    was = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", pipe("ebur128", "-f", "null", "-"))[-1])  # one steady lift to the usual phone loudness, no pumping
+    pipe(f"volume={-15 - was:.2f}dB,alimiter=limit=0.84:level=0:attack=3:release=60", "-ar", str(SR), "-c:a", "pcm_s16le", str(build / "mix.wav"))
+    db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9); print(f"{len(plan)} cues with sound, voice {db(v):.1f} dB, effects {db(fx):.1f} dB, {len(v) / SR:.1f} s, lifted {-15 - was:.1f} dB")

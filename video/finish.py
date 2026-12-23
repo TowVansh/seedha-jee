@@ -1,7 +1,9 @@
-"""Poster and captions for the page. Usage: finish.py FFMPEG MP4 OUTDIR"""
-import json, subprocess, sys
+"""Finished pictures + sound -> what the page needs: NAME.mp4, NAME.jpg (poster) and NAME.vtt (captions). Light work, no re-encoding of the pictures.
+Usage: finish.py BUILD_DIR WEB_FILM.mp4 OUTDIR NAME POSTER_CUE+SECONDS FFMPEG"""
+import json, os, subprocess, sys
 from pathlib import Path
-ff, mp4, out = sys.argv[1], sys.argv[2], Path(sys.argv[3]); d = json.loads((Path(__file__).parent / "build/cues.js").read_text(encoding="utf-8").split("=", 1)[1])
-ts = lambda t: f"{int(t // 60):02}:{t % 60:06.3f}"
-(out / "gauss.vtt").write_text("WEBVTT\n\n" + "\n".join(f"{ts(l['t'])} --> {ts(l['end'])}\n{l['text'].replace('J E E', 'JEE')}\n" for l in d["lines"]), encoding="utf-8")
-subprocess.run([ff, "-y", "-loglevel", "error", "-ss", str(d["cues"]["s1"] + .4), "-i", mp4, "-frames:v", "1", "-vf", "scale=720:-1", "-q:v", "4", str(out / "gauss.jpg")], check=True, creationflags=0x08000000)
+build, film, out, name, poster, ff = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]), *sys.argv[4:7]; HIDE = {"creationflags": 0x08000000} if os.name == "nt" else {}
+d = json.loads((build / "cues.js").read_text(encoding="utf-8").split("=", 1)[1]); ts = lambda t: f"{int(t // 60):02}:{t % 60:06.3f}"; cue, more = poster.split("+"); run = lambda *a: subprocess.run([ff, "-y", "-loglevel", "error", *map(str, a)], check=True, **HIDE)
+(out / f"{name}.vtt").write_text("WEBVTT\n\n" + "\n".join(f"{ts(l['t'])} --> {ts(l['end'])}\n{l['text']}\n" for l in d["lines"]), encoding="utf-8")
+run("-i", film, "-i", build / "mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out / f"{name}.mp4")
+run("-ss", d["cues"][cue] + float(more), "-i", film, "-frames:v", "1", "-q:v", "3", out / f"{name}.jpg")
