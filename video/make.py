@@ -14,8 +14,8 @@ def go(*a, py=sys.executable, check=True):
     if p.wait() and check: sys.exit(f"{a[0]} stopped with {p.returncode}")
 def git(*a): return subprocess.run(["git", "-C", str(V), *a], capture_output=True, text=True, **HIDE).stdout.strip()
 def cloud(job, out):
-    name = f"seedha-{stage}-{lesson}"; f = B / f"{stage}.json"; assert not git("status", "--porcelain", "--untracked-files=no") and git("rev-parse", "HEAD") == git("rev-parse", "@{u}"), "commit and push first: the cloud draws the pushed branch"
-    f.write_text(json.dumps({"branch": git("rev-parse", "--abbrev-ref", "HEAD"), "lesson": lesson, **job}), encoding="utf-8"); go("cloud.py", "send", name, f); time.sleep(30)  # until then it still shows the last run
+    name = f"seedha-{stage}-{lesson}"; f = B / f"{stage}.json"; branch = git("rev-parse", "--abbrev-ref", "HEAD"); assert not git("status", "--porcelain", "--untracked-files=no") and git("rev-parse", "HEAD") == git("rev-parse", f"origin/{branch}"), "commit and push first: the cloud draws the pushed branch"
+    f.write_text(json.dumps({"branch": branch, "lesson": lesson, **job}), encoding="utf-8"); go("cloud.py", "send", name, f); time.sleep(30)  # until then it still shows the last run
     go("cloud.py", "wait", name, "DONE", 90); shutil.rmtree(out, ignore_errors=True); go("cloud.py", "get", name, out)
     log = "".join(p.read_text(encoding="utf-8", errors="replace") for p in out.glob("seedha*.log")); print("\n".join(x[:300] for x in re.findall(r'"data":"((?:[^"\\]|\\.)*)', log) if re.search(r"starting again|took \d{2,}s|rror|all done", x)))
 if stage == "guess":
