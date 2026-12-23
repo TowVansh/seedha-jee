@@ -16,17 +16,20 @@ A 137-second narrated 3D video where almost every spoken word has its own pictur
 - `video/kit.js`: the shared look (charges, arrows, surfaces, window, hand, lettering), drawn with three.js
 - `video/field.js`: field lines and surfaces; every number on screen is counted from these
 - `video/voice.py`, `video/speak.py`: speech from a made-up teacher voice (Qwen3-TTS, Apache 2.0) and the time of each word (Whisper)
+- `video/fit.py`: moves a picture's time out of a pause to where its word starts, and speeds up a slow reading a little
 - `video/sound.py`: quiet sound effects under the voice
 - `video/render3d.py`: contact sheets, a list of every number painted, and the film
 - `video/cloud.py`: sends the heavy steps to a free Kaggle machine
 - `video/finish.py`: adds sound, poster and captions
+- `video/words.py`: reads the script the same way for all of these
 
 ## Checks
 
     node --test test/*.test.mjs
-    py video/render3d.py gauss video/build_f numbers
+    py video/render3d.py gauss build_f numbers
+    py video/check_film.py video/gauss video/build_f media/gauss.mp4 ffmpeg listen
     py test/page_check.py URL OUTDIR
 
-The first checks every numerical answer by direct integration and every number the video says against the drawing. The second lists each number the film paints with its time. The third uses the page as a phone user (needs Playwright and Chrome).
+The first checks every numerical answer by direct integration and every number the video says against the drawing. The second lists each number the film paints with its time and compares it with what the voice says (`video/gauss/says.json`). The third checks the finished film: nothing black or frozen, loudness, and that each word is heard when its picture appears. The last uses the page as a phone user (needs Playwright and Chrome); `test/serve.py` serves the page locally.
 
 Idea and direction: TowVansh. Built with AI assistance (Claude Code).

@@ -2,17 +2,14 @@
 Every line is spoken several times. Of the takes that speech-to-text hears word for word at a sensible pace, the most natural sounding one is kept (rate.py). Takes are cached in BUILD_DIR/takes.
 Four takes of every line, then more takes of the lines that were not clear. SEEDHA_GPUS=2 shares the speaking between two graphics cards.
 Usage: voice.py LESSON_DIR BUILD_DIR VOICE_DIR [extra takes]      VOICE_DIR holds ref.wav and voice.json (see design_voice.py)"""
-import difflib, hashlib, json, os, re, subprocess, sys
+import difflib, hashlib, json, os, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
+from words import lines as lines_of, norm, plain, rest, tokens
 lesson, build, vdir = map(Path, sys.argv[1:4]); EXTRA = int(sys.argv[4]) if len(sys.argv) > 4 else 4; RATE = 24000; PAUSE = .28
 HIDE = {"creationflags": 0x08000000} if os.name == "nt" else {}
 ref = json.loads((vdir / "voice.json").read_text(encoding="utf-8")); (build / "takes").mkdir(parents=True, exist_ok=True)
-NUM = {"16": "sixteen", "60": "sixty", "36": "thirty six", "32": "thirty two", "64": "sixty four", "9": "nine", "4": "four", "3": "three", "2": "two", "8": "eight", "1": "one", "0": "zero", "+1": "plus one", "-1": "minus one", "1/8": "one eighth", "8th": "eighth", "1/2": "one half", "1/4": "one quarter", "4th": "quarter", "fourth": "quarter",
-       "cosine": "cos", "cause": "cos", "coz": "cos", "cosy": "cos", "kos": "cos", "koss": "cos", "costs": "cos", "naught": "nought", "not": "nought", "knot": "nought", "to": "two", "too": "two", "for": "four", "ate": "eight", "center": "centre", "gauss'": "gauss's", "gauss": "gauss's", "gausses": "gauss's", "goss's": "gauss's"}
-def norm(w):
-    w = re.sub(r"[^a-z0-9/+\-']", "", w.lower().replace("’", "'").replace("%", "")).strip("-"); return NUM.get(w, w).replace("-", " ").split()
-script = [l for l in (lesson / "script.txt").read_text(encoding="utf-8").splitlines() if l.strip()]; rest = lambda l: re.fullmatch(r"\(([\d.]+) (\w+)\)", l.strip()); raws = [l for l in script if not rest(l)]; plain = lambda raw: re.sub(r"\[\w+\]", "", raw)
+script = lines_of(lesson); raws = [l for l in script if not rest(l)]
 def path(text, take): return build / "takes" / (hashlib.sha256(f"{ref}|{text}|{take}".encode()).hexdigest()[:20] + ".wav")
 def speak(jobs):
     jobs = [j for j in jobs if not Path(j["out"]).exists()]
@@ -32,9 +29,7 @@ record(raws, range(4)); mos = rate(raws, range(4))
 from faster_whisper import WhisperModel
 stt = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=max(2, min(8, os.cpu_count() // 2)))
 def hear(raw, take):
-    toks = []
-    for w in raw.split():
-        m = re.match(r"\[(\w+)\](.*)", w); toks += [(x, m[1] if m and i == 0 else None) for i, x in enumerate(norm(m[2] if m else w))]
+    toks = tokens(raw)
     a, sr = sf.read(path(plain(raw), take), dtype="float32"); assert sr == RATE; pk = max(1e-4, float(np.abs(a).max())); loud = np.flatnonzero(np.abs(a) > .02 * pk)
     a = a[max(0, loud[0] - 700):loud[-1] + 2600].copy(); a *= .085 / max(1e-4, float(np.sqrt(np.mean(a ** 2)))); n = min(400, len(a) // 4); a[:n] *= np.linspace(0, 1, n); a[-1600:] *= np.linspace(1, 0, min(1600, len(a)))
     x16 = np.interp(np.arange(0, len(a), sr / 16000), np.arange(len(a)), a).astype(np.float32); x16 = np.concatenate([np.zeros(3200, np.float32), x16, np.zeros(6400, np.float32)]); heard = []
