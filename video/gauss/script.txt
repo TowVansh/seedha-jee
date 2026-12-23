@@ -1,38 +1,41 @@
-This is a [charge]charge.
-It [push]pushes outwards, in [every]every direction.
-Put a tiny charge [here]here, and it gets [shove]shoved away.
-[near]Close by, the push is strong. [far]Far away, it is weak.
-We draw that push as [arrows]arrows, and call it the electric [field]field.
-[zoom]Go far from the charge, and the arrows look [par]parallel.
-Now hold up a [window]window. [count]Count the arrows going through. [nine]Nine.
-[tilt]Tilt the window, and only [three]three get through.
-Turn it [edge]edge on, and [none]none do.
-[back]Turn it back, make it [big]bigger, and you catch [tf]twenty five.
-How much field [pass]passes through. That is [flux]flux.
-Now [bend]bend the window into a closed [ball]ball, and [trap]trap a charge inside.
-Every arrow that starts inside [out]has to come out. [cnt]Thirty two of them.
-[blow]Blow the ball up, twice as wide. [s1]Still thirty two.
-Why? Take one thin [slice]slice.
-[t1]Here, four arrows go through one tile.
-[t2]Twice as far, that tile has become [t4]four tiles, so each one gets a [single]single arrow.
-The field is four times [weak]weaker. The area is four times [bigA]bigger. They [cancel]cancel.
-So [squash]squash the ball into a potato. [s2]Still thirty two.
-[wander]Move the charge around inside. [s3]Still thirty two.
-Now [drag]drag the charge outside.
-This arrow goes [in]in here, and comes [ex]out there.
-In is [m1]minus one. Out is [p1]plus one. Together, [zero]zero.
-It is the same for [all]every arrow that hits the ball. So an outside charge adds [noth]nothing.
-But [look]look at the surface. There are still arrows here. So zero [zf]flux does not mean zero [zE]field.
-[ret]Bring the charge back in, and add a [sec]second one. Now [sf]sixty four.
-Make one of them [minus]minus, and its arrows point [inw]inwards. Thirty two out, thirty two in. [net0]Zero.
-So flux cares about one thing. The total charge [inside]inside.
-[phi]Flux equals the [qin]charge inside, [div]divided by [eps]epsilon nought, which is just a fixed [num]number.
+Watch this [ball]ball. [n32]Thirty two [come]arrows come out.
+[blow0]Blow it up. [h1]Thirty two.
+[sq0]Squash it into a [pot0]potato. [h2]Thirty two.
+[poke]Poke it. [twist]Twist it. The [numb]number never [chg]changes.
+[why]Why?
+[start]Start with one [ch]charge.
+It [push]pushes [outw]outwards, in [every]every [dirn]direction.
+Put a [tiny]tiny charge [here]here, and it gets [shove]shoved [away]away.
+[near]Close by, a [hard]hard shove. [far]Far away, a [gent]gentle one.
+[dbl]Twice as far, the push is [four0]four times [weak0]weaker.
+Now [draw]draw every push as an [arr]arrow. This is the [elec]electric [field]field.
+[hold]Hold up a [win]window. [cnt]Sixteen arrows go [thr]through.
+[tilt]Tilt it by [sixty]sixty degrees, and only [half]half get in. [cos]Cosine sixty is one [hf2]half.
+Turn it [edge]edge on. [none]None.
+[face]Face it again, and [big]stretch it [wider]wider. [n36]Thirty six.
+So the [cntd]count depends on the [fld]field, the [area]area, and the [til2]tilt. We call it [flux]flux.
+Now [wrap]wrap that window into a [ball2]ball, and [trap]trap a charge [ins]inside.
+Every arrow [burst]bursts out through the [skin]skin. [c32]Thirty two.
+[inf]Inflate it, twice as [wid]wide. [i32]Still thirty two. [how]How?
+[cut]Cut out one [slice]slice. Four [f4]arrows, through one [tile]tile.
+Go [twice]twice as far, and it takes [four]four tiles to [same]catch them.
+Four times the [x4]area. A quarter of the [q4]field. They [cancel]cancel.
+So [pot]potato or [round]ball, the [cnt2]count is the [sm]same.
+[move]Move the charge [arnd]around. [m32]Still thirty two.
+Now [pull]pull the charge [outs]outside.
+[this]This arrow goes [in]in, minus [m1]one. It comes [ex]out, plus [p1]one. Total, [zero]zero.
+[all]Every arrow that goes [in2]in, [lea]leaves again. So a charge [os2]outside adds [noth]nothing.
+But be [care]careful. The [zfx]flux is zero, but the [farr]field is still [there]there.
+Now put [two]two charges inside. Their arrows [bend]bend [apart]apart, but [n64]sixty four still come out.
+Make one [minus]minus. Now every arrow that [lv]leaves gets [suck]sucked back [bk]in. [z2]Zero.
+So only one thing [mat]matters. The total [tot]charge [insd]inside.
+[phi]Flux equals the [qin]charge inside, [div]divided by [eps]epsilon nought, a [fix]fixed number.
 That is [gauss]Gauss's Law.
-Now a J E E style [quiz]question. A charge sits on the [corner]corner of a cube. How much flux goes [through]through the cube?
-[stack]Stack more cubes around it.
-[two]Two.
-[four]Four.
+Now the [exam]exam. A [chq]charge sits on the [corn]corner of a [cube]cube. How much [flq]flux goes [thru]through it?
+One cube only [cov]covers a [bit]part. So [stack]stack more.
+[two2]Two.
+[four2]Four.
 [eight]Eight.
-Now the charge is at the [centre]centre of one big cube, so [allout]all of its flux comes out.
-[share]Split that between eight equal cubes, and ours gets [eighth]one eighth.
-Your turn. [slide]Slide the charge to the middle of a [face]face. How much flux goes through [now]now?
+Now the charge is [trapd]trapped in the [mid]middle, and [all2]all of its flux [co2]comes out.
+[split]Eight equal [cubes]cubes, so yours gets [eighth]one eighth.
+Your [turn]turn. [slide]Slide the charge to the [mdf]middle of a [fac]face. How [much]much flux goes through [now]now?
