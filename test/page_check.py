@@ -1,10 +1,11 @@
-"""Drive the page like a phone user. Usage: py test/page_check.py URL OUTDIR"""
+"""Drive the page like a phone user. Usage: py test/page_check.py URL OUTDIR [phone|desk|dark]"""
 import sys, pathlib
 from playwright.sync_api import sync_playwright
 url, out = sys.argv[1], pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(channel="chrome", headless=True)
     for name, w, h, dark in [("phone", 360, 740, False), ("desk", 1280, 860, False), ("dark", 400, 800, True)]:
+        if len(sys.argv) > 3 and name != sys.argv[3]: continue
         c = b.new_context(viewport={"width": w, "height": h}, has_touch=name != "desk", is_mobile=name != "desk", color_scheme="dark" if dark else "light")
         g = c.new_page(); errs = []
         g.on("pageerror", lambda e: errs.append(str(e))); g.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
