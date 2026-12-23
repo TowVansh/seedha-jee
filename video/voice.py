@@ -1,12 +1,12 @@
 """script.txt -> voice.wav + cues.js. Each [cue] is timed from the spoken word after it. A line like (3 think) is 3 seconds of silence with its own cue. Needs qwen_tts and faster_whisper.
 Every line is spoken several times. Of the takes that speech-to-text hears word for word at a sensible pace, the most natural sounding one is kept (rate.py). Takes are cached in BUILD_DIR/takes.
-Four takes of every line, then more takes of the lines that were not clear. SEEDHA_GPUS=2 shares the speaking between two graphics cards.
+Four takes of every line (SEEDHA_TAKES), then more takes of the lines that were not clear. SEEDHA_GPUS=2 shares the speaking between two graphics cards.
 Usage: voice.py LESSON_DIR BUILD_DIR VOICE_DIR [extra takes]      VOICE_DIR holds ref.wav and voice.json (see design_voice.py)"""
 import difflib, hashlib, json, os, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 from words import lines as lines_of, norm, plain, rest, tokens
-lesson, build, vdir = map(Path, sys.argv[1:4]); EXTRA = int(sys.argv[4]) if len(sys.argv) > 4 else 4; RATE = 24000; PAUSE = .28
+lesson, build, vdir = map(Path, sys.argv[1:4]); EXTRA = int(sys.argv[4]) if len(sys.argv) > 4 else 4; TAKES = int(os.environ.get("SEEDHA_TAKES", 4)); RATE = 24000; PAUSE = .28
 HIDE = {"creationflags": 0x08000000} if os.name == "nt" else {}
 ref = json.loads((vdir / "voice.json").read_text(encoding="utf-8")); (build / "takes").mkdir(parents=True, exist_ok=True)
 script = lines_of(lesson); raws = [l for l in script if not rest(l)]
@@ -25,7 +25,7 @@ def rate(raws, takes):
     if r.returncode: print("no naturalness scores:", r.stderr[-300:]); return {}
     return json.loads((build / "mos.json").read_text())
 def record(raws, takes): speak([{"text": plain(r), "seed": 100 + k, "out": str(path(plain(r), k))} for k in takes for r in raws])
-record(raws, range(4)); mos = rate(raws, range(4))
+record(raws, range(TAKES)); mos = rate(raws, range(TAKES))
 from faster_whisper import WhisperModel
 stt = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=max(2, min(8, os.cpu_count() // 2)))
 def hear(raw, take):
@@ -42,10 +42,10 @@ def hear(raw, take):
     pace = len(toks) / (len(a) / sr); clarity = len(at) / max(len(toks), len(heard), 1); odd = 0 if len(toks) < 4 else max(0, 1.7 - pace) + max(0, pace - 3.9)
     return {"score": round(clarity - .5 * odd, 3), "mos": mos.get(str(path(plain(raw), take)), 0), "a": a, "toks": toks, "at": at, "heard": heard, "pace": pace, "clarity": clarity, "take": take}
 audio, t, cues, lines, bad = [np.zeros(int(.3 * RATE), np.float32)], .3, {}, [], []
-got = {r: [hear(r, k) for k in range(4)] for r in raws}; weak = [r for r in raws if max(x["score"] for x in got[r]) < .995]; print(len(weak), "lines need more takes", flush=True)
+got = {r: [hear(r, k) for k in range(TAKES)] for r in raws}; weak = [r for r in raws if max(x["score"] for x in got[r]) < .995]; print(len(weak), "lines need more takes", flush=True)
 if weak and EXTRA:
-    record(weak, range(4, 4 + EXTRA)); mos.update(rate(weak, range(4, 4 + EXTRA)))
-    for r in weak: got[r] += [hear(r, k) for k in range(4, 4 + EXTRA)]
+    record(weak, range(TAKES, TAKES + EXTRA)); mos.update(rate(weak, range(TAKES, TAKES + EXTRA)))
+    for r in weak: got[r] += [hear(r, k) for k in range(TAKES, TAKES + EXTRA)]
 for raw in script:
     if rest(raw): cues[rest(raw)[2]] = round(t, 3); s = float(rest(raw)[1]); audio.append(np.zeros(int(s * RATE), np.float32)); t += int(s * RATE) / RATE; continue
     top = max(x["score"] for x in got[raw]); b = max((x for x in got[raw] if x["score"] >= top - .005), key=lambda x: x["mos"] - .5 * abs(x["pace"] - 3)); a, toks, at = b["a"], b["toks"], b["at"]; print(f"{b['clarity']:.2f} {b['pace']:.1f}w/s natural {b['mos']:.2f} (others {' '.join(f"{x['mos']:.1f}" for x in got[raw] if x is not b)}) {plain(raw)}", flush=True)

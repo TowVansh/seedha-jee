@@ -13,13 +13,13 @@ for name, text in JOB.get("files", {}).items(): (V / name).parent.mkdir(parents=
 
 LESSONS = JOB.get("lessons", [])
 def voice():
-    """every line of each lesson in each voice: two voices take a graphics card each, one voice gets both"""
+    """every line of each lesson in each voice: two voices take a graphics card each, one voice gets both, and without cards two takes have to do"""
     n = len(JOB["voices"])
     sh(f"{PY} -m pip install -q qwen-tts faster-whisper 2>&1 | tail -4")
     sh(f"""{PY} -c "from huggingface_hub import snapshot_download as d; d('Qwen/Qwen3-TTS-12Hz-1.7B-Base'); d('Systran/faster-whisper-small.en')" 2>&1 | tail -2""")
     for lesson in LESSONS:
         out = OUT / lesson; out.mkdir(exist_ok=True)
-        ps = [(v, subprocess.Popen([PY, "voice.py", lesson, f"build_{lesson}_{v}", f"voices/{v}"], cwd=V, env={**os.environ, **({"SEEDHA_GPUS": "2"} if n == 1 else {"CUDA_VISIBLE_DEVICES": str(i % 2)})}, stdout=open(out / f"{v}.log", "w"), stderr=subprocess.STDOUT)) for i, v in enumerate(JOB["voices"])]
+        ps = [(v, subprocess.Popen([PY, "voice.py", lesson, f"build_{lesson}_{v}", f"voices/{v}"], cwd=V, env={**os.environ, **({"SEEDHA_TAKES": "2"} if JOB.get("cpu") else {"SEEDHA_GPUS": "2"} if n == 1 else {"CUDA_VISIBLE_DEVICES": str(i % 2)})}, stdout=open(out / f"{v}.log", "w"), stderr=subprocess.STDOUT)) for i, v in enumerate(JOB["voices"])]
         for v, p in ps:
             print(lesson, v, "finished with", p.wait(), f"{time.time() - T:.0f}s", flush=True); print((out / f"{v}.log").read_text(errors="replace")[-3500:], flush=True); (out / v).mkdir(exist_ok=True)
             for f in ("voice.wav", "cues.js", "speak0.log"):

@@ -1,0 +1,14 @@
+Lightning [bolt]hits a car. The people [ppl]inside are [fin]fine. [why]Why?
+In a [mtl]metal, some electrons are [fre]free to run. Switch on a [fld]field, and they [run]run to one side. The other side is left [lft]plus. Now they make a field of their [own]own, and it points [bck]back. They run until the two fields [cnc]cancel. So inside a metal, the field is [zer]zero.
+Now add some extra [ext]charge. The charges push each other as far [apt]apart as they can. So they all sit on the [srf]surface.
+With no field inside, moving around costs no [wrk]work. So the whole metal is at one [vlt]voltage. And outside, the field stands [str]straight up from the surface.
+(+0.4)
+Now cut out the [hol]middle. Still [zr2]zero inside. That is your [car]car.
+(+0.4)
+Join a big ball and a small one with a [wir]wire. Charge flows until the voltages are [evn]equal. Voltage is k q over [kqr]r. So the [big]big ball holds more charge. But the small one is packed [tgt]tighter, so its field is [stg]stronger. That is why lightning loves sharp [pts]points.
+(+0.5)
+Your [turn]turn. This ball is [twc]twice as wide. Together, they hold [nin]nine charges. How many sit on the [sm2]small one?
+(3 think)
+Same [sv]voltage. Twice the radius, so twice the [tq]charge. [six]Six on the big one. [thr]Three on the small one.
+(+0.5)
+That is the [trk]trick. One piece of metal, one [ov]voltage. And nothing [nth]inside.

@@ -1,0 +1,13 @@
+A [ful]full capacitor meets an [emp]empty one. No charge is [lst]lost. But [hlf]half the energy is gone. [whr]Where did it go?
+First, side by [sid]side. That is [par]parallel. Both touch the same two [wir]wires, so the water stands at the same [lvl]height in both. It is just one [wid]wider tank. So you [add]add the capacitances.
+Now one after the [ser]other. That is series. The piece in the [isl]middle is cut off from everything. So charge can only move [acr]across it. Both end up with the [sam]same charge. The same water in each, so the heights [hts]stack up.
+Taller, with the same [sm2]water. So it acts like one [nar]narrower tank. Product over [pos]sum.
+Two equal ones? In parallel, [dbl]two C. In series, [hlc]half C.
+(+0.4)
+Back to the [qst]question. Join a full tank to an [em2]empty one. The water [spl]spreads out. Same water, [hh]half the height. So half the [en]energy. The other half became [ht]heat, in the wire.
+(+0.5)
+Your [turn]turn. This one is charged to twelve [tw]volts. The empty one is [dw]twice as wide. Join them. How many [now]volts now?
+(3 think)
+The same water, in [thr]three times the width. So a [trd]third of the height. [fr]Four volts.
+(+0.5)
+That is the [trk]trick. In parallel, the same [eq]height. In series, the same [wm]water.

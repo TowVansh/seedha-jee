@@ -26,8 +26,8 @@ if os.name == "nt":  # weights read through a memory-mapped file crash on Window
         def get_shape(self): return list(self.t.shape)
         def get_dtype(self): return next(k for k, v in DT.items() if v == self.t.dtype)
     MU.safe_open = Whole
-new = torch.cuda.get_device_capability()[0] >= 8  # older cards have no fast bfloat16
-m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cuda:0", dtype=torch.bfloat16 if new else torch.float32, attn_implementation="sdpa")
+gpu = torch.cuda.is_available(); new = gpu and torch.cuda.get_device_capability()[0] >= 8  # older cards have no fast bfloat16; without a card it is slow, but it works
+m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cuda:0" if gpu else "cpu", dtype=torch.bfloat16 if new else torch.float32, attn_implementation="sdpa")
 c = m.create_voice_clone_prompt(ref_audio=str(v / "ref.wav"), ref_text=ref["ref_text"]); t = time.time()
 def say(b, seed):
     """one batch; room for a slow reading of the longest line and no more, so a take that rambles cannot fill the card"""

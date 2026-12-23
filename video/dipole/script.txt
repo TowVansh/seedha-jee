@@ -1,0 +1,14 @@
+A [mw]microwave oven never touches your food. It [tws]twists the water in it, [bil]billions of times a second. How? Every water [wat]molecule is plus at one [pls]end, and minus at the [mns]other.
+A plus and a minus, a small [gap]gap apart. That is a [dip]dipole. Charge times [qq]gap is called [mom]p. The [arr]arrow points from minus to plus.
+Now go [far]far away. The plus [psh]pushes you. The minus [pul]pulls you back. They almost [cnc]cancel. So its field dies [fst]fast. Not as r [sqr]squared. As r [cub]cubed.
+Straight [axs]ahead, it is [two]two k p over r cubed. Off to the [sid]side, only [hlf]half of that, and pointing [bwd]backwards.
+(+0.4)
+Now put it in a [fld]uniform field. The plus gets pushed [fwd]forward. The minus gets pushed [bck]back. [eql]Equal pushes, so it goes [nwh]nowhere. It just [trn]turns.
+Lying [acr]across the field, the twist is [mx]strongest. p times E. Lined [up]up, there is [non]no twist.
+So lined up is the bottom of a [val]valley. Turned right [rnd]round is the top of the [hil]hill. From the bottom to the top costs [tpe]two p E.
+(+0.5)
+Your [turn]turn. It starts lined [lu]up. You turn it by [sty]sixty degrees. How much [wrk]work is that?
+(3 think)
+The height is p E, times one minus [cos]cos sixty. Cos sixty is a [hf2]half. So the work is [ans]half p E.
+(+0.5)
+That is the [trk]trick. A uniform field does not [mv]move a dipole. It [tn2]turns it.

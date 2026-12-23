@@ -1,0 +1,16 @@
+Walk [awy]away from a charge, and its field [fad]fades. Walk away from an endless charged [sht]sheet, and it does not fade at [all]all. [why]Why?
+Count the field [lin]lines. From a [pnt]point, they spread over a [bal]ball. Go twice as [twc]far, and the ball has four times the [ar4]area. So you feel a [qtr]quarter of the field.
+Stretch the point into a long [wir]wire. Now the lines only go [sid]sideways, so they spread over a [can]cylinder. Twice as [tw2]far, only twice the [ar2]area. So [hlf]half the field.
+Flatten it into a [pln]sheet. Now the lines have nowhere to [spr]spread. They stay [prl]parallel. So the field stays the [sam]same, however far you [go]go.
+(+0.4)
+Gauss gives you the [num]numbers. Wrap the wire in a [cyl]cylinder. The lines leave through the curved [sde]side. So E is lambda over [lam]two pi epsilon nought r.
+Push a [box]box through the sheet. Half the lines leave through the [upl]top, half through the [dwn]bottom. So E is sigma over [sig]two epsilon nought.
+And a hollow [shl]ball? From outside, it looks like a [dot]point. Inside, [zer]zero.
+(+0.4)
+Now the [exam]exam. Two sheets, one [pl]plus, one [mns]minus. Between them, the two fields point the same [way]way. They [add]add up. Sigma over [sep]epsilon nought. Outside, they [cnc]cancel.
+(+0.5)
+Your [turn]turn. Make them both [bth]plus. What is the field [mid]between them now?
+(3 think)
+Now the two fields [opp]fight. [nul]Zero. All the field is [out]outside.
+(+0.5)
+That is the [trk]trick. Don't learn [frm]three formulas. Look how the lines [sp2]spread.

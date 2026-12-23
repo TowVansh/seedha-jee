@@ -3,7 +3,7 @@ Usage: make.py guess LESSON                       made-up word times, to draw th
        make.py voice LESSON,LESSON VOICE          record them in one cloud run              -> build_LESSON/raw  (read the log: every line clear and natural?)
        make.py sound LESSON [WORDS_PER_SECOND]    place the words, fit the pace, add sounds, check the numbers, draw the contact sheet  -> build_LESSON  (look at sheet.png)
        make.py film LESSON,LESSON CUE+S,CUE+S     draw the films in one cloud run (the second list: the moment for each poster), add sound and captions, check them  -> media/LESSON.mp4 .jpg .vtt
-Add "resume" to wait for a cloud run that was already sent. SEEDHA_GPU=cpu draws a film without a graphics card. Set FFMPEG to the program, and SEEDHA_LISTEN to a Python that has torchaudio and faster_whisper."""
+Add "resume" to wait for a cloud run that was already sent. SEEDHA_GPU=cpu uses a machine without a graphics card: no queue, good for voices, far too slow for films. Set FFMPEG to the program, and SEEDHA_LISTEN to a Python that has torchaudio and faster_whisper."""
 import json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 V = Path(__file__).resolve().parent; stage = sys.argv[1]; LESSONS = sys.argv[2].split(","); more = sys.argv[3:]; lesson = LESSONS[0]; BUILD = {l: V / f"build_{l}" for l in LESSONS}; B = BUILD[lesson]; [b.mkdir(exist_ok=True) for b in BUILD.values()]; FF = os.environ.get("FFMPEG", "ffmpeg"); LISTEN = os.environ.get("SEEDHA_LISTEN", sys.executable)
@@ -34,7 +34,7 @@ if stage == "guess":
         said.append({"t": round(a, 3), "end": round(t, 3), "text": plain(l)}); t += .4
     (B / "cues.js").write_text("globalThis.CUES=" + json.dumps({"dur": round(t + 2, 3), "cues": cues, "lines": said}, indent=1), encoding="utf-8"); print(f"{t + 2:.0f} s, {len(cues)} cues")
 if stage == "voice":
-    out = cloud({"voices": more[:1], "do": ["voice"]})
+    out = cloud({"voices": more[:1], "do": ["voice"], "cpu": CPU})
     for l, b in BUILD.items(): shutil.rmtree(b / "raw", ignore_errors=True); shutil.copytree(out / l, b / "raw"); print("==", l); print((b / "raw" / f"{more[0]}.log").read_text(encoding="utf-8", errors="replace")[-9000:])
 if stage == "sound":
     raw = next((B / "raw").rglob("voice.wav")).parent; go("align.py", lesson, raw, py=LISTEN); go("fit.py", lesson, raw, B, more[0] if more else 3.3, FF); go("sound.py", lesson, B, FF)
