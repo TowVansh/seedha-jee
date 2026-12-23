@@ -1,8 +1,8 @@
 # Seedha JEE
 
-Short JEE physics videos where almost every spoken word has its own picture, each with a page to drag and practice questions that tell you which mistake you made. No login. Answers stay on the device.
+Short JEE videos where almost every spoken word has its own picture, each with something to drag or build and practice questions that tell you which mistake you made. No login. Answers stay on the device.
 
-The first chapter is Electrostatics, in the order of `pages/lessons.json`. A lesson appears on the site once its film is in `media/`.
+The first chapter is Electrostatics. Maths and Chemistry start with one lesson each: Complex Numbers, and Shapes of Molecules. The order is that of `pages/lessons.json`, and a lesson appears on the site once its film is in `media/`.
 
 - `pages/`: the list of lessons, each lesson's own part of its page, and `build.py`, which writes `index.html` and one page per lesson
 - `lesson.js`: what every lesson page shares: the video that stops at its question, question cards, the result
@@ -41,6 +41,6 @@ Shared by all lessons:
     py test/page_check.py http://127.0.0.1:8123/ OUTDIR
     py test/ask_view.py http://127.0.0.1:8123/ OUT.png gauss
 
-The first checks every numerical answer by direct integration and every number the video says against the drawing. The second lists each number the film paints with its time and compares it with what the voice says (`video/gauss/says.json`). The third checks the finished film: nothing black or frozen, loudness, and that each word is heard when its picture appears. The next two serve the site and use it like a student, on a phone, a desktop and in dark mode (needs Playwright and Chrome). The last shows each film at its question with the answer buttons on top, at phone size.
+The first checks every numerical answer by direct integration and every number the video says against the drawing. The second lists each number the film paints with its time and compares it with what the voice says (`video/gauss/says.json`); it also finds pictures that stand still or jump, before any film is drawn. The third checks the finished film: nothing black or frozen, loudness, and that each word is heard when its picture appears. The next two serve the site and use it like a student, on a phone, a desktop and in dark mode (needs Playwright and Chrome). The last shows each film at its question with the answer buttons on top, at phone size.
 
 Idea and direction: TowVansh. Built with AI assistance (Claude Code).
