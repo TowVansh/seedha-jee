@@ -1,7 +1,7 @@
 """Usage: render3d.py LESSON BUILD shots OUT.png t1 t2 ...    chosen moments, large
           render3d.py LESSON BUILD sheet                      every cue and halfway to the next one
           render3d.py LESSON BUILD strips OUT.png cue ...     ten frames across each of these moments, one row each, to see how it moves
-          render3d.py LESSON BUILD numbers                    every number painted, with its time, held against LESSON/says.json (what the voice says)
+          render3d.py LESSON BUILD numbers                    every number painted, with its time, held against LESSON/says.json (what the voice says); also moments that stand still or jump, and pictures that depend on what was drawn before
           render3d.py LESSON BUILD video FFMPEG OUT.mp4 [WEB.mp4]   the finished film (with BUILD/mix.wav as sound, if it is there), and a lighter 720p copy"""
 import asyncio, base64, functools, http.server, io, json, os, subprocess, sys, threading, time
 from pathlib import Path
@@ -29,7 +29,7 @@ def grid(cells, path, w, cols):
     h = w * 16 // 9; S = Image.new("RGB", (cols * (w + 6), -(-len(cells) // cols) * (h + 24)), "#555")
     for i, (name, f) in enumerate(cells): S.paste(f.resize((w, h), Image.LANCZOS), (i % cols * (w + 6), i // cols * (h + 24) + 22)); ImageDraw.Draw(S).text((i % cols * (w + 6) + 4, i // cols * (h + 24) + 5), name, fill="white")
     S.save(path)
-mode = sys.argv[3]
+mode = sys.argv[3]; STILL = float(os.environ.get("SEEDHA_STILL", .05))  # how little a tenth of a second may change before it counts as standing still, in steps of 255
 if mode == "shots":
     def f(g): print(g.evaluate("LESSON.gpu()")); a = time.time(); cs = g.evaluate("LESSON.cues"); ts = [cs[x.split("+")[0]] + float((x.split("+") + ["0"])[1]) if x[0].isalpha() else float(x) for x in sys.argv[5:]]; c = [(f"{x} {t:.1f}s", im(g, t)) for x, t in zip(sys.argv[5:], ts)]; print(round((time.time() - a) / len(c), 2), "s per frame"); grid(c, sys.argv[4], 480, 5)
     session(f)
@@ -38,11 +38,20 @@ elif mode == "strips":
     session(f)
 elif mode == "numbers":
     def f(g):
-        S = g.evaluate("()=>{const o=[];for(let t=0;t<LESSON.dur;t+=.1){LESSON.draw(t);o.push([t,LESSON.seen.join('|')])}return o}"); runs = []
-        for t, n in S:
+        S = g.evaluate("""()=>{const s=Object.assign(document.createElement('canvas'),{width:90,height:160}).getContext('2d',{willReadFrequently:true});s.imageSmoothingQuality='high';
+          window.small=t=>{s.drawImage(LESSON.draw(t),0,0,90,160);return s.getImageData(0,0,90,160).data};window.apart=(a,b)=>{let d=0;for(let i=1;i<a.length;i+=4)d+=Math.abs(a[i]-b[i]);return d/(a.length/4)};
+          window.kept=[];const o=[];let b;for(let i=0;i/10<LESSON.dur;i++){const a=small(i/10);if(i%10==5)kept.push([i/10,a]);o.push([i/10,LESSON.seen.join('|'),b?apart(a,b):1]);b=a}return o}"""); runs = []; D = [x[2] for x in S]; near = lambda t: max(((c, k) for k, c in cs.items() if c <= t + .05), default=(0, "start"))[1]; cs = g.evaluate("LESSON.cues")
+        still, a = [], None
+        for i, v in enumerate([*D, 1]):
+            if v < STILL and a is None: a = i
+            if v >= STILL and a is not None: still += [(a - 1, i - 1)] * (i - a > 4); a = None
+        fast = [i for i in range(2, len(D) - 2) if D[i] > 6]; fine = g.evaluate("is=>is.map(i=>{const o=[];let b;for(let k=-5;k<4;k++){const a=small(i/10+k/30);if(b)o.push(apart(a,b));b=a}return o})", fast); cut = [i for i, f in zip(fast, fine) if any(f[m] > 9 and f[m] > 3 * max(f[m - 2:m] + f[m + 1:m + 3]) for m in range(2, 6))]
+        other = g.evaluate("()=>kept.reverse().map(([t,a])=>[t,apart(a,small(t))]).filter(x=>x[1]>.4)")
+        print("stands still:", ", ".join(f"{a / 10:.1f}-{b / 10:.1f}s ({near(a / 10)})" for a, b in still) or "never", "| jumps:", ", ".join(f"{i / 10:.1f}s ({near(i / 10)})" for i in cut) or "none", "| different when drawn in another order:", ", ".join(f"{t:.1f}s ({near(t)}) by {d:.1f}" for t, d in other) or "nothing")
+        for t, n, _ in S:
             if not runs or runs[-1][2] != n: runs.append([t, t, n])
             runs[-1][1] = t
-        print("  ".join(f"{a:.1f}{f'-{b:.1f}' if b > a else ''}:{n or '.'}" for a, b, n in runs)); f2 = HERE / sys.argv[1] / "says.json"; says = json.loads(f2.read_text(encoding="utf-8")) if f2.exists() else {}; cs = g.evaluate("LESSON.cues")
+        print("  ".join(f"{a:.1f}{f'-{b:.1f}' if b > a else ''}:{n or '.'}" for a, b, n in runs)); f2 = HERE / sys.argv[1] / "says.json"; says = json.loads(f2.read_text(encoding="utf-8")) if f2.exists() else {}
         wrong = [f"{c}: voice {n}, picture {S[min(len(S) - 1, round((cs[c] + .4) * 10))][1] or 'nothing'}" for c, n in says.items() if not any(str(n) in x[1].split("|") for x in S[round(cs[c] * 10) + 1:round(cs[c] * 10) + 7])]; print(f"{len(says) - len(wrong)} of {len(says)} spoken numbers match the picture", *wrong, sep="\n"); sys.exitcode = bool(wrong)
     session(f); sys.exit(sys.exitcode)
 elif mode == "sheet":
