@@ -13,6 +13,9 @@ with sync_playwright() as p:
         t = lambda i: g.inner_text("#" + i)
         assert g.evaluate("document.documentElement.scrollWidth") <= w, "page is too wide"
         g.screenshot(path=out / f"{name}-top.png")
+        g.evaluate("vid.muted=true; vid.play()"); g.wait_for_timeout(2500)
+        v = g.evaluate("({t:vid.currentTime,d:vid.duration,w:vid.videoWidth,h:vid.videoHeight})"); assert v["t"] > 1 and v["d"] > 100 and v["h"] == 1280, v
+        g.evaluate("vid.pause()"); assert "watched: 0%" not in t("msg"), t("msg")
         assert "+226" in t("net"), t("net")
         g.locator("#size").fill("11"); assert "+226" in t("net") and g.locator("#goals .done").count() == 1
         g.locator("#size").fill("8")
@@ -46,9 +49,9 @@ with sync_playwright() as p:
         g.locator("#solve").screenshot(path=out / f"{name}-solve.png"); g.locator("#check").screenshot(path=out / f"{name}-check.png")
         g.click("#again")
         for qid, _ in ids: g.click(f"#q-{qid} [data-o='0']")
-        g.check("#vThis"); assert t("score").startswith("6 of 6"), t("score"); assert "6/6" in t("msg") and "a page like this" in t("msg")
+        g.check("#vThis"); assert t("score").startswith("6 of 6"), t("score"); assert "6/6" in t("msg") and "a page to drag" in t("msg")
         g.reload(); assert t("score").startswith("6 of 6") and g.is_checked("#vThis"), "answers lost on reload"
         assert "6%2F6" in g.get_attribute("#wa", "href")
-        g.locator("#why").screenshot(path=out / f"{name}-why.png"); g.locator("#result").screenshot(path=out / f"{name}-end.png")
+        g.locator("#tiltbox").screenshot(path=out / f"{name}-why.png"); g.locator("#result").screenshot(path=out / f"{name}-end.png")
         assert not errs, errs; print(name, "ok"); c.close()
     b.close()

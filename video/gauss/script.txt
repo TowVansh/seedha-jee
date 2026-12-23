@@ -1,0 +1,38 @@
+This is a [charge]charge.
+It [push]pushes outwards, in [every]every direction.
+Put a tiny charge [here]here, and it gets [shove]shoved away.
+[near]Close by, the push is strong. [far]Far away, it is weak.
+We draw that push as [arrows]arrows, and call it the electric [field]field.
+[zoom]Go far from the charge, and the arrows look [par]parallel.
+Now hold up a [window]window. [count]Count the arrows going through. [nine]Nine.
+[tilt]Tilt the window, and only [three]three get through.
+Turn it [edge]edge on, and [none]none do.
+[back]Turn it back, make it [big]bigger, and you catch [tf]twenty five.
+How much field [pass]passes through. That is [flux]flux.
+Now [bend]bend the window into a closed [ball]ball, and [trap]trap a charge inside.
+Every arrow that starts inside [out]has to come out. [cnt]Thirty two of them.
+[blow]Blow the ball up, twice as wide. [s1]Still thirty two.
+Why? Take one thin [slice]slice.
+[t1]Here, four arrows go through one tile.
+[t2]Twice as far, that tile has become [t4]four tiles, so each one gets a [single]single arrow.
+The field is four times [weak]weaker. The area is four times [bigA]bigger. They [cancel]cancel.
+So [squash]squash the ball into a potato. [s2]Still thirty two.
+[wander]Move the charge around inside. [s3]Still thirty two.
+Now [drag]drag the charge outside.
+This arrow goes [in]in here, and comes [ex]out there.
+In is [m1]minus one. Out is [p1]plus one. Together, [zero]zero.
+It is the same for [all]every arrow that hits the ball. So an outside charge adds [noth]nothing.
+But [look]look at the surface. There are still arrows here. So zero [zf]flux does not mean zero [zE]field.
+[ret]Bring the charge back in, and add a [sec]second one. Now [sf]sixty four.
+Make one of them [minus]minus, and its arrows point [inw]inwards. Thirty two out, thirty two in. [net0]Zero.
+So flux cares about one thing. The total charge [inside]inside.
+[phi]Flux equals the [qin]charge inside, [div]divided by [eps]epsilon nought, which is just a fixed [num]number.
+That is [gauss]Gauss's Law.
+Now a J E E style [quiz]question. A charge sits on the [corner]corner of a cube. How much flux goes [through]through the cube?
+[stack]Stack more cubes around it.
+[two]Two.
+[four]Four.
+[eight]Eight.
+Now the charge is at the [centre]centre of one big cube, so [allout]all of its flux comes out.
+[share]Split that between eight equal cubes, and ours gets [eighth]one eighth.
+Your turn. [slide]Slide the charge to the middle of a [face]face. How much flux goes through [now]now?

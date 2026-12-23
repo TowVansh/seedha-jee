@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00.350 --> 00:01.383
+This is a charge.
+
+00:01.603 --> 00:03.899
+It pushes outwards, in every direction.
+
+00:04.119 --> 00:06.781
+Put a tiny charge here, and it gets shoved away.
+
+00:07.001 --> 00:09.965
+Close by, the push is strong. Far away, it is weak.
+
+00:10.185 --> 00:13.455
+We draw that push as arrows, and call it the electric field.
+
+00:13.675 --> 00:16.575
+Go far from the charge, and the arrows look parallel.
+
+00:16.795 --> 00:20.255
+Now hold up a window. Count the arrows going through. Nine.
+
+00:20.475 --> 00:22.719
+Tilt the window, and only three get through.
+
+00:22.939 --> 00:24.593
+Turn it edge on, and none do.
+
+00:24.813 --> 00:27.627
+Turn it back, make it bigger, and you catch twenty five.
+
+00:27.847 --> 00:30.280
+How much field passes through. That is flux.
+
+00:30.500 --> 00:34.378
+Now bend the window into a closed ball, and trap a charge inside.
+
+00:34.598 --> 00:38.407
+Every arrow that starts inside has to come out. Thirty two of them.
+
+00:38.627 --> 00:41.506
+Blow the ball up, twice as wide. Still thirty two.
+
+00:41.726 --> 00:43.396
+Why? Take one thin slice.
+
+00:43.616 --> 00:45.711
+Here, four arrows go through one tile.
+
+00:45.931 --> 00:50.770
+Twice as far, that tile has become four tiles, so each one gets a single arrow.
+
+00:50.990 --> 00:55.713
+The field is four times weaker. The area is four times bigger. They cancel.
+
+00:55.933 --> 00:59.080
+So squash the ball into a potato. Still thirty two.
+
+00:59.300 --> 01:02.081
+Move the charge around inside. Still thirty two.
+
+01:02.301 --> 01:03.955
+Now drag the charge outside.
+
+01:04.175 --> 01:06.556
+This arrow goes in here, and comes out there.
+
+01:06.776 --> 01:10.173
+In is minus one. Out is plus one. Together, zero.
+
+01:10.393 --> 01:15.336
+It is the same for every arrow that hits the ball. So an outside charge adds nothing.
+
+01:15.556 --> 01:20.955
+But look at the surface. There are still arrows here. So zero flux does not mean zero field.
+
+01:21.175 --> 01:24.840
+Bring the charge back in, and add a second one. Now sixty four.
+
+01:25.060 --> 01:30.626
+Make one of them minus, and its arrows point inwards. Thirty two out, thirty two in. Zero.
+
+01:30.846 --> 01:34.171
+So flux cares about one thing. The total charge inside.
+
+01:34.391 --> 01:40.041
+Flux equals the charge inside, divided by epsilon nought, which is just a fixed number.
+
+01:40.261 --> 01:41.433
+That is Gauss's Law.
+
+01:41.653 --> 01:48.301
+Now a JEE style question. A charge sits on the corner of a cube. How much flux goes through the cube?
+
+01:48.521 --> 01:49.998
+Stack more cubes around it.
+
+01:50.218 --> 01:50.757
+Two.
+
+01:50.977 --> 01:51.535
+Four.
+
+01:51.755 --> 01:52.293
+Eight.
+
+01:52.513 --> 01:57.067
+Now the charge is at the centre of one big cube, so all of its flux comes out.
+
+01:57.287 --> 02:00.805
+Split that between eight equal cubes, and ours gets one eighth.
+
+02:01.025 --> 02:05.708
+Your turn. Slide the charge to the middle of a face. How much flux goes through now?

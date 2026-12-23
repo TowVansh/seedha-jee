@@ -6,7 +6,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,"Segoe 
 .hero,.end{background:var(--sun)}.law{background:var(--soft)}
 h1,h2,.big,.brand{font-family:Anybody,"Arial Black",sans-serif;font-weight:800;font-stretch:110%;line-height:1.08;text-wrap:balance}
 h1{font-size:clamp(33px,4.6vw,52px);margin:.35em 0 .4em}h2{font-size:clamp(25px,3vw,36px);margin:0 0 .5em}h3{font-size:20px;margin:28px 0 8px}
-#more{margin-top:52px}p{margin:0 0 14px;max-width:66ch}.brand{font-size:18px;margin:0}
+#more,#more2{margin-top:52px}video{display:block;width:100%;max-width:min(400px,46vh);max-width:min(400px,calc((100svh - 40px)*.5625));height:auto;aspect-ratio:9/16;margin:auto;border-radius:10px;background:#14130f}.three{display:grid;gap:8px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}p{margin:0 0 14px;max-width:66ch}.brand{font-size:18px;margin:0}
 .big{font-size:clamp(25px,3vw,34px);margin:14px 0 8px;font-variant-numeric:tabular-nums}
 .two{display:grid;gap:28px clamp(24px,4vw,56px);align-items:center}
 .top{align-items:start}
@@ -31,3 +31,4 @@ dl{margin:0}dt{margin-top:12px}dd{margin:0;font-size:22px;font-weight:700}
 .fb{margin:10px 0 0;font-weight:400}.fb b{color:var(--out)}.fb.ok b{color:var(--good)}
 fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;padding:0}fieldset label{min-height:44px;display:flex;align-items:center;gap:10px}input[type=radio]{width:22px;height:22px;accent-color:var(--out)}
 #msg{padding:12px 14px;background:var(--bg);border-radius:6px}footer p{font-size:15px;margin:0}
+@media(max-width:799px){.hero{padding-top:18px}.hero .two{gap:10px}.hero .row{display:none}}
