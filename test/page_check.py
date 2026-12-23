@@ -48,6 +48,10 @@ def potential(c, g, w, name, t):
     tap(1); assert t("net") == "Potential = 0" and "right" in t("far") and done() == 2, (t("net"), t("far")); g.locator("#lab").screenshot(path=out / f"potential-{name}-steep.png"); tap(0); assert "−" in t("net") and "flat" in t("far") and done() == 3, (t("net"), t("far"))
     if swipe: dragged(c, g, w, name)[1]((400, 300))
     g.click("#reset"); g.locator("#hT").focus(); [g.keyboard.press("ArrowRight") for _ in range(16)]; assert "flat" in t("far"), "keyboard could not walk there"; g.locator("#stage [data-i='0']").focus(); g.keyboard.press("Enter"); assert t("net") == "Potential = 0"
+def capacitor(c, g, w, name, t):
+    done = lambda: g.locator("#goals .done").count(); assert t("net") == "12 V × 2 µF = 24 µC" and done() == 0, t("net"); g.click("#glass"); assert t("net") == "12 V × 6 µF = 72 µC" and done() == 1, t("net"); g.locator("#lab").screenshot(path=out / f"capacitor-{name}-on.png")
+    g.click("#reset"); g.click("#battery"); g.click("#glass"); assert t("net") == "4 V × 6 µF = 24 µC" and done() == 2, t("net"); g.locator("#lab").screenshot(path=out / f"capacitor-{name}-off.png"); g.click("#glass"); g.locator("#gap").fill("2"); assert t("net") == "24 V × 1 µF = 24 µC" and done() == 3, t("net")
+    g.click("#battery"); assert t("net") == "12 V × 1 µF = 12 µC", t("net")
 def lesson(c, g, w, name, page, errs):
     g.goto(f"{url}{page}.html"); g.wait_for_timeout(500); t = lambda i: g.inner_text("#" + i)
     assert g.evaluate("document.documentElement.scrollWidth") <= w, "page is too wide"; g.screenshot(path=out / f"{page}-{name}-top.png")

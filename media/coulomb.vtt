@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00.278 --> 00:04.773
+Two charges. This one is four times bigger. So which one gets pushed harder?
+
+00:05.032 --> 00:07.695
+Neither one. Both pushes are equal. Why?
+
+00:07.955 --> 00:11.544
+Look inside the big one. It is four small charges, stuck together.
+
+00:11.803 --> 00:15.707
+Each one pushes the single charge. One, two, three, four.
+
+00:15.967 --> 00:20.782
+And the single charge pushes each of them back. One, two, three, four.
+
+00:21.042 --> 00:24.120
+Four pushes this way, four pushes that way. The same.
+
+00:24.380 --> 00:29.909
+Now make the single one a pair. Every charge pushes every other one, so count the lines. Eight.
+
+00:30.569 --> 00:33.415
+Two times four is eight. So the charges multiply.
+
+00:33.974 --> 00:38.135
+Now pull them apart. Twice as far, and the push drops to one quarter.
+
+00:38.394 --> 00:40.559
+Three times as far, just one ninth.
+
+00:41.119 --> 00:43.901
+Why so fast? Because the arrows spread out.
+
+00:44.160 --> 00:47.143
+One step away, thirty six arrows hit one tile.
+
+00:47.402 --> 00:51.508
+Two steps away, the same arrows cover four tiles. Only nine each.
+
+00:51.768 --> 00:54.870
+Three steps away, nine tiles. Only four each.
+
+00:55.129 --> 00:57.360
+So we divide by the distance, squared.
+
+00:58.120 --> 01:04.179
+Put it all together. The force is q one times q two, over r squared, times a constant, k.
+
+01:04.438 --> 01:05.670
+That is Coulomb's Law.
+
+01:06.429 --> 01:09.808
+And k is huge. A nine, with nine zeros after it.
+
+01:10.068 --> 01:15.052
+Two charges of one coulomb, one kilometre apart, push with the weight of a small car.
+
+01:15.611 --> 01:20.307
+Same signs push apart. Opposite signs pull together. The size stays the same.
+
+01:20.566 --> 01:25.258
+Now add a third charge. The first push does not change. You just add the new arrow.
+
+01:26.417 --> 01:31.970
+Now the exam. A charge q here, and four q there. Where will a third charge feel nothing?
+
+01:32.230 --> 01:36.786
+In the middle? No, the big one wins. So move closer to the small one.
+
+01:37.045 --> 01:41.281
+Four times the charge needs twice the distance. So cut the line into three.
+
+01:41.540 --> 01:45.510
+One part here, two parts there. The pushes balance. Zero.
+
+01:46.370 --> 01:50.360
+Your turn. Make the big one minus. Now where does it feel nothing?
+
+01:53.397 --> 01:56.771
+In between, both arrows point the same way. So never there.
+
+01:57.331 --> 02:03.527
+Go outside, on the small one's side. One step from the small one, two steps from the big one. Zero.
+
+02:04.286 --> 02:11.217
+That is the trick. Take the square root. Four times the charge, twice as far. Nine times, three times as far.
+
+02:11.476 --> 02:16.365
+Same signs, look between. Opposite signs, look outside, next to the small one.

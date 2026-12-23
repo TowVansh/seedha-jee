@@ -1,0 +1,22 @@
+Slide a [glass]plastic slab between two charged [plts]plates. Does the voltage [chg]change? That depends on one [wire]wire.
+Take two metal [two]plates, with a [gap]gap between them. A [bat]battery takes charge off one, and [pile]piles it on the other. That is a [cap]capacitor.
+Now think of a water [tank]tank. The [lvl]height of the water is the [volt]voltage. The [wat]water itself is the [chq]charge. And how [wide]wide the tank is, that is the [cpc]capacitance.
+So the charge is [cv]C times V.
+(+0.4)
+Filling it costs [eng]energy. The first drop is not [fst]lifted at all. The [lst]last one goes all the way [atop]up. On [avg]average, half the height. So the energy is [hqv]half Q V.
+(+0.4)
+Want a [wid]wider tank? Take [bigp]bigger plates. Or bring them [clos]closer. That is [aod]area over distance.
+(+0.4)
+Now slide the [slab]plastic in. It is a [die]dielectric. The charges inside it [shift]shift, and [can]cancel part of the field. The tank gets [k3]three times as wide.
+If the battery is [on]connected, it [hold]holds the height. So more charge [flow]flows in. [q3]Three times the charge.
+If the battery is [off]gone, nothing can flow [inn]in. The same water, in a [wdr]wider tank. So the voltage [drop]drops to one [thrd]third.
+(+0.5)
+Now the [exam]exam. The battery is [gone]gone. Pull the plates [twc]twice as far apart. What happens to the [vq]voltage?
+The tank gets [hlfw]half as wide. It is the same [sam]water, so it stands [dblh]twice as high. Twice the voltage.
+And [u2]twice the energy, because you had to [pull]pull.
+(+0.5)
+Your [turn]turn. Put the battery [bck]back. Pull the plates [twc2]twice as far apart again. What happens to the [cq]charge?
+(3 think)
+The battery [hld2]holds the height. The tank is [hlf2]half as wide. So there is [hlfq]half the charge.
+(+0.5)
+That is the [trk]trick. Battery [von]on, the voltage stays. Battery [qon]off, the charge stays.

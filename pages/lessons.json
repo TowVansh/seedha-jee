@@ -58,5 +58,19 @@
   "right": 2,
   "scripts": [],
   "about": "A short 3D video lesson on electric potential for JEE, with practice below. Potential is shown as the height of a landscape with hills and holes. Students watch, flip two charges and walk a small one along the ground to compare height and slope, and answer questions that explain each mistake. Bold yellow page with red and blue charges."
+ },
+ {
+  "id": "capacitor",
+  "title": "Capacitors",
+  "question": "What happens to the charge?",
+  "choices": [
+   "Half",
+   "The same",
+   "Twice",
+   "Four times"
+  ],
+  "right": 0,
+  "scripts": [],
+  "about": "A short 3D video lesson on capacitors for JEE, with practice below. A capacitor is shown as a water tank: height is voltage, width is capacitance, water is charge. Students watch, slide a slab in, pull the plates apart with the battery on or off, and answer questions that explain each mistake. Bold yellow page with red and blue plates."
  }
 ]
