@@ -42,16 +42,16 @@ document.addEventListener('click', e => {
 
 // ---- result ----
 function showResult() {
-  const min = Math.max(1, Math.round(S.secs / 60)), v = { this: 'a page to drag', video: 'a video like this', lecture: 'a full lecture' }[S.vote];
+  const min = Math.max(1, Math.round(S.secs / 60));
   $('score').textContent = `${first(core)} of ${core.length} right first try`;
   $('scoreNote').textContent = tried(core) < core.length ? `${core.length - tried(core)} still to answer above.` : `Extra practice: ${first(Q.extra)} right of ${tried(Q.extra)} tried.`;
-  const m = `${L.title}. Video watched: ${Math.round((S.seen || 0) * 100)}%${S.at && S.seen < .97 ? `, stopped at ${clock(S.at)}` : ''}, its question: ${S.turn || 'not reached'}. Questions: ${first(core)}/${core.length} first try, answered ${tried(core)}/${core.length}. Extra: ${first(Q.extra)}/${tried(Q.extra)}. Time: ${min} min. Days opened: ${S.days.length}. Next topic: ${v || 'no choice yet'}.`;
+  const m = `${L.title}. Video watched: ${Math.round((S.seen || 0) * 100)}%${S.at && S.seen < .97 ? `, got to ${clock(S.at)}` : ''}, its question: ${S.turn || 'not reached'}. Questions: ${first(core)}/${core.length} first try, answered ${tried(core)}/${core.length}. Extra: ${first(Q.extra)}/${tried(Q.extra)}. Time: ${min} min. Days opened: ${S.days.length}. Next topic: ${S.vote || 'no choice yet'}.`;
   if ($('msg').textContent !== m) { $('msg').textContent = m; $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(m); }
 }
 document.querySelectorAll('[name=vote]').forEach(r => { r.checked = r.value === S.vote; r.onchange = () => { S.vote = r.value; save(); showResult(); }; });
 // share of the video really played, not skipped over
 const vid = $('vid'), play = () => vid.play().catch(() => {});
-vid.addEventListener('timeupdate', () => { let s = 0; for (let i = 0; i < vid.played.length; i++) s += vid.played.end(i) - vid.played.start(i); const k = vid.duration ? Math.min(1, s / vid.duration) : 0; last = Date.now(); S.at = Math.floor(vid.currentTime); if (k > (S.seen || 0) + .01 || (k > .985 && S.seen !== 1)) { S.seen = k > .985 ? 1 : k; save(); showResult(); } });
+vid.addEventListener('timeupdate', () => { let s = 0; for (let i = 0; i < vid.played.length; i++) s += vid.played.end(i) - vid.played.start(i); const k = vid.duration ? Math.min(1, s / vid.duration) : 0; last = Date.now(); S.at = Math.max(S.at || 0, Math.floor(vid.currentTime)); if (k > (S.seen || 0) + .01 || (k > .985 && S.seen !== 1)) { S.seen = k > .985 ? 1 : k; save(); showResult(); } });
 // the video stops at its own question and waits for a tap, then shows the answer; in full screen it only counts down
 const ask = $('ask'), asks = +vid.dataset.ask, goes = +vid.dataset.go; let was = 0;
 vid.addEventListener('timeupdate', () => { const now = vid.currentTime; if (asks && was < asks && now >= asks && now < asks + 2.5 && !document.fullscreenElement && !vid.webkitDisplayingFullscreen) { vid.pause(); ask.hidden = false; ask.scrollIntoView({ block: 'nearest' }); } was = now; });
