@@ -2,11 +2,17 @@
 Usage: cloud.py send NAME JOB.json [cpu]    start a run (needs a Kaggle key; the branch it names must be pushed)
        cloud.py wait NAME [STATE] [MINUTES] until it is RUNNING, or finished
        cloud.py get NAME DIR                bring the results back"""
-import json, os, subprocess, sys, tempfile, time
+import functools, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; HIDE = {"creationflags": 0x08000000} if os.name == "nt" else {}; K = [sys.executable, "-m", "kaggle", "-W"]
 def kag(*a): r = subprocess.run(K + list(a), capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONUTF8": "1"}, **HIDE); return r.returncode, (r.stdout + r.stderr).strip()
-def user(): return os.environ.get("KAGGLE_USERNAME") or next(l.split(":", 1)[1].strip() for l in kag("config", "view")[1].splitlines() if "username" in l)
+@functools.cache
+def user():
+    for _ in range(8):  # the connection may drop for a moment
+        m = os.environ.get("KAGGLE_USERNAME") or next(iter(re.findall(r"username: *([\w-]+)", kag("config", "view")[1])), None)
+        if m: return m
+        time.sleep(15)
+    sys.exit("Kaggle does not answer")
 def state(name): s = kag("kernels", "status", f"{user()}/{name}")[1]; return next((x for x in ("QUEUED", "RUNNING", "COMPLETE", "ERROR", "CANCEL") if x in s.upper()), s[-200:])
 if __name__ == "__main__":
     do, name = sys.argv[1:3]
