@@ -95,7 +95,7 @@ function windowAndBall() {
 // ---- 5. why: one slice, twice as far ----
 function slice() {
   const d1 = .95, d2 = 1.9, g = .4, far = p('twice', .8, -.1), at = (d, y, z) => [d, y * d, z * d], Q = [[-1, -1], [-1, 1], [1, 1], [1, -1]].map(([a, b]) => [a * g / 2, b * g / 2]), one = p('q4', .35, -.1) * (1 - p('cancel', .3));
-  K.look(mix(yawBall(C('cut')), .95, p('cut', 1, -.02)) + .03 * Math.sin(t * .7), .24, D(kf(2.95, ['cut', 1.35, .9, -.02], ['twice', 1.72, .8])), [kf(0, ['cut', .62, .9, -.02], ['twice', 1.08, .8]), 0, 0]); q1.set(O, .2 * throb()); rays(O, 3, null, { k: 1 - p('cut', .4, -.02) });
+  K.look(mix(yawBall(C('cut')), .95, p('cut', 1, -.02)) + .03 * Math.sin(t * .7) * p('cut', 1), mix(.2, .24, p('cut', 1)), D(kf(2.3, ['cut', 1.35, .9, -.02], ['twice', 1.72, .8])), [kf(0, ['cut', .62, .9, -.02], ['twice', 1.08, .8]), 0, 0]); q1.set(O, .2 * throb()); rays(O, mix(2.55, 3, p('cut', .4, -.02)), null, { k: 1 - p('cut', .4, -.02) });
   skin.set(sheet({ c: O, R: kf(1.9, ['cut', d1, .5, -.02]) }), kf(1, ['slice', .55, .5]), 0, { line: .8 }); skin2.set(sheet({ c: O, R: d2 }), .6 * far, 0, { line: .7 });
   const K4 = [[-g, -g], [-g, g], [g, g], [g, -g]], cut = 4 * p('cut', .5, .12); K4.forEach(([y, z], i) => { const a = at(d1, y, z), b = at(d1, ...K4[(i + 1) % 4]), u = cl(cut - i); if (u > 0) seg(a, lerp(a, b, u), .02, '#ffffff'); if (cut > i) seg(O, at(mix(d1, d2, far), y, z), .009, COL.sun); });
   panels[0].set(at(d1, 0, 0), [.02, 2 * g * d1, 2 * g * d1], p('slice', .3, -.1) * mix(1, .7, far), beat('slice', .5) + beat('tile', .6) + beat('x4', .4)); const tiles = Q.filter((_, i) => t > C('four') - .15 + i * .1).length;
