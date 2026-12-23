@@ -1,4 +1,4 @@
-"""script.txt -> voice.wav + cues.js. Each [cue] is timed from the spoken word after it. Needs qwen_tts and faster_whisper.
+"""script.txt -> voice.wav + cues.js. Each [cue] is timed from the spoken word after it. A line like (3 think) is 3 seconds of silence with its own cue. Needs qwen_tts and faster_whisper.
 Every line is spoken several times. Of the takes that speech-to-text hears word for word at a sensible pace, the most natural sounding one is kept (rate.py). Takes are cached in BUILD_DIR/takes.
 Four takes of every line, then more takes of the lines that were not clear. SEEDHA_GPUS=2 shares the speaking between two graphics cards.
 Usage: voice.py LESSON_DIR BUILD_DIR VOICE_DIR [extra takes]      VOICE_DIR holds ref.wav and voice.json (see design_voice.py)"""
@@ -8,11 +8,11 @@ import numpy as np, soundfile as sf
 lesson, build, vdir = map(Path, sys.argv[1:4]); EXTRA = int(sys.argv[4]) if len(sys.argv) > 4 else 4; RATE = 24000; PAUSE = .28
 HIDE = {"creationflags": 0x08000000} if os.name == "nt" else {}
 ref = json.loads((vdir / "voice.json").read_text(encoding="utf-8")); (build / "takes").mkdir(parents=True, exist_ok=True)
-NUM = {"16": "sixteen", "60": "sixty", "36": "thirty six", "32": "thirty two", "64": "sixty four", "9": "nine", "4": "four", "3": "three", "2": "two", "8": "eight", "1": "one", "0": "zero", "+1": "plus one", "-1": "minus one", "1/8": "one eighth", "8th": "eighth", "1/2": "one half",
+NUM = {"16": "sixteen", "60": "sixty", "36": "thirty six", "32": "thirty two", "64": "sixty four", "9": "nine", "4": "four", "3": "three", "2": "two", "8": "eight", "1": "one", "0": "zero", "+1": "plus one", "-1": "minus one", "1/8": "one eighth", "8th": "eighth", "1/2": "one half", "1/4": "one quarter", "4th": "quarter", "fourth": "quarter",
        "cosine": "cos", "cause": "cos", "coz": "cos", "cosy": "cos", "kos": "cos", "koss": "cos", "costs": "cos", "naught": "nought", "not": "nought", "knot": "nought", "to": "two", "too": "two", "for": "four", "ate": "eight", "center": "centre", "gauss'": "gauss's", "gauss": "gauss's", "gausses": "gauss's", "goss's": "gauss's"}
 def norm(w):
     w = re.sub(r"[^a-z0-9/+\-']", "", w.lower().replace("’", "'").replace("%", "")).strip("-"); return NUM.get(w, w).replace("-", " ").split()
-raws = [l for l in (lesson / "script.txt").read_text(encoding="utf-8").splitlines() if l.strip()]; plain = lambda raw: re.sub(r"\[\w+\]", "", raw)
+script = [l for l in (lesson / "script.txt").read_text(encoding="utf-8").splitlines() if l.strip()]; rest = lambda l: re.fullmatch(r"\(([\d.]+) (\w+)\)", l.strip()); raws = [l for l in script if not rest(l)]; plain = lambda raw: re.sub(r"\[\w+\]", "", raw)
 def path(text, take): return build / "takes" / (hashlib.sha256(f"{ref}|{text}|{take}".encode()).hexdigest()[:20] + ".wav")
 def speak(jobs):
     jobs = [j for j in jobs if not Path(j["out"]).exists()]
@@ -51,7 +51,8 @@ got = {r: [hear(r, k) for k in range(4)] for r in raws}; weak = [r for r in raws
 if weak and EXTRA:
     record(weak, range(4, 4 + EXTRA)); mos.update(rate(weak, range(4, 4 + EXTRA)))
     for r in weak: got[r] += [hear(r, k) for k in range(4, 4 + EXTRA)]
-for raw in raws:
+for raw in script:
+    if rest(raw): cues[rest(raw)[2]] = round(t, 3); s = float(rest(raw)[1]); audio.append(np.zeros(int(s * RATE), np.float32)); t += int(s * RATE) / RATE; continue
     top = max(x["score"] for x in got[raw]); b = max((x for x in got[raw] if x["score"] >= top - .005), key=lambda x: x["mos"] - .5 * abs(x["pace"] - 3)); a, toks, at = b["a"], b["toks"], b["at"]; print(f"{b['clarity']:.2f} {b['pace']:.1f}w/s natural {b['mos']:.2f} (others {' '.join(f"{x['mos']:.1f}" for x in got[raw] if x is not b)}) {plain(raw)}", flush=True)
     if len(at) < len(toks): bad.append(f"{plain(raw)!r} heard {' '.join(x for x, _ in b['heard'])!r}")
     if len(toks) > 2 and len(at) < .55 * len(toks): sys.exit("cannot align: " + bad[-1])

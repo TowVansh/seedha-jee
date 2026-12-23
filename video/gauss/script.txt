@@ -36,3 +36,7 @@ One cube only [cov]covers a [bit]part. So [stack]stack more.
 Now the charge is [trapd]trapped in the [mid]middle, and [all2]all of its flux [co2]comes out.
 [split]Eight equal [cubes]cubes, so yours gets [eighth]one eighth.
 Your [turn]turn. [slide]Slide the charge to the [mdf]middle of a [fac]face. How [much]much flux goes through [now]now?
+(3 think)
+[one2]One more cube [blw]below, and the charge is [trp]trapped again. Two [eq2]equal cubes, so yours gets [hlf]one half.
+That is the [trk]trick. [tr3]Trap the charge, then [shr]share.
+[crn]Corner, one [e8]eighth. [edg]Edge, one [e4]quarter. [fce]Face, one [e2]half.

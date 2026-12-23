@@ -16,7 +16,8 @@
     <p>No reading. Press play.</p>
     <p class="row"><a class="btn" href="#solve">Skip to questions</a></p>
   </div>
-  <video id="vid" controls playsinline preload="metadata" poster="media/gauss.jpg" width="1080" height="1920"><source src="media/gauss.mp4" type="video/mp4"><track kind="captions" src="media/gauss.vtt" srclang="en" label="English"></video>
+  <div class="screen"><video id="vid" data-ask="0" controls playsinline preload="metadata" poster="media/gauss.jpg" width="720" height="1280"><source src="media/gauss.mp4" type="video/mp4"><track kind="captions" src="media/gauss.vtt" srclang="en" label="English"></video>
+    <div id="ask" hidden role="group" aria-label="How much flux goes through the cube now?"><button value="wrong">q / ε₀</button><button value="right">q / 2ε₀</button><button value="wrong">q / 6ε₀</button><button value="wrong">q / 8ε₀</button><button value="skipped">Show me</button></div></div>
 </div></header>
 
 <main>

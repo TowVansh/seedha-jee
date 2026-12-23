@@ -16,6 +16,9 @@ with sync_playwright() as p:
         g.evaluate("vid.muted=true; vid.play()"); g.wait_for_timeout(2500)
         v = g.evaluate("({t:vid.currentTime,d:vid.duration,w:vid.videoWidth,h:vid.videoHeight})"); assert v["t"] > 1 and v["d"] > 100 and v["h"] == 1280, v
         g.evaluate("vid.pause()"); assert "watched: 0%" not in t("msg"), t("msg")
+        g.evaluate("vid.currentTime=+vid.dataset.ask-1"); g.wait_for_timeout(500); g.evaluate("vid.play()"); g.wait_for_timeout(2600)  # the video stops at its question and goes on after a tap
+        assert g.evaluate("vid.paused && vid.currentTime-vid.dataset.ask<1") and g.is_visible("#ask"), "the video did not stop at its question"; g.screenshot(path=out / f"{name}-ask.png")
+        g.click("#ask [value=right]"); g.wait_for_timeout(1900); assert not g.is_visible("#ask") and g.evaluate("!vid.paused && vid.currentTime-vid.dataset.ask>2.8"), "no answer after the tap"; assert "its question: right" in t("msg"), t("msg"); g.evaluate("vid.pause()")
         assert "+226" in t("net"), t("net")
         g.locator("#size").fill("11"); assert "+226" in t("net") and g.locator("#goals .done").count() == 1
         g.locator("#size").fill("8")
