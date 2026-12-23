@@ -1,0 +1,25 @@
+// Dipole page: turn a dipole in a uniform field. Above: the two pushes. Below: its energy as a hill, with a ball at the angle you chose.
+{
+const { $, arrow, goals, dragging } = globalThis.Lesson, CX = 220, CY = 92, R = 56, MID = 256, PE = 40, RAD = Math.PI / 180;   // where the dipole sits and half its length; the hill: height of zero energy, and pE in drawing units; 1° = 1 unit
+const goal = goals([['most', 'Find the strongest twist.', 'Across the field, at 90°. There the two pushes are furthest apart.'], ['top', 'No twist, but the most energy.', 'Turned right round, 180°. The smallest nudge and it falls.'], ['half', 'Spend exactly ½ pE, starting from lined up.', '60°. The height is pE (1 − cos 60°).']]);
+let a = 30, spin = 0, run = 0;                                         // angle from the field in degrees, how fast it turns, the running swing
+const tidy = v => { const s = v < -.004 ? '−' : '', m = Math.abs(v); return m < .005 ? '0' : s + (Math.abs(m - 1) < .005 ? '' : Math.abs(m - .5) < .005 ? '½ ' : Math.abs(m - 2) < .005 ? '2' : m.toFixed(2) + ' ') + 'pE'; };
+$('stage').innerHTML = `<path d="${[20, 68, 116, 164].map(y => arrow(8, y, 432, y, 12)).join('')}" stroke="var(--faint)" stroke-width="2.5" fill="none"/><text x="12" y="14" style="font-size:15px">field E</text>
+  <path d="M40 ${MID + PE}${Array.from({ length: 73 }, (_, i) => `L${40 + i * 5} ${(MID + PE * Math.cos((i * 5 - 180) * RAD)).toFixed(1)}`).join('')}L400 330H40Z" fill="var(--in)" opacity=".28"/><path d="M${Array.from({ length: 73 }, (_, i) => `${40 + i * 5} ${(MID + PE * Math.cos((i * 5 - 180) * RAD)).toFixed(1)}`).join('L')}" stroke="var(--in)" stroke-width="4" fill="none"/>
+  <text x="${CX}" y="322" text-anchor="middle" style="font-size:15px">lined up</text><text x="34" y="322" text-anchor="middle" style="font-size:15px">−180°</text><text x="404" y="322" text-anchor="middle" style="font-size:15px">180°</text><path id="tall" stroke="var(--ink)" stroke-width="2" fill="none" stroke-dasharray="4 5"/><circle id="ball" r="10" fill="#ffd21f" stroke="var(--ink)" stroke-width="2.5"/>
+  <path id="rod" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/><path id="push" stroke="var(--amber)" stroke-width="6" fill="none"/><g id="hM"><circle r="17" fill="var(--in)"/><path d="M-8 0H8" stroke="var(--bg)" stroke-width="4"/></g>
+  <g class="drag" id="hT" tabindex="0" role="button" aria-label="The plus end of the dipole. Left and right arrow keys turn it."><circle class="halo" r="30" fill="transparent"/><circle r="17" fill="var(--out)"/><path d="M-8 0H8M0 -8V8" stroke="var(--bg)" stroke-width="4"/></g>`;
+const draw = () => {
+  const c = Math.cos(a * RAD), s = Math.sin(a * RAD), x = R * c, y = -R * s, h = MID + PE * c;
+  $('rod').setAttribute('d', `M${CX - x} ${CY - y}L${CX + x} ${CY + y}`); $('hT').setAttribute('transform', `translate(${(CX + x).toFixed(1)} ${(CY + y).toFixed(1)})`); $('hM').setAttribute('transform', `translate(${(CX - x).toFixed(1)} ${(CY - y).toFixed(1)})`);
+  $('push').setAttribute('d', arrow(CX + x + 20, CY + y, CX + x + 74, CY + y, 13) + arrow(CX - x - 20, CY - y, CX - x - 74, CY - y, 13)); $('ball').setAttribute('cx', CX + a); $('ball').setAttribute('cy', h - 11); $('tall').setAttribute('d', `M${CX} ${MID + PE}H${CX + a}V${h}`);
+  $('net').textContent = `Twist = ${tidy(Math.abs(s))}`; $('far').textContent = `Energy = ${tidy(-c)}`; $('cost').textContent = `Turned by ${Math.abs(Math.round(a))}°. Work to get here from lined up: ${tidy(1 - c)}.`;
+};
+const check = () => { const m = Math.abs(a); if (m === 90) goal('most'); if (m === 180) goal('top'); if (m === 60) goal('half'); };   // only where you stop, not on the way
+const halt = () => { cancelAnimationFrame(run); run = 0; spin = 0; }, turn = v => { halt(); a = Math.round(v / 15) * 15; if (a <= -180) a += 360; if (a > 180) a -= 360; draw(); };
+/** let go: it swings about the lined-up angle and settles there; from exactly 180° it stays */
+const swing = () => { halt(); if (Math.abs(a) === 180) { $('cost').textContent = 'It stays, because there is no twist. Turn it a little and let go again.'; return; } if (matchMedia('(prefers-reduced-motion:reduce)').matches) { a = 0; draw(); return; } let was = performance.now(); const step = now => { const dt = Math.min(.04, (now - was) / 1000); was = now; for (let i = 0; i < 4; i++) { spin += (-14 * Math.sin(a * RAD) - 1.1 * spin) * dt / 4; a += spin / RAD * dt / 4; } if (Math.abs(a) < .6 && Math.abs(spin) < .05) { halt(); a = 0; } else run = requestAnimationFrame(step); draw(); }; run = requestAnimationFrame(step); };
+dragging($('stage'), (h, x, y) => { if (Math.hypot(x - CX, y - CY) > 12) turn(Math.atan2(CY - y, x - CX) / RAD); }, check);
+$('stage').addEventListener('keydown', e => { const d = { ArrowLeft: 15, ArrowUp: 15, ArrowRight: -15, ArrowDown: -15 }[e.key]; if (d && e.target.closest('.drag')) { e.preventDefault(); turn(Math.round(a / 15) * 15 + d); check(); } });
+$('go').onclick = swing; draw(); globalThis.Turn = { tidy, angle: () => a };
+}

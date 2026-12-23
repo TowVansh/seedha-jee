@@ -62,12 +62,12 @@ $('copy').onclick = async () => {
 $('again').onclick = () => { S.picks = {}; save(); drawQs(); $('check').scrollIntoView(); };
 
 
-// ---- drag what is marked .drag in a picture 440 units wide; a finger anywhere else still scrolls the page ----
-const dragging = (stage, moved) => {
+// ---- drag what is marked .drag in a picture 440 units wide; a finger anywhere else still scrolls the page; placed runs when it is let go ----
+const dragging = (stage, moved, placed = () => {}) => {
   let grab = null; stage.addEventListener('touchstart', e => { if (e.target.closest('.drag')) e.preventDefault(); }, { passive: false });
   stage.addEventListener('pointerdown', e => { const h = e.target.closest('.drag'); if (!h) return; grab = h; stage.setPointerCapture(e.pointerId); });
   stage.addEventListener('pointermove', e => { if (!grab) return; const b = stage.getBoundingClientRect(), k = 440 / b.width; moved(grab, (e.clientX - b.left) * k, (e.clientY - b.top) * k); });
-  for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { grab = null; });
+  for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { if (!grab) return; grab = null; placed(); });
 };
 // ---- things to make happen in a lab: [key, what to do, what it shows] ----
 const goals = list => { const show = () => { $('goals').innerHTML = list.map(([k, a, b]) => `<li class="${S.goals[k] ? 'done' : ''}">${a}${S.goals[k] ? `<b><span>${b}</span></b>` : ''}</li>`).join(''); }; show(); return k => { if (!S.goals[k]) { S.goals[k] = 1; save(); show(); } }; };

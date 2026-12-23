@@ -1,0 +1,26 @@
+<section class="band" id="lab"><div class="wrap">
+  <h2>Now you join them</h2>
+  <div class="two wide">
+    <figure><svg id="stage" viewBox="0 0 440 330" role="img" aria-label="Two capacitors as water tanks on the left, and on the right the one tank that acts the same"></svg>
+    <figcaption>Height is voltage, width is capacitance, water is charge. The battery gives 12 V.</figcaption></figure>
+    <div>
+      <div class="row" id="kinds" role="group" aria-label="How they are joined"><button data-k="par">Side by side</button><button data-k="ser">One after the other</button></div>
+      <p class="big" id="net" aria-live="polite"></p>
+      <p id="far"></p>
+      <label for="a">First: <b id="aOut"></b></label><input type="range" id="a" min="1" max="6" step="1" value="2">
+      <label for="b">Second: <b id="bOut"></b></label><input type="range" id="b" min="1" max="6" step="1" value="5">
+    </div>
+  </div>
+  <h3>Three things to make happen</h3>
+  <ul id="goals"></ul>
+</div></section>
+
+<section class="band" id="check"><div class="wrap">
+  <h2>Check yourself</h2>
+  <div class="two top" id="quiz"></div>
+  <h2 id="more">More practice</h2>
+  <div class="two top" id="extra"></div>
+
+  <h2 id="more2">The three things to remember</h2>
+  <dl class="three"><div><dt>Parallel: the same height</dt><dd>C = C₁ + C₂</dd></div><div><dt>Series: the same water</dt><dd>C = C₁C₂ / (C₁ + C₂)</dd></div><div><dt>Full joined to empty</dt><dd>V = Q / (C₁ + C₂)</dd></div></dl>
+</div></section>

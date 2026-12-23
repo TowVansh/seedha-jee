@@ -23,10 +23,10 @@ def page(name, title, about, desc, body, scripts=(), attrs=""):
 """, encoding="utf-8", newline="\n")
 for i, l in enumerate(L):
     t, n, name = e(l["title"]), l["id"], f'{l["title"]} in {l["secs"]} seconds'; after = L[i + 1] if i + 1 < len(L) else None
-    steps = "".join(f'<a class="step" href="{m["id"]}.html" title="{e(m["title"])}" aria-label="Lesson {k + 1}: {e(m["title"])}"{" aria-current=" + chr(34) + "page" + chr(34) if m is l else ""}>{k + 1}</a>' for k, m in enumerate(L))
+    step = lambda k, sign: f'<a class="step" href="{L[k]["id"]}.html" title="{e(L[k]["title"])}" aria-label="Lesson {k + 1}: {e(L[k]["title"])}">{sign}</a>' if 0 <= k < len(L) else f'<span class="step off" aria-hidden="true">{sign}</span>'
     buttons = "".join(f'<button value="{"right" if k == l["right"] else "wrong"}">{e(c)}</button>' for k, c in enumerate(l["choices"]))
     page(n, name, l["about"], f'{l["title"]} for JEE in a {l["secs"]}-second 3D video. No login, no intro speech.', f"""<header class="band hero"><div class="wrap two">
-  <div><nav aria-label="Lessons"><a class="brand" href="./">Seedha JEE</a>{steps}</nav>
+  <div><nav aria-label="Lessons"><a class="brand" href="./">Seedha JEE</a><span>{i + 1} of {len(L)}</span>{step(i - 1, "‹")}{step(i + 1, "›")}</nav>
     <h1>{e(name)}</h1><p>No reading. Press play.</p><p class="row"><a class="btn" href="#check">Skip to questions</a></p></div>
   <div class="screen"><video id="vid" data-ask="{l["ask"]}" data-go="{l["go"]}" data-secs="{l["secs"]}" controls playsinline preload="metadata" poster="media/{n}.jpg" width="720" height="1280"><source src="media/{n}.mp4" type="video/mp4"><track kind="captions" src="media/{n}.vtt" srclang="en" label="English"></video>
     <div id="ask" hidden role="group" aria-labelledby="asked"><p id="asked">{e(l["question"])}</p>{buttons}<button value="skipped">Show me</button></div></div>

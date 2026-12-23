@@ -14,4 +14,5 @@ class H(http.server.SimpleHTTPRequestHandler):
                 b = s.read(min(65536, left)); left -= len(b)
                 try: self.wfile.write(b)
                 except ConnectionError: return
-if __name__ == "__main__": http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1]) if len(sys.argv) > 1 else 8123), functools.partial(H, directory=sys.argv[2] if len(sys.argv) > 2 else ".")).serve_forever()
+class S(http.server.ThreadingHTTPServer): request_queue_size = 128  # several browsers at once
+if __name__ == "__main__": S(("127.0.0.1", int(sys.argv[1]) if len(sys.argv) > 1 else 8123), functools.partial(H, directory=sys.argv[2] if len(sys.argv) > 2 else ".")).serve_forever()

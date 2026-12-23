@@ -52,6 +52,27 @@ def capacitor(c, g, w, name, t):
     done = lambda: g.locator("#goals .done").count(); assert t("net") == "12 V × 2 µF = 24 µC" and done() == 0, t("net"); g.click("#glass"); assert t("net") == "12 V × 6 µF = 72 µC" and done() == 1, t("net"); g.locator("#lab").screenshot(path=out / f"capacitor-{name}-on.png")
     g.click("#reset"); g.click("#battery"); g.click("#glass"); assert t("net") == "4 V × 6 µF = 24 µC" and done() == 2, t("net"); g.locator("#lab").screenshot(path=out / f"capacitor-{name}-off.png"); g.click("#glass"); g.locator("#gap").fill("2"); assert t("net") == "24 V × 1 µF = 24 µC" and done() == 3, t("net")
     g.click("#battery"); assert t("net") == "12 V × 1 µF = 12 µC", t("net")
+def spot(g): return lambda: g.evaluate("(()=>{const m=document.querySelector('#hT').transform.baseVal[0].matrix;return [m.e,m.f]})()")
+def sheets(c, g, w, name, t):
+    done, at = lambda: g.locator("#goals .done").count(), spot(g); assert t("net") == "100 V/m at 1 m" and done() == 0, t("net")
+    def go(kind, x): g.click(f"#kinds [data-k={kind}]"); drag, swipe = dragged(c, g, w, name); drag(at(), (x, 84)); return swipe
+    swipe = go("point", 220); assert t("net") == "25 V/m at 2 m" and "4 times the area" in t("far"), (t("net"), t("far")); swipe and swipe((330, 250)); g.locator("#lab").screenshot(path=out / f"sheets-{name}-point.png")
+    go("wire", 221); assert t("net") == "50 V/m at 2 m" and done() == 1, t("net"); g.locator("#lab").screenshot(path=out / f"sheets-{name}-wire.png"); go("sheet", 400); assert t("net") == "100 V/m at 4 m" and done() == 2, t("net"); g.locator("#lab").screenshot(path=out / f"sheets-{name}-sheet.png")
+    go("shell", 100); assert t("net") == "0 V/m at 0.25 m" and done() == 3, t("net"); g.locator("#hT").focus(); [g.keyboard.press("ArrowRight") for _ in range(3)]; assert t("net") == "100 V/m at 1 m", t("net"); [g.keyboard.press("ArrowRight") for _ in range(4)]; assert t("net") == "25 V/m at 2 m", t("net")
+def dipole(c, g, w, name, t):
+    done, at = lambda: g.locator("#goals .done").count(), spot(g); assert t("net") == "Twist = ½ pE" and done() == 0, t("net"); drag, swipe = dragged(c, g, w, name); drag(at(), (221, 22)); assert t("net") == "Twist = pE" and t("far") == "Energy = 0" and done() == 1, (t("net"), t("far"))
+    drag(at(), (120, 93)); assert t("net") == "Twist = 0" and t("far") == "Energy = pE" and "2pE" in t("cost") and done() == 2, (t("net"), t("far"), t("cost")); g.click("#go"); assert "stays" in t("cost") and t("net") == "Twist = 0"; drag, swipe = dragged(c, g, w, name)
+    drag(at(), (256, 30)); assert "60°" in t("cost") and "½ pE" in t("cost") and done() == 3, t("cost"); g.locator("#lab").screenshot(path=out / f"dipole-{name}-sixty.png"); swipe and swipe((60, 215))
+    g.click("#go"); g.wait_for_function("Turn.angle()===0", timeout=20000); assert t("far") == "Energy = −pE" and t("net") == "Twist = 0", (t("far"), t("net")); g.locator("#hT").focus(); g.keyboard.press("ArrowLeft"); g.keyboard.press("ArrowLeft"); assert t("net") == "Twist = ½ pE", t("net")
+def conductor(c, g, w, name, t):
+    done, at = lambda: g.locator("#goals .done").count(), spot(g); assert t("net") == "7.2 µC and 4.8 µC" and done() == 0, t("net")
+    for i, (r, net, far) in enumerate([(1, "9 µC and 3 µC", "3 times"), (1.5, "8 µC and 4 µC", "2 times"), (3, "6 µC and 6 µC", "same field")]):
+        drag, swipe = dragged(c, g, w, name); drag(at(), (322 + r * 20.5, 128 + r * 20.5)); assert t("net") == net and far in t("far") and done() == i + 1, (t("net"), t("far")); g.locator("#lab").screenshot(path=out / f"conductor-{name}-{r}.png")
+    swipe and swipe((215, 310)); g.click("#reset"); g.locator("#hT").focus(); g.keyboard.press("ArrowLeft"); assert t("net") == "8 µC and 4 µC", t("net")
+def combo(c, g, w, name, t):
+    done = lambda: g.locator("#goals .done").count(); assert t("net") == "Together: 7 µF" and "24 µC and 60 µC" in t("far") and done() == 0, (t("net"), t("far")); g.locator("#a").fill("3"); g.locator("#b").fill("6"); assert t("net") == "Together: 9 µF" and done() == 0
+    g.click("#kinds [data-k=ser]"); assert t("net") == "Together: 2 µF" and "24 µC in both" in t("far") and done() == 2, (t("net"), t("far")); g.locator("#lab").screenshot(path=out / f"combo-{name}-series.png"); g.locator("#a").fill("2"); assert t("net") == "Together: 1.5 µF"
+    g.click("#kinds [data-k=par]"); assert done() == 3 and "24 µC and 72 µC" in t("far"), t("far"); g.locator("#a").fill("6"); assert t("net") == "Together: 12 µF"; g.locator("#lab").screenshot(path=out / f"combo-{name}-wide.png"); g.locator("#a").fill("1")
 def lesson(c, g, w, name, page, errs):
     g.goto(f"{url}{page}.html"); g.wait_for_timeout(500); t = lambda i: g.inner_text("#" + i)
     assert g.evaluate("document.documentElement.scrollWidth") <= w, "page is too wide"; g.screenshot(path=out / f"{page}-{name}-top.png")

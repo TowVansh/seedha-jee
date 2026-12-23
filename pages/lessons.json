@@ -46,6 +46,20 @@
   "about": "A short 3D video lesson on electric flux and Gauss's Law for JEE, with practice below. Students watch, drag charges in and out of a sphere, solve a cube-corner problem step by step and answer questions that explain each mistake. Bold yellow page with red and blue charges."
  },
  {
+  "id": "sheets",
+  "title": "Wire, Sheet and Shell",
+  "question": "The field between them?",
+  "choices": [
+   "σ / ε₀",
+   "σ / 2ε₀",
+   "0",
+   "2σ / ε₀"
+  ],
+  "right": 2,
+  "scripts": [],
+  "about": "A short 3D video lesson on the field of a long wire, a big sheet and a hollow ball for JEE, with practice below. Students watch, drag a charge away from each shape while a graph shows the field at every distance, and answer questions that explain each mistake. Bold yellow page with red charges."
+ },
+ {
   "id": "potential",
   "title": "Electric Potential",
   "question": "Volts at the centre?",
@@ -60,6 +74,34 @@
   "about": "A short 3D video lesson on electric potential for JEE, with practice below. Potential is shown as the height of a landscape with hills and holes. Students watch, flip two charges and walk a small one along the ground to compare height and slope, and answer questions that explain each mistake. Bold yellow page with red and blue charges."
  },
  {
+  "id": "dipole",
+  "title": "Electric Dipole",
+  "question": "How much work is it?",
+  "choices": [
+   "pE",
+   "½ pE",
+   "2pE",
+   "0.87 pE"
+  ],
+  "right": 1,
+  "scripts": [],
+  "about": "A short 3D video lesson on the electric dipole for JEE, with practice below. Students watch, turn a dipole in a uniform field and see its energy as a ball on a hill, and answer questions that explain each mistake. Bold yellow page with red and blue charges."
+ },
+ {
+  "id": "conductor",
+  "title": "Conductors",
+  "question": "How many on the small one?",
+  "choices": [
+   "1",
+   "3",
+   "4.5",
+   "6"
+  ],
+  "right": 1,
+  "scripts": [],
+  "about": "A short 3D video lesson on conductors for JEE, with practice below: no field inside metal, charge on the surface, one voltage, and why a car is safe in lightning. Students watch, resize one of two joined metal balls to see how they share charge, and answer questions that explain each mistake. Bold yellow page with metal balls and red charges."
+ },
+ {
   "id": "capacitor",
   "title": "Capacitors",
   "question": "What happens to the charge?",
@@ -72,5 +114,19 @@
   "right": 0,
   "scripts": [],
   "about": "A short 3D video lesson on capacitors for JEE, with practice below. A capacitor is shown as a water tank: height is voltage, width is capacitance, water is charge. Students watch, slide a slab in, pull the plates apart with the battery on or off, and answer questions that explain each mistake. Bold yellow page with red and blue plates."
+ },
+ {
+  "id": "combo",
+  "title": "Series and Parallel",
+  "question": "How many volts now?",
+  "choices": [
+   "12 V",
+   "8 V",
+   "6 V",
+   "4 V"
+  ],
+  "right": 3,
+  "scripts": [],
+  "about": "A short 3D video lesson on capacitors in series and parallel for JEE, with practice below. Capacitors are shown as water tanks that stand side by side or on top of each other. Students watch, change two capacitors and see the one that acts the same, and answer questions that explain each mistake. Bold yellow page with blue water tanks."
  }
 ]
