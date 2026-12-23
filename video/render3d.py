@@ -3,10 +3,10 @@
           render3d.py LESSON BUILD strips OUT.png cue ...     ten frames across each of these moments, one row each, to see how it moves
           render3d.py LESSON BUILD numbers                    every number painted, with its time, held against LESSON/says.json (what the voice says)
           render3d.py LESSON BUILD video FFMPEG OUT.mp4       the finished film (with BUILD/mix.wav as sound, if it is there)"""
-import base64, functools, http.server, io, json, os, subprocess, sys, threading, time
-from concurrent.futures import ThreadPoolExecutor
+import asyncio, base64, functools, http.server, io, json, os, subprocess, sys, threading, time
 from pathlib import Path
 from PIL import Image, ImageDraw
+from playwright.async_api import async_playwright
 from playwright.sync_api import sync_playwright
 HERE = Path(__file__).resolve().parent; B = (HERE / sys.argv[2]).resolve(); FPS = 30; NT = os.name == "nt"; HIDE = {"creationflags": 0x08000000} if NT else {}
 GL = os.environ.get("SEEDHA_GL", "d3d11" if NT else "vulkan"); WORKERS = int(os.environ.get("SEEDHA_WORKERS", 1 if NT else 3))
@@ -56,19 +56,34 @@ elif mode == "sheet":
         print(len(cells), "frames,", len(cs), "cues,", d, "s")
     session(f)
 else:
-    ff, out = sys.argv[4:6]; dur = session(lambda g: g.evaluate("LESSON.dur")); N = int(dur * FPS); K = WORKERS
-    def part(k):
-        a, z = N * k // K, N * (k + 1) // K; f = B / f"part{k}.mp4"; at = a; stuck = 0; e = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-threads", "4", str(f)], stdin=subprocess.PIPE, **HIDE)
-        def run(g):
-            nonlocal at
-            while at < z: e.stdin.write(raw(g, at / FPS)); at += 1
-        while at < z:  # if Chrome loses the graphics card, open it again and go on from the same frame
-            was = at
-            try: session(run)
-            except (Exception, SystemExit) as x:
-                stuck = 0 if at > was else stuck + 1; print(f"part {k}: starting again at frame {at}: {str(x)[:200]}", flush=True)
-                if stuck > 4: raise
-        e.stdin.close(); assert e.wait() == 0; return f
-    with ThreadPoolExecutor(K) as x: parts = list(x.map(part, range(K)))
-    (B / "parts.txt").write_text("".join(f"file '{q.name}'\n" for q in parts))
+    ff, out = sys.argv[4:6]; dur = session(lambda g: g.evaluate("LESSON.dur")); N = int(dur * FPS)
+    async def part(b, k, K, files):
+        """one stretch of the film, drawn in its own tab"""
+        a, z = N * k // K, N * (k + 1) // K; at = a; stuck = 0; f = files[k] = B / f"part{k}.mp4"; loop = asyncio.get_running_loop()
+        e = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-", "-vf", "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-threads", "4", str(f)], stdin=subprocess.PIPE, **HIDE)
+        try:
+            while at < z:  # if a tab loses the graphics card, open a new one and go on from the same frame
+                g = None; was = at
+                try:
+                    g = await b.new_page(); await g.goto(f"http://127.0.0.1:{srv.server_port}/frame3d.html?lesson={sys.argv[1]}"); await g.evaluate("ready")
+                    while at < z: j = base64.b64decode(await g.evaluate("t=>shot(t)", at / FPS)); await loop.run_in_executor(None, e.stdin.write, j); at += 1
+                except Exception as x:
+                    stuck = 0 if at > was else stuck + 1; print(f"part {k}: starting again at frame {at}: {str(x)[:200]}", flush=True)
+                    if stuck > 2: raise
+                finally:
+                    if g: await g.close()
+        finally: e.stdin.close(); code = e.wait()
+        assert code == 0
+    async def film(K):
+        """all tabs share one Chrome: some graphics drivers draw for one program at a time"""
+        files = {}
+        async with async_playwright() as p:
+            b = await p.chromium.launch(channel="chrome", headless=True, args=ARGS); await asyncio.gather(*(part(b, k, K, files) for k in range(K))); await b.close()
+        return [files[k] for k in range(K)]
+    began = time.time()
+    try: parts = asyncio.run(film(WORKERS))
+    except Exception as x:
+        if WORKERS == 1: raise
+        print(f"{WORKERS} tabs failed ({str(x)[:120]}), now with one", flush=True); parts = asyncio.run(film(1))
+    print(f"{N} frames in {time.time() - began:.0f} s", flush=True); (B / "parts.txt").write_text("".join(f"file '{q.name}'\n" for q in parts))
     subprocess.run([ff, "-y", "-loglevel", "error", "-f", "concat", "-i", str(B / "parts.txt"), *(["-i", str(B / "mix.wav")] if (B / "mix.wav").exists() else []), "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", out], check=True, **HIDE); print(out, round(Path(out).stat().st_size / 1e6, 1), "MB")
