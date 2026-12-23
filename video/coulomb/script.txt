@@ -1,0 +1,31 @@
+Two [chs]charges. This one is [four0]four times [bigr]bigger. So which one gets [psh]pushed [hard]harder?
+[neith]Neither one. Both pushes are [equal]equal. [why]Why?
+[look]Look inside the big one. It is [fsm]four small charges, [stuck]stuck together.
+Each one [each]pushes the [sing]single charge. [one]One, [two]two, [three]three, [four]four.
+And the single charge [pb]pushes each of them [back]back. [b1]One, [b2]two, [b3]three, [b4]four.
+Four pushes this [left]way, four pushes that [right]way. The [same]same.
+Now make the single one a [pair]pair. Every charge pushes [every]every other one, so [cnt]count the lines. [n8]Eight.
+[t2]Two times [t4]four is [t8]eight. So the charges [mul]multiply.
+Now pull them [apart]apart. Twice as [far]far, and the push drops to one [qtr]quarter.
+Three times as [far3]far, just one [nin]ninth.
+Why so [fast]fast? Because the arrows [spr]spread out.
+One [d1]step away, [n36]thirty six arrows hit one [tl1]tile.
+Two [d2]steps away, the same arrows cover [tl4]four tiles. Only [n9]nine each.
+Three [d3]steps away, [tl9]nine tiles. Only [n4]four each.
+So we [dv]divide by the distance, [sqd]squared.
+Put it all [tog]together. The [frc]force is [q1]q one times [q2]q two, over [rr]r squared, times a [kk]constant, k.
+That is [coul]Coulomb's Law.
+And k is [huge]huge. A [nine]nine, with nine [zeros]zeros after it.
+Two charges of one [cou]coulomb, one [km]kilometre apart, push with the weight of a small [car]car.
+Same signs [rep]push apart. Opposite signs [att]pull together. The [sz]size stays the same.
+Now add a [thd]third charge. The first push does not [chg]change. You just [add]add the new [arr]arrow.
+Now the [exam]exam. A charge [eq]q here, and [e4q]four q there. Where will a third charge feel [noth]nothing?
+In the [mid]middle? No, the big one [wins]wins. So move [clo]closer to the small one.
+Four times the charge needs [tw]twice the distance. So cut the line into [cut3]three.
+One part [p1]here, two parts [p2]there. The pushes [bal]balance. [zero]Zero.
+Your [turn]turn. Make the big one [minus]minus. Now [where]where does it feel nothing?
+(3 think)
+In [btw]between, both arrows point the [sw]same way. So never [nvr]there.
+Go [outs]outside, on the small one's side. One step from the [st1]small one, two steps from the [st2]big one. [z2]Zero.
+That is the [trk]trick. Take the square [root]root. Four times the charge, [tw2]twice as far. Nine times, [thr3]three times as far.
+Same signs, look [inb]between. Opposite signs, look [ous]outside, next to the [sml]small one.

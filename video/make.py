@@ -1,5 +1,6 @@
 """One command per stage of a lesson. The heavy parts happen in the cloud, from the pushed branch.
-Usage: make.py voice LESSON VOICE                 record it                                   -> build_LESSON/raw  (read the log: every line clear and natural?)
+Usage: make.py guess LESSON                       made-up word times, to draw the pictures before there is a voice             -> build_LESSON/cues.js
+       make.py voice LESSON VOICE                 record it                                   -> build_LESSON/raw  (read the log: every line clear and natural?)
        make.py sound LESSON [WORDS_PER_SECOND]    fit the recording, add sounds, check the numbers, draw the contact sheet  -> build_LESSON  (look at sheet.png)
        make.py film LESSON POSTER_CUE+SECONDS     draw the film, add sound and captions, check it                          -> media/LESSON.mp4 .jpg .vtt
 Set FFMPEG to the program, and SEEDHA_LISTEN to a Python that has faster_whisper."""
@@ -17,6 +18,17 @@ def cloud(job, out):
     f.write_text(json.dumps({"branch": git("rev-parse", "--abbrev-ref", "HEAD"), "lesson": lesson, **job}), encoding="utf-8"); go("cloud.py", "send", name, f); time.sleep(30)  # until then it still shows the last run
     go("cloud.py", "wait", name, "DONE", 90); shutil.rmtree(out, ignore_errors=True); go("cloud.py", "get", name, out)
     log = "".join(p.read_text(encoding="utf-8", errors="replace") for p in out.glob("seedha*.log")); print("\n".join(x[:300] for x in re.findall(r'"data":"((?:[^"\\]|\\.)*)', log) if re.search(r"starting again|took \d{2,}s|rror|all done", x)))
+if stage == "guess":
+    from words import lines, plain, rest, tokens
+    t, cues, said = .3, {}, []
+    for l in lines(V / lesson):
+        if rest(l): cues[rest(l)[2]] = round(t, 3); t += float(rest(l)[1]); continue
+        a = t
+        for w, c in tokens(l):
+            if c: cues[c] = round(t, 3)
+            t += .12 + .045 * len(w)
+        said.append({"t": round(a, 3), "end": round(t, 3), "text": plain(l)}); t += .4
+    (B / "cues.js").write_text("globalThis.CUES=" + json.dumps({"dur": round(t + 2, 3), "cues": cues, "lines": said}, indent=1), encoding="utf-8"); print(f"{t + 2:.0f} s, {len(cues)} cues")
 if stage == "voice": cloud({"voices": more[:1], "do": ["voice"]}, B / "raw"); print((B / "raw" / f"{more[0]}.log").read_text(encoding="utf-8", errors="replace")[-9000:])
 if stage == "sound":
     raw = next((B / "raw").rglob("voice.wav")).parent; go("fit.py", lesson, raw, B, more[0] if more else 3.3, FF); go("sound.py", lesson, B, FF)
