@@ -11,16 +11,19 @@ def sh(c, check=True, tail=1500, **k):
 sh(f"git clone -q --depth 1 -b {JOB['branch']} https://github.com/TowVansh/seedha-jee {R} && git -C {R} log -1 --format=%h; nproc; free -g | head -2; nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader", check=False)
 for name, text in JOB.get("files", {}).items(): (V / name).parent.mkdir(parents=True, exist_ok=True); (V / name).write_text(text, encoding="utf-8")
 
+LESSONS = JOB.get("lessons", [])
 def voice():
-    """every line in each voice: two voices take a graphics card each, one voice gets both"""
+    """every line of each lesson in each voice: two voices take a graphics card each, one voice gets both"""
     n = len(JOB["voices"])
     sh(f"{PY} -m pip install -q qwen-tts faster-whisper 2>&1 | tail -4")
     sh(f"""{PY} -c "from huggingface_hub import snapshot_download as d; d('Qwen/Qwen3-TTS-12Hz-1.7B-Base'); d('Systran/faster-whisper-small.en')" 2>&1 | tail -2""")
-    ps = [(v, subprocess.Popen([PY, "voice.py", JOB["lesson"], f"build_{v}", f"voices/{v}"], cwd=V, env={**os.environ, **({"SEEDHA_GPUS": "2"} if n == 1 else {"CUDA_VISIBLE_DEVICES": str(i % 2)})}, stdout=open(OUT / f"{v}.log", "w"), stderr=subprocess.STDOUT)) for i, v in enumerate(JOB["voices"])]
-    for v, p in ps:
-        print(v, "finished with", p.wait(), f"{time.time() - T:.0f}s", flush=True); print((OUT / f"{v}.log").read_text(errors="replace")[-3500:], flush=True); (OUT / v).mkdir(exist_ok=True)
-        for f in ("voice.wav", "cues.js", "speak0.log"):
-            if (V / f"build_{v}" / f).exists(): shutil.copy(V / f"build_{v}" / f, OUT / v / f)
+    for lesson in LESSONS:
+        out = OUT / lesson; out.mkdir(exist_ok=True)
+        ps = [(v, subprocess.Popen([PY, "voice.py", lesson, f"build_{lesson}_{v}", f"voices/{v}"], cwd=V, env={**os.environ, **({"SEEDHA_GPUS": "2"} if n == 1 else {"CUDA_VISIBLE_DEVICES": str(i % 2)})}, stdout=open(out / f"{v}.log", "w"), stderr=subprocess.STDOUT)) for i, v in enumerate(JOB["voices"])]
+        for v, p in ps:
+            print(lesson, v, "finished with", p.wait(), f"{time.time() - T:.0f}s", flush=True); print((out / f"{v}.log").read_text(errors="replace")[-3500:], flush=True); (out / v).mkdir(exist_ok=True)
+            for f in ("voice.wav", "cues.js", "speak0.log"):
+                if (V / f"build_{lesson}_{v}" / f).exists(): shutil.copy(V / f"build_{lesson}_{v}" / f, out / v / f)
 
 def graphics():
     """Chrome, and the drawing half of the graphics driver, which these machines leave out"""
@@ -41,11 +44,14 @@ def graphics():
 def speed():
     """which way of drawing works here, and how fast"""
     for gl in ("vulkan", "gl-egl", "cpu"):
-        sh(f"timeout 170 {PY} render3d.py {JOB['lesson']} {JOB['build']} shots {OUT}/speed_{gl}.png {' '.join(JOB['shots'])}", check=False, cwd=V, env={**os.environ, "SEEDHA_GL": gl})
+        sh(f"timeout 170 {PY} render3d.py {LESSONS[0]} build_{LESSONS[0]} shots {OUT}/speed_{gl}.png {' '.join(JOB['shots'])}", check=False, cwd=V, env={**os.environ, "SEEDHA_GL": gl})
 
 def draw():
-    for c in JOB["commands"]: sh(f"{PY} render3d.py {JOB['lesson']} {JOB['build']} {c}", cwd=V, env={**os.environ, "SEEDHA_GL": JOB["gl"], "SEEDHA_WORKERS": str(JOB.get("workers", 3)), "SEEDHA_CRF": str(JOB.get("crf", 23))})
-    for f in (V / JOB["build"]).glob("*"):
-        if f.suffix in (".png", ".mp4") and not f.name.startswith("part"): shutil.copy(f, OUT / f.name)
+    """one film after the other; a lesson that fails does not stop the rest"""
+    for lesson in LESSONS:
+        b = V / f"build_{lesson}"; out = OUT / lesson; out.mkdir(exist_ok=True)
+        for c in JOB["commands"]: sh(f"{PY} render3d.py {lesson} {b.name} {c.replace('BUILD', b.name).replace('OUT', str(out))}", check=False, cwd=V, env={**os.environ, "SEEDHA_GL": JOB["gl"], "SEEDHA_WORKERS": str(JOB.get("workers", 3)), "SEEDHA_CRF": str(JOB.get("crf", 23))})
+        for f in b.glob("*"):
+            if f.suffix in (".png", ".mp4") and not f.name.startswith("part"): shutil.copy(f, out / f.name)
 for step in JOB["do"]: globals()[step]()
 print(f"all done in {time.time() - T:.0f}s", flush=True)
