@@ -1,0 +1,20 @@
+// Coulomb's Law: every number the video says, every answer in the questions, and the spots in the lab.
+import '../physics.js'; import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
+import { push1, RAYS, tilesAt, raysIn } from '../video/coulomb/numbers.js';
+const gauss = (await import('../questions-gauss.js'), globalThis.QUESTIONS), Q = (await import('../questions-coulomb.js'), globalThis.QUESTIONS), { field, K } = globalThis.Physics, text = f => readFileSync(new URL('../video/coulomb/' + f, import.meta.url), 'utf8');
+const near = (a, b, m, tol = 1e-9) => assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)), `${m}: got ${a}, want ${b}`), right = id => [...Q.quiz, ...Q.extra].find(q => q.id === id).o[0][0];
+/** where on a line the pushes from q at 0 and Q at d cancel, found by halving, from the pushes alone */
+const zero = (Q, d, a, z) => { const f = x => push1(1, 1, x) * Math.sign(x) + push1(Q, 1, x - d) * Math.sign(x - d); assert.ok(f(a) * f(z) < 0, `no sign change for ${Q}`); for (let i = 0; i < 90; i++) { const m = (a + z) / 2; if (f(a) * f(m) <= 0) z = m; else a = m; } return (a + z) / 2; };
+
+test('36 arrows: all on 1 tile, 9 on each of 4, 4 on each of 9', () => { assert.equal(RAYS.length, 36); for (const [m, n] of [[1, 36], [2, 9], [3, 4]]) { const hit = tilesAt(m).map(t => raysIn(m, t)); assert.equal(hit.length, m * m); for (const h of hit) assert.equal(h.length, n); assert.equal(new Set(hit.flat()).size, 36); } });
+test('twice as far a quarter, three times a ninth; both charges feel the same', () => { near(push1(1, 1, 2), 1 / 4, '2x'); near(push1(1, 1, 3), 1 / 9, '3x'); near(push1(1, 4, 1), push1(4, 1, 1), 'pair'); near(push1(2, 4, 1), 8, '2 x 4'); });
+test('1 C and 1 C, 1 km apart: about 9000 N, the weight of a small car', () => { const F = K / 1000 ** 2; near(F, 9000, 'force', .002); assert.ok(F / 9.8 > 800 && F / 9.8 < 1000); });
+test('q and 4q: zero at one third of the way; q and 9q: one quarter', () => { near(zero(4, 1, .01, .99), 1 / 3, '4q'); near(zero(9, 1, .01, .99), 1 / 4, '9q'); });
+test('q and -4q: only outside, one step from q', () => { near(zero(-4, 1, -9, -.01), -1, '-4q'); for (let x = .02; x < 1; x += .02) assert.ok(push1(1, 1, x) + push1(4, 1, 1 - x) > 0); for (let x = 1.02; x < 50; x *= 1.1) assert.ok(Math.abs(push1(-4, 1, x - 1)) > push1(1, 1, x)); });
+test('every answer to the questions', () => {
+  near(push1(2, 2, 2), push1(1, 1, 1), 'c1'); assert.equal(right('c1'), 'F'); near(zero(4, 30, .1, 29.9), 10, 'c2'); assert.equal(right('c2'), '10 cm'); near(zero(-9, 20, -200, -.1), -10, 'c3'); assert.match(right('c3'), /^10 cm from q, on the side away/);
+  near(push1(2, 2, 1) / -push1(6, -2, 1), 1 / 3, 'e1'); assert.match(right('e1'), /One third.*pushes/); { let best = 0; for (let i = 0; i <= 100; i++) if (push1(i, 100 - i, 1) > push1(best, 100 - best, 1)) best = i; assert.equal(best, 50); }
+  { const h = Math.sqrt(3) / 2, f = field([{ x: 0, y: 0, q: 1 }, { x: 1, y: 0, q: 1 }], .5, h), one = field([{ x: 0, y: 0, q: 1 }], 1, 0)[0]; near(Math.hypot(...f) / one, Math.sqrt(3), 'e4'); assert.match(right('e4'), /^√3/); }
+  { const q = -4 / 9, d = 1 / 3; near(-push1(1, 4, 1) - push1(1, q, d), 0, 'e5 on q'); near(push1(4, 1, 1) + push1(4, q, 1 - d), 0, 'e5 on 4q'); near(push1(q, 1, d) - push1(q, 4, 1 - d), 0, 'e5 on Q'); assert.equal(right('e5'), '−4q / 9'); } });
+test('every question of both lessons lists each option once', () => { for (const q of [...Object.values(gauss).flat(), ...Object.values(Q).flat()]) assert.deepEqual([...q.order].sort(), q.o.map((_, i) => i), q.id); });
+test('every marked word has a picture, sounds sit on real words', () => { const cues = [...text('script.txt').matchAll(/\[(\w+)\]|^\([\d.]+ (\w+)\)/gm)].map(m => m[1] || m[2]), scene = text('scene3d.js'); assert.equal(new Set(cues).size, cues.length); for (const c of cues) assert.ok(scene.includes(`'${c}'`), c); for (const c of Object.keys(JSON.parse(text('sounds.json')))) assert.ok(cues.includes(c), c); for (const c of Object.keys(JSON.parse(text('says.json')))) assert.ok(cues.includes(c), c); });

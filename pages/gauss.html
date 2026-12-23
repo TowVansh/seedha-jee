@@ -1,0 +1,43 @@
+<section class="band" id="lab"><div class="wrap">
+  <h2>Now you drag it</h2>
+  <div class="two wide">
+    <figure><svg id="stage" viewBox="0 0 440 340" role="group" aria-label="Sphere with charges you can drag"></svg>
+    <figcaption>This is a slice through a 3D sphere. The bars add up the whole sphere, not only the ring you see. Red arrows leave, blue arrows enter.</figcaption></figure>
+    <div>
+      <p class="big" id="net" aria-live="polite"></p>
+      <p id="enc"></p>
+      <div class="bar"><span>Leaving</span><i><b id="bOut" class="out"></b></i><em id="vOut"></em></div>
+      <div class="bar"><span>Entering</span><i><b id="bIn" class="in"></b></i><em id="vIn"></em></div>
+      <p>Field at P: <b id="eP"></b></p>
+      <label for="size">Sphere radius: <b id="sizeV"></b></label>
+      <input type="range" id="size" min="5" max="12" step="0.5" value="8">
+      <div class="row"><button id="addP">Add +1 nC</button><button id="addN">Add −1 nC</button><button id="undo">Remove last</button><button id="reset">Reset</button></div>
+    </div>
+  </div>
+  <h3>Three things to make happen</h3>
+  <ul id="goals"></ul>
+</div></section>
+
+<section class="band law" id="tiltbox"><div class="wrap two">
+  <figure><svg id="plate" viewBox="0 0 440 340" role="img" aria-label="Side view of a plate tilted in a uniform electric field"></svg></figure>
+  <div><h2>Tilt the window</h2>
+    <label for="tilt">Angle from the plate's normal: <b id="tiltV"></b></label>
+    <input type="range" id="tilt" min="0" max="180" value="40">
+    <p class="big" id="phi" aria-live="polite"></p><p id="phiNote"></p></div>
+</div></section>
+
+<section class="band" id="solve"><div class="wrap">
+  <h2>Solve the cube, face by face</h2>
+  <div class="two"><figure><svg id="cube" viewBox="0 0 440 340" role="img" aria-label="A cube with a charge q at one corner"></svg><figcaption id="cubeCap"></figcaption></figure>
+  <div id="steps"></div></div>
+</div></section>
+
+<section class="band" id="check"><div class="wrap">
+  <h2>Check yourself</h2>
+  <div class="two top" id="quiz"></div>
+  <h2 id="more">More practice</h2>
+  <div class="two top" id="extra"></div>
+
+  <h2 id="more2">The three results to remember</h2>
+  <dl class="three"><div><dt>Point charge, or outside a charged sphere</dt><dd>E = q / 4πε₀r²</dd></div><div><dt>Infinite line</dt><dd>E = λ / 2πε₀r</dd></div><div><dt>Infinite sheet</dt><dd>E = σ / 2ε₀</dd></div></dl>
+</div></section>

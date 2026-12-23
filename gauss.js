@@ -1,23 +1,6 @@
+// Gauss's Law page: tilt a plate, drag charges in and out of a sphere, solve a cube corner.
 {
-const P = globalThis.Physics, Q = globalThis.QUESTIONS, $ = id => document.getElementById(id);
-const KEY = 'seedha-gauss-1';
-const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-'); };
-
-// ---- saved on this device only ----
-let S = { days: [], secs: 0, picks: {}, vote: '', goals: {} };
-try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object') S = { ...S, ...o }; } catch {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
-const markDay = () => { const t = today(); if (!S.days.includes(t)) { S.days.push(t); save(); } };
-markDay();
-let last = Date.now();
-for (const e of ['pointerdown', 'keydown', 'scroll', 'input']) addEventListener(e, () => { last = Date.now(); }, { passive: true, capture: true });
-setInterval(() => { if (!document.hidden && Date.now() - last < 60000) { S.secs += 5; markDay(); save(); showResult(); } }, 5000);
-
-const arrow = (x1, y1, x2, y2, h = 7) => {
-  const a = Math.atan2(y2 - y1, x2 - x1), p = s => `${(x2 - h * Math.cos(a + s)).toFixed(1)} ${(y2 - h * Math.sin(a + s)).toFixed(1)}`;
-  return `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}M${p(.5)}L${x2.toFixed(1)} ${y2.toFixed(1)}L${p(-.5)}`;
-};
-const signed = (n, d = 0) => { const r = Math.abs(n).toFixed(d); return (+r === 0 ? '' : n < 0 ? '−' : '+') + r; };
+const P = globalThis.Physics, { $, arrow, signed, goals, dragging, solved, onDraw } = globalThis.Lesson;
 
 // ---- flux through a tilted plate ----
 const drawPlate = () => {
@@ -48,8 +31,7 @@ const GOALS = [
   ['size', 'Keep the charge inside and change the sphere\'s size.', 'Net flux did not move.'],
   ['outside', 'Get a net flux of zero with only outside charges.', 'Flux is zero, but look at the field at P. It is not.'],
   ['cancel', 'Get a net flux of zero with charges inside.', 'They cancel. Zero flux does not mean empty.']];
-const drawGoals = () => { $('goals').innerHTML = GOALS.map(([k, a, b]) => `<li class="${S.goals[k] ? 'done' : ''}">${a}${S.goals[k] ? `<b><span>${b}</span></b>` : ''}</li>`).join(''); };
-const goal = k => { if (!S.goals[k]) { S.goals[k] = 1; save(); drawGoals(); } };
+const goal = goals(GOALS);
 
 // static layers, so a dragged element is never replaced mid-drag
 $('stage').innerHTML = `<path id="grid" stroke="var(--faint)" stroke-width="1.4" fill="none"/><circle id="ball" cx="${CX}" cy="${CY}" fill="var(--sun)" fill-opacity=".35" stroke="var(--ink)" stroke-width="2.5"/>
@@ -91,13 +73,8 @@ const drawStage = () => {
 };
 const rebuild = () => { handles(); drawStage(); $('undo').disabled = !cs.length; $('addP').disabled = $('addN').disabled = cs.length >= 5; };
 
-let grab = null;
-const at = e => { const b = $('stage').getBoundingClientRect(), k = 440 / b.width; return [((e.clientX - b.left) * k - CX) / U, (CY - (e.clientY - b.top) * k) / U]; };
 const stage = $('stage');
-stage.addEventListener('touchstart', e => { if (e.target.closest('.drag')) e.preventDefault(); }, { passive: false });
-stage.addEventListener('pointerdown', e => { const h = e.target.closest('.drag'); if (!h) return; grab = h; stage.setPointerCapture(e.pointerId); });
-stage.addEventListener('pointermove', e => { if (!grab) return; const [x, y] = at(e); if (grab.id === 'hP') ang = Math.atan2(-y, x); else place(+grab.dataset.i, x, y); drawStage(); });
-for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { grab = null; });
+dragging(stage, (h, px, py) => { const x = (px - CX) / U, y = (CY - py) / U; if (h.id === 'hP') ang = Math.atan2(-y, x); else place(+h.dataset.i, x, y); drawStage(); });
 stage.addEventListener('keydown', e => {
   const h = e.target.closest('.drag'), d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!h || !d) return;
   e.preventDefault();
@@ -130,7 +107,6 @@ const poly = (pts, a) => `<polygon points="${pts.map(p => iso(...p).map(v => v.t
 const X0 = [[0, 0, 0], [0, 1, 0], [0, 1, 1], [0, 0, 1]], Y0 = [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]], Z0 = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]];
 const move = (f, x, y, z) => f.map(p => [p[0] + x, p[1] + y, p[2] + z]);
 const front = (x, y, z, a) => poly(move(Z0, x, y, z + 1), a) + poly(move(X0, x + 1, y, z), a) + poly(move(Y0, x, y, z), a);
-const solved = id => { const q = [...Q.steps, ...Q.quiz, ...Q.extra].find(q => q.id === id); return !!q && (S.picks[id] || []).includes(0); };
 const drawCube = () => {
   const thin = 'fill="none" stroke="var(--faint)" stroke-width="1.5"', dash = 'stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="5 5"', edge = 'stroke="var(--ink)" stroke-width="3"';
   const near = solved('s3') ? 'fill="var(--in)" fill-opacity=".2" ' : 'fill="var(--sun)" fill-opacity=".3" ', far = solved('s4') ? 'fill="var(--out)" fill-opacity=".45" ' : 'fill="var(--sun)" fill-opacity=".3" ';
@@ -144,46 +120,5 @@ const drawCube = () => {
   $('cubeCap').textContent = solved('s4') ? 'Done. Front, left and bottom touch q and get zero. Top, right and back get q/24ε₀ each. Total q/8ε₀.' : solved('s1') ? 'Eight cubes share the corner, so q is at the centre of the big one.' : 'q is at the front bottom-left corner. Dashed edges are hidden behind.';
 };
 
-// ---- questions ----
-const card = q => {
-  const p = S.picks[q.id] || [], done = p.includes(0), lastPick = p[p.length - 1];
-  return `<div class="q" id="q-${q.id}"><p>${q.q}</p><div class="opts">${q.order.map(i => `<button data-q="${q.id}" data-o="${i}" class="${p.includes(i) ? (i ? 'no' : 'yes') : ''}" ${done || p.includes(i) ? 'disabled' : ''}>${q.o[i][0]}</button>`).join('')}</div>${p.length ? `<p class="fb ${done ? 'ok' : ''}" role="status"><b>${done ? 'Right.' : 'Not this one.'}</b> ${q.o[lastPick][1]}</p>` : ''}</div>`;
-};
-const drawQs = () => {
-  const n = Q.steps.findIndex(q => !solved(q.id));
-  $('steps').innerHTML = Q.steps.slice(0, n < 0 ? 4 : n + 1).map(card).join('');
-  $('quiz').innerHTML = Q.quiz.map(card).join(''); $('extra').innerHTML = Q.extra.map(card).join('');
-  drawCube(); showResult();
-};
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-q]'); if (!b) return;
-  const id = b.dataset.q; (S.picks[id] ||= []).push(+b.dataset.o); markDay(); save(); drawQs();
-  const next = document.querySelector(`#q-${id} button:not(:disabled)`); if (next) next.focus({ preventScroll: true });
-});
-
-// ---- result ----
-const first = a => a.filter(q => (S.picks[q.id] || [])[0] === 0).length, tried = a => a.filter(q => (S.picks[q.id] || []).length).length;
-function showResult() {
-  const core = [...Q.steps, ...Q.quiz], min = Math.max(1, Math.round(S.secs / 60)), v = { this: 'a page to drag', video: 'a video like this', lecture: 'a full lecture' }[S.vote];
-  $('score').textContent = `${first(core)} of ${core.length} right first try`;
-  $('scoreNote').textContent = tried(core) < core.length ? `${core.length - tried(core)} still to answer above.` : `Extra practice: ${first(Q.extra)} right of ${tried(Q.extra)} tried.`;
-  const m = `Gauss's Law. Video watched: ${Math.round((S.seen || 0) * 100)}%, its question: ${S.turn || 'not reached'}. Questions: ${first(core)}/${core.length} first try, answered ${tried(core)}/${core.length}. Extra: ${first(Q.extra)}/${tried(Q.extra)}. Time: ${min} min. Days opened: ${S.days.length}. Next topic: ${v || 'no choice yet'}.`;
-  if ($('msg').textContent !== m) { $('msg').textContent = m; $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(m); }
-}
-document.querySelectorAll('[name=vote]').forEach(r => { r.checked = r.value === S.vote; r.onchange = () => { S.vote = r.value; save(); showResult(); }; });
-// share of the video really played, not skipped over
-const vid = $('vid');
-vid.addEventListener('timeupdate', () => { let s = 0; for (let i = 0; i < vid.played.length; i++) s += vid.played.end(i) - vid.played.start(i); const k = vid.duration ? Math.min(1, s / vid.duration) : 0; last = Date.now(); if (k > (S.seen || 0) + .01 || (k > .985 && S.seen !== 1)) { S.seen = k > .985 ? 1 : k; save(); showResult(); } });
-// the video stops at its own question and waits for a tap, then shows the answer; in full screen it only counts down
-const ask = $('ask'), asks = +vid.dataset.ask, goes = +vid.dataset.go; let was = 0;
-vid.addEventListener('timeupdate', () => { const now = vid.currentTime; if (asks && was < asks && now >= asks && now < asks + 2.5 && !document.fullscreenElement && !vid.webkitDisplayingFullscreen) { vid.pause(); ask.hidden = false; ask.scrollIntoView({ block: 'nearest' }); } was = now; });
-vid.addEventListener('play', () => { ask.hidden = true; });
-ask.onclick = e => { const b = e.target.closest('button'); if (!b || b.className) return; b.className = b.value; S.turn ||= b.value; markDay(); save(); showResult(); setTimeout(() => { b.className = ''; was = vid.currentTime = goes; vid.play(); }, 700); };
-$('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText($('msg').textContent); $('copied').textContent = 'Copied. Paste it in your chat.'; }
-  catch { getSelection().selectAllChildren($('msg')); $('copied').textContent = 'Could not copy by itself. The text is selected, so copy it from there.'; }
-};
-$('again').onclick = () => { S.picks = {}; save(); drawQs(); $('solve').scrollIntoView(); };
-
-drawPlate(); drawGoals(); rebuild(); drawQs();
+drawPlate(); rebuild(); onDraw(drawCube);
 }

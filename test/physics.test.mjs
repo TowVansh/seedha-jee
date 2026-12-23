@@ -1,5 +1,5 @@
 // Checks the lesson's numbers by direct integration, independent of the shortcuts the page teaches.
-import '../physics.js'; import '../questions.js'; import test from 'node:test'; import assert from 'node:assert/strict';
+import '../physics.js'; import '../questions-gauss.js'; import test from 'node:test'; import assert from 'node:assert/strict';
 const { field, sphereFlux, enclosed, keepOff, inside, PER_NC, GAP } = globalThis.Physics;
 const near = (a, b, tol, m) => assert.ok(Math.abs(a - b) <= tol, `${m}: got ${a}, want ${b}`);
 // Midpoint-rule flux through a rectangle: corner o, edge vectors u and v along axes (cm), normal axis n with sign s

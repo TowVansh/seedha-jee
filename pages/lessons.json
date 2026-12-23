@@ -1,0 +1,34 @@
+[
+ {
+  "id": "coulomb",
+  "title": "Coulomb's Law",
+  "question": "Where does the third charge feel nothing now?",
+  "choices": [
+   "Between",
+   "Left of q",
+   "Right of −4q",
+   "Nowhere"
+  ],
+  "right": 1,
+  "scripts": [
+   "physics.js"
+  ],
+  "about": "A short 3D video lesson on Coulomb's Law for JEE, with practice below. Students watch, drag a charge to the place where it feels no force, and answer questions that explain each mistake. Bold yellow page with red and blue charges."
+ },
+ {
+  "id": "gauss",
+  "title": "Gauss's Law",
+  "question": "How much flux goes through the cube now?",
+  "choices": [
+   "q / ε₀",
+   "q / 2ε₀",
+   "q / 6ε₀",
+   "q / 8ε₀"
+  ],
+  "right": 1,
+  "scripts": [
+   "physics.js"
+  ],
+  "about": "A short 3D video lesson on electric flux and Gauss's Law for JEE, with practice below. Students watch, drag charges in and out of a sphere, solve a cube-corner problem step by step and answer questions that explain each mistake. Bold yellow page with red and blue charges."
+ }
+]

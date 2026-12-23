@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gauss&#x27;s Law in 153 seconds</title>
+<meta name="description" content="Gauss&#x27;s Law for JEE in a 153-second 3D video. No login, no intro speech.">
+<meta name="claude:search" content="A short 3D video lesson on electric flux and Gauss&#x27;s Law for JEE, with practice below. Students watch, drag charges in and out of a sphere, solve a cube-corner problem step by step and answer questions that explain each mistake. Bold yellow page with red and blue charges.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd21f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d8232a'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@110,800&family=Mukta:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body data-lesson="gauss" data-title="Gauss&#x27;s Law">
+<header class="band hero"><div class="wrap two">
+  <div><nav aria-label="Lessons"><a class="brand" href="./">Seedha JEE</a><a class="step" href="coulomb.html" title="Coulomb&#x27;s Law" aria-label="Lesson 1: Coulomb&#x27;s Law">1</a><a class="step" href="gauss.html" title="Gauss&#x27;s Law" aria-label="Lesson 2: Gauss&#x27;s Law" aria-current="page">2</a></nav>
+    <h1>Gauss&#x27;s Law in 153 seconds</h1><p>No reading. Press play.</p><p class="row"><a class="btn" href="#check">Skip to questions</a></p></div>
+  <div class="screen"><video id="vid" data-ask="134.43" data-go="136.84" data-secs="153" controls playsinline preload="metadata" poster="media/gauss.jpg" width="720" height="1280"><source src="media/gauss.mp4" type="video/mp4"><track kind="captions" src="media/gauss.vtt" srclang="en" label="English"></video>
+    <div id="ask" hidden role="group" aria-label="How much flux goes through the cube now?"><button value="wrong">q / ε₀</button><button value="right">q / 2ε₀</button><button value="wrong">q / 6ε₀</button><button value="wrong">q / 8ε₀</button><button value="skipped">Show me</button></div></div>
+</div></header>
+
+<main>
+<section class="band" id="lab"><div class="wrap">
+  <h2>Now you drag it</h2>
+  <div class="two wide">
+    <figure><svg id="stage" viewBox="0 0 440 340" role="group" aria-label="Sphere with charges you can drag"></svg>
+    <figcaption>This is a slice through a 3D sphere. The bars add up the whole sphere, not only the ring you see. Red arrows leave, blue arrows enter.</figcaption></figure>
+    <div>
+      <p class="big" id="net" aria-live="polite"></p>
+      <p id="enc"></p>
+      <div class="bar"><span>Leaving</span><i><b id="bOut" class="out"></b></i><em id="vOut"></em></div>
+      <div class="bar"><span>Entering</span><i><b id="bIn" class="in"></b></i><em id="vIn"></em></div>
+      <p>Field at P: <b id="eP"></b></p>
+      <label for="size">Sphere radius: <b id="sizeV"></b></label>
+      <input type="range" id="size" min="5" max="12" step="0.5" value="8">
+      <div class="row"><button id="addP">Add +1 nC</button><button id="addN">Add −1 nC</button><button id="undo">Remove last</button><button id="reset">Reset</button></div>
+    </div>
+  </div>
+  <h3>Three things to make happen</h3>
+  <ul id="goals"></ul>
+</div></section>
+
+<section class="band law" id="tiltbox"><div class="wrap two">
+  <figure><svg id="plate" viewBox="0 0 440 340" role="img" aria-label="Side view of a plate tilted in a uniform electric field"></svg></figure>
+  <div><h2>Tilt the window</h2>
+    <label for="tilt">Angle from the plate's normal: <b id="tiltV"></b></label>
+    <input type="range" id="tilt" min="0" max="180" value="40">
+    <p class="big" id="phi" aria-live="polite"></p><p id="phiNote"></p></div>
+</div></section>
+
+<section class="band" id="solve"><div class="wrap">
+  <h2>Solve the cube, face by face</h2>
+  <div class="two"><figure><svg id="cube" viewBox="0 0 440 340" role="img" aria-label="A cube with a charge q at one corner"></svg><figcaption id="cubeCap"></figcaption></figure>
+  <div id="steps"></div></div>
+</div></section>
+
+<section class="band" id="check"><div class="wrap">
+  <h2>Check yourself</h2>
+  <div class="two top" id="quiz"></div>
+  <h2 id="more">More practice</h2>
+  <div class="two top" id="extra"></div>
+
+  <h2 id="more2">The three results to remember</h2>
+  <dl class="three"><div><dt>Point charge, or outside a charged sphere</dt><dd>E = q / 4πε₀r²</dd></div><div><dt>Infinite line</dt><dd>E = λ / 2πε₀r</dd></div><div><dt>Infinite sheet</dt><dd>E = σ / 2ε₀</dd></div></dl>
+</div></section>
+
+<section class="band end" id="result"><div class="wrap two">
+  <div><h2>Your result</h2><p class="big" id="score"></p><p id="scoreNote"></p>
+    <div class="row"><button id="again">Clear answers and retry</button></div></div>
+  <div><fieldset><legend>For the next topic, which would you pick?</legend>
+      <label><input type="radio" name="vote" value="this" id="vThis"> A page to drag</label>
+      <label><input type="radio" name="vote" value="video" id="vVideo"> A video like this</label>
+      <label><input type="radio" name="vote" value="lecture" id="vLec"> A full lecture</label></fieldset>
+    <p>Send your result to whoever shared this page. It contains no name.</p><p id="msg"></p>
+    <div class="row"><button id="copy">Copy result</button><a class="btn" id="wa" href="https://wa.me/" rel="noopener">Send on WhatsApp</a></div><p id="copied" role="status"></p></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><p>Seedha JEE. No login. Your answers stay on this device unless you send them. Written and built with AI assistance; the numbers are checked by independent calculation. Found a mistake? Tell the person who sent you this.</p></div></footer>
+<script src="questions-gauss.js"></script>
+<script src="physics.js"></script>
+<script src="lesson.js"></script>
+<script src="gauss.js"></script>
+</body></html>
