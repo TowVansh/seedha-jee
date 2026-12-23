@@ -1,115 +1,124 @@
 WEBVTT
 
-00:00.350 --> 00:01.383
-This is a charge.
+00:00.278 --> 00:02.890
+Watch this ball. Thirty two arrows come out.
 
-00:01.603 --> 00:03.899
+00:03.149 --> 00:05.059
+Blow it up. Thirty two.
+
+00:05.319 --> 00:07.366
+Squash it into a potato. Thirty two.
+
+00:07.625 --> 00:10.644
+Poke it. Twist it. The number never changes. Why?
+
+00:10.903 --> 00:12.263
+Start with one charge.
+
+00:12.522 --> 00:14.714
 It pushes outwards, in every direction.
 
-00:04.119 --> 00:06.781
+00:14.973 --> 00:17.693
 Put a tiny charge here, and it gets shoved away.
 
-00:07.001 --> 00:09.965
-Close by, the push is strong. Far away, it is weak.
+00:17.952 --> 00:21.334
+Close by, a hard shove. Far away, a gentle one.
 
-00:10.185 --> 00:13.455
-We draw that push as arrows, and call it the electric field.
+00:21.594 --> 00:24.406
+Twice as far, the push is four times weaker.
 
-00:13.675 --> 00:16.575
-Go far from the charge, and the arrows look parallel.
+00:24.965 --> 00:28.661
+Now draw every push as an arrow. This is the electric field.
 
-00:16.795 --> 00:20.255
-Now hold up a window. Count the arrows going through. Nine.
+00:28.920 --> 00:31.290
+Hold up a window. Sixteen arrows go through.
 
-00:20.475 --> 00:22.719
-Tilt the window, and only three get through.
+00:31.549 --> 00:36.122
+Tilt it by sixty degrees, and only half get in. Cosine sixty is one half.
 
-00:22.939 --> 00:24.593
-Turn it edge on, and none do.
+00:36.781 --> 00:38.433
+Turn it edge on. None.
 
-00:24.813 --> 00:27.627
-Turn it back, make it bigger, and you catch twenty five.
+00:38.693 --> 00:41.469
+Face it again, and stretch it wider. Thirty six.
 
-00:27.847 --> 00:30.280
-How much field passes through. That is flux.
+00:41.728 --> 00:46.484
+So the count depends on the field, the area, and the tilt. We call it flux.
 
-00:30.500 --> 00:34.378
-Now bend the window into a closed ball, and trap a charge inside.
+00:47.244 --> 00:50.936
+Now wrap that window into a ball, and trap a charge inside.
 
-00:34.598 --> 00:38.407
-Every arrow that starts inside has to come out. Thirty two of them.
+00:51.195 --> 00:54.097
+Every arrow bursts out through the skin. Thirty two.
 
-00:38.627 --> 00:41.506
-Blow the ball up, twice as wide. Still thirty two.
+00:54.357 --> 00:57.277
+Inflate it, twice as wide. Still thirty two. How?
 
-00:41.726 --> 00:43.396
-Why? Take one thin slice.
+00:57.536 --> 01:00.583
+Cut out one slice. Four arrows, through one tile.
 
-00:43.616 --> 00:45.711
-Here, four arrows go through one tile.
+01:00.843 --> 01:03.897
+Go twice as far, and it takes four tiles to catch them.
 
-00:45.931 --> 00:50.770
-Twice as far, that tile has become four tiles, so each one gets a single arrow.
+01:04.157 --> 01:07.646
+Four times the area. A quarter of the field. They cancel.
 
-00:50.990 --> 00:55.713
-The field is four times weaker. The area is four times bigger. They cancel.
+01:08.406 --> 01:11.267
+So potato or ball, the count is the same.
 
-00:55.933 --> 00:59.080
-So squash the ball into a potato. Still thirty two.
+01:11.526 --> 01:13.852
+Move the charge around. Still thirty two.
 
-00:59.300 --> 01:02.081
-Move the charge around inside. Still thirty two.
+01:14.111 --> 01:15.637
+Now pull the charge outside.
 
-01:02.301 --> 01:03.955
-Now drag the charge outside.
+01:15.896 --> 01:20.598
+This arrow goes in, minus one. It comes out, plus one. Total, zero.
 
-01:04.175 --> 01:06.556
-This arrow goes in here, and comes out there.
+01:21.357 --> 01:25.778
+Every arrow that goes in, leaves again. So a charge outside adds nothing.
 
-01:06.776 --> 01:10.173
-In is minus one. Out is plus one. Together, zero.
+01:26.337 --> 01:29.891
+But be careful. The flux is zero, but the field is still there.
 
-01:10.393 --> 01:15.336
-It is the same for every arrow that hits the ball. So an outside charge adds nothing.
+01:30.450 --> 01:35.069
+Now put two charges inside. Their arrows bend apart, but sixty four still come out.
 
-01:15.556 --> 01:20.955
-But look at the surface. There are still arrows here. So zero flux does not mean zero field.
+01:35.328 --> 01:40.260
+Make one minus. Now every arrow that leaves gets sucked back in. Zero.
 
-01:21.175 --> 01:24.840
-Bring the charge back in, and add a second one. Now sixty four.
+01:40.519 --> 01:43.462
+So only one thing matters. The total charge inside.
 
-01:25.060 --> 01:30.626
-Make one of them minus, and its arrows point inwards. Thirty two out, thirty two in. Zero.
+01:44.021 --> 01:48.018
+Flux equals the charge inside, divided by epsilon nought, a fixed number.
 
-01:30.846 --> 01:34.171
-So flux cares about one thing. The total charge inside.
-
-01:34.391 --> 01:40.041
-Flux equals the charge inside, divided by epsilon nought, which is just a fixed number.
-
-01:40.261 --> 01:41.433
+01:48.277 --> 01:49.557
 That is Gauss's Law.
 
-01:41.653 --> 01:48.301
-Now a JEE style question. A charge sits on the corner of a cube. How much flux goes through the cube?
+01:50.317 --> 01:55.319
+Now the exam. A charge sits on the corner of a cube. How much flux goes through it?
 
-01:48.521 --> 01:49.998
-Stack more cubes around it.
+01:55.579 --> 01:58.919
+One cube only covers a part. So stack more.
 
-01:50.218 --> 01:50.757
-Two.
+01:59.179 --> 02:00.988
+Two. Four. Eight.
 
-01:50.977 --> 01:51.535
-Four.
+02:01.247 --> 02:04.975
+Now the charge is trapped in the middle, and all of its flux comes out.
 
-01:51.755 --> 01:52.293
-Eight.
+02:05.234 --> 02:07.676
+Eight equal cubes, so yours gets one eighth.
 
-01:52.513 --> 01:57.067
-Now the charge is at the centre of one big cube, so all of its flux comes out.
-
-01:57.287 --> 02:00.805
-Split that between eight equal cubes, and ours gets one eighth.
-
-02:01.025 --> 02:05.708
+02:08.535 --> 02:13.922
 Your turn. Slide the charge to the middle of a face. How much flux goes through now?
+
+02:16.959 --> 02:22.760
+One more cube below, and the charge is trapped again. Two equal cubes, so yours gets one half.
+
+02:23.320 --> 02:26.191
+That is the trick. Trap the charge, then share.
+
+02:26.950 --> 02:30.309
+Corner, one eighth. Edge, one quarter. Face, one half.

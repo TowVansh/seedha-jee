@@ -42,6 +42,12 @@ def efield(c, g, w, name, t):
     tap(1); assert t("net") == "Field = 1 × kq/r²" and done() == 1, t("net"); tap(2); assert t("net") == "Field = √3 × kq/r²", t("net"); g.locator("#lab").screenshot(path=out / f"efield-{name}-two.png"); g.click("#reset")
     for i in (0, 2, 4): tap(i)
     assert t("net") == "Field = 0" and "3 charges" in t("far") and done() == 2; g.click("#reset"); g.locator("#stage [data-i='3']").focus(); g.keyboard.press("Enter"); g.keyboard.press("Space"); assert t("net") == "Field = 2 × kq/r²" and done() == 3, t("net")
+def potential(c, g, w, name, t):
+    done = lambda: g.locator("#goals .done").count(); at = lambda: g.evaluate("(()=>{const m=document.querySelector('#hT').transform.baseVal[0].matrix;return [m.e,m.f]})()"); tap = lambda i: g.click(f"#stage [data-i='{i}'] .b"); assert done() == 0 and "pushes left" in t("far"), t("far")
+    drag, swipe = dragged(c, g, w, name); drag(at(), (222, 100)); assert "flat" in t("far") and "−" not in t("net") and "= 0" not in t("net") and done() == 1, (t("net"), t("far")); g.locator("#lab").screenshot(path=out / f"potential-{name}-high.png")
+    tap(1); assert t("net") == "Potential = 0" and "right" in t("far") and done() == 2, (t("net"), t("far")); g.locator("#lab").screenshot(path=out / f"potential-{name}-steep.png"); tap(0); assert "−" in t("net") and "flat" in t("far") and done() == 3, (t("net"), t("far"))
+    if swipe: dragged(c, g, w, name)[1]((400, 300))
+    g.click("#reset"); g.locator("#hT").focus(); [g.keyboard.press("ArrowRight") for _ in range(16)]; assert "flat" in t("far"), "keyboard could not walk there"; g.locator("#stage [data-i='0']").focus(); g.keyboard.press("Enter"); assert t("net") == "Potential = 0"
 def lesson(c, g, w, name, page, errs):
     g.goto(f"{url}{page}.html"); g.wait_for_timeout(500); t = lambda i: g.inner_text("#" + i)
     assert g.evaluate("document.documentElement.scrollWidth") <= w, "page is too wide"; g.screenshot(path=out / f"{page}-{name}-top.png")

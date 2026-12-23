@@ -1,0 +1,22 @@
+[mid0]Halfway between two [pls]pluses, the field is [z0]zero. So the [pot0]potential is zero too? [wrong]Wrong. And here is [why]why.
+A [one]plus makes a [hill]hill. Put a [tny]tiny charge on it, and it [roll]rolls down.
+A [mns]minus makes a [hole]hole. This time, it [fall]falls in.
+The [hgt]height of the ground is called [pot]potential. For one charge, it is [kqr]k q over r.
+The [steep]steepness of the ground is the [fld]field. Steep ground, [hard]hard push. Flat ground, [soft]no push.
+(+0.4)
+[carry]Carry a charge up the hill, and you do [wrk]work. It is the [qq]charge, times the [rise]rise in height.
+Walk [arnd]around the hill at the [same]same height, and you do [nowk]no work at all.
+(+0.4)
+Now put [two]two charges near this point. One gives it [v3]three volts. The other gives it [v2]two. No arrows here, just [add]add. [v5]Five volts.
+(+0.4)
+So go back to the two [pls2]pluses. [hills]Two hills. Halfway, the ground is [flt]flat, so the field is zero. But look how [high]high you are.
+Now make one [mn2]minus. Halfway, the height is [zr]zero. But the ground is [stp]steep, so the field is not.
+(+0.4)
+Now the [exam]exam. [drops]Twenty seven equal drops sit at [one1]one volt each. They [join]join into one big drop. How many [now]volts now?
+The charge is [x27]twenty seven times as big. The radius is only [x3]three times as big. So the potential is [n9]nine times. Nine volts.
+(+0.5)
+Your [turn]turn. A hollow metal [ball]ball sits at [ten]ten volts. How many volts at its [cen]centre?
+(3 think)
+Inside the [ins]ball, there is [nof]no field. No field means [flt2]flat ground. So it stays at the [same2]same height, all the way in. [t10]Ten volts.
+(+0.5)
+That is the [trk]trick. The field is the [slp]slope. The potential is the [hgt2]height.

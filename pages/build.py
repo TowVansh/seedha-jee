@@ -3,7 +3,7 @@ Usage: py pages/build.py"""
 import json
 from html import escape as e
 from pathlib import Path
-P = Path(__file__).resolve().parent; ROOT = P.parent; read = lambda f: f.read_text(encoding="utf-8"); times = json.loads(read(ROOT / "media/times.json")); L = [{**l, **times[l["id"]]} for l in json.loads(read(P / "lessons.json")) if l["id"] in times]
+P = Path(__file__).resolve().parent; ROOT = P.parent; read = lambda f: f.read_text(encoding="utf-8"); times = json.loads(read(ROOT / "media/times.json")); L = [{**l, **times[l["id"]]} for l in json.loads(read(P / "lessons.json")) if l["id"] in times and (ROOT / f"media/{l['id']}.mp4").exists()]  # a lesson is listed once its film is there
 def page(name, title, about, desc, body, scripts=(), attrs=""):
     (ROOT / f"{name}.html").write_text(f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
