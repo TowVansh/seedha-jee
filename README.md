@@ -2,7 +2,7 @@
 
 Short, hands-on JEE lessons. First lesson: electric flux and Gauss's Law.
 
-A 137-second narrated 3D video where almost every spoken word has its own picture, then practice: drag charges in and out of a sphere, solve a cube-corner problem, and get told which mistake you made. No login. Answers stay on the device.
+A 148-second narrated 3D video where almost every spoken word has its own picture, then practice: drag charges in and out of a sphere, solve a cube-corner problem, and get told which mistake you made. No login. Answers stay on the device.
 
 - `physics.js`: field and flux calculations
 - `questions.js`: questions, with feedback for each wrong option
